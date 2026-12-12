@@ -281,14 +281,14 @@ export class unnamed91_8 {
     }
 }
 let data: unnamed91_8 = new unnamed91_8();
-let JOYSTICK_MAPPING_TO_HOTKEY_ACTION: hotkey_action[] = new Array(MAX_HOTKEYS).fill({
+let JOYSTICK_MAPPING_TO_HOTKEY_ACTION: any[] = [
     HOTKEY_ROTATE_MAP_LEFT,
     HOTKEY_ROTATE_MAP_RIGHT,
     HOTKEY_INCREASE_GAME_SPEED,
     HOTKEY_DECREASE_GAME_SPEED,
     HOTKEY_TOGGLE_PAUSE,
-    HOTKEY_CYCLE_LEGION
-});
+    HOTKEY_CYCLE_LEGION,
+]
 function update_hat(hat: joystick_hat, position: joystick_hat_position) {
     hat.top = (position & JOYSTICK_HAT_UP) ? 1 : 0;
     hat.left = (position & JOYSTICK_HAT_LEFT) ? 1 : 0;

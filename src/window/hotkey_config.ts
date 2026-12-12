@@ -300,11 +300,11 @@ let bottom_buttons: generic_button[] = [
     new generic_button(415, 430, 100, 30, button_close, button_none, 0),
     new generic_button(520, 430, 100, 30, button_close, button_none, 1),
 ];
-let bottom_button_texts: translation_key[] = new Array().fill({
+let bottom_button_texts: translation_key[] = [
     TR_BUTTON_RESET_DEFAULTS,
     TR_BUTTON_CANCEL,
-    TR_BUTTON_OK
-});
+    TR_BUTTON_OK,
+];
 export class unnamed165_8 {
     public focus_button: number = 0;
     public bottom_focus_button: number = 0;

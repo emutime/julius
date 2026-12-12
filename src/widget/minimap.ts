@@ -72,11 +72,11 @@ import REFRESH_NOT_NEEDED = refresh.REFRESH_NOT_NEEDED;
 import REFRESH_FULL = refresh.REFRESH_FULL;
 import REFRESH_CAMERA_MOVED = refresh.REFRESH_CAMERA_MOVED;
 
-let ENEMY_COLOR_BY_CLIMATE: color_t[] = new Array().fill({
+let ENEMY_COLOR_BY_CLIMATE: color_t[] = [
     COLOR_MINIMAP_ENEMY_CENTRAL,
     COLOR_MINIMAP_ENEMY_NORTHERN,
-    COLOR_MINIMAP_ENEMY_DESERT
-});
+    COLOR_MINIMAP_ENEMY_DESERT,
+];
 class minimap_mouse {
     public x: number = 0;
     public y: number = 0;

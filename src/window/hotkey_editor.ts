@@ -27,10 +27,10 @@ let bottom_buttons: generic_button[] = [
     new generic_button(192, 228, 120, 24, button_close, button_none, 0),
     new generic_button(328, 228, 120, 24, button_close, button_none, 1),
 ];
-let bottom_button_texts: translation_key[] = new Array().fill({
+let bottom_button_texts: translation_key[] = [
     TR_BUTTON_CANCEL,
-    TR_BUTTON_OK
-});
+    TR_BUTTON_OK,
+];
 export class unnamed28_8 {
     public action: hotkey_action = null;
     public index: number = 0;
