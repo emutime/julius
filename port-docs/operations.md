@@ -33,7 +33,7 @@
 
 ### 2.3 写报告与回填
 
-1. 复制 [review-report-template.md](review-report-template.md) 到 `docs/reports/RR-<三位序号>.md`。
+1. 复制 [review-report-template.md](review-report-template.md) 到 `port-docs/reports/RR-<三位序号>.md`。
 2. 填写核对表、差异登记、Ref/CRT/平台依赖、结论。
 3. 回填 CSV：
    - `status`：`已对齐` / `需返工`；
@@ -50,7 +50,7 @@
 
 工作区已有 8 个修改文件和若干未跟踪文件（见 [as-is.md](as-is.md)）。它们属于人工修正，不是本次文档提交的内容。
 
-- 文档变更**只含 `docs/` 下的文件**，与源码改动分开提交。
+- 文档变更**只含 `port-docs/` 下的文件**，与源码改动分开提交。
 - 已有改动的 `.ts` 文件在审核通过后，按审核报告逐批提交，提交信息注明对应的 `RR-xxx`。
 - `tool/ast/` 下的改动归档保留，不进入移植流程。
 
@@ -72,7 +72,7 @@ M1 开始前需先确定构建工具与入口，写入 ADR 或本节：
 npx tsc --noEmit
 
 # 查看台账统计（PowerShell）
-Import-Csv docs/alignment-tracker.csv | Group-Object status | Select-Object Name, Count
+Import-Csv port-docs/alignment-tracker.csv | Group-Object status | Select-Object Name, Count
 
 # 查看当前仓库状态
 git status --short

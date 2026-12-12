@@ -23,7 +23,7 @@
 **交付物**：
 
 1. [alignment-tracker.csv](alignment-tracker.csv)：每个文件的状态、审核报告编号、审核人、日期。
-2. 每个已审核文件一份审核报告（模板见 [review-report-template.md](review-report-template.md)），放在 `docs/reports/`。
+2. 每个已审核文件一份审核报告（模板见 [review-report-template.md](review-report-template.md)），放在 `port-docs/reports/`。
 
 **状态取值**：`未开始` / `审核中` / `已对齐` / `需返工` / `不适用`（如 `types.d.ts`）。
 

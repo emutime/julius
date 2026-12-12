@@ -44,7 +44,7 @@ Beware: Augustus does not support the original Caesar 3 save files, while Julius
 
 ## Running the game
 
-First, download the game for your platform from the list above. Alternatively, you can [build Julius](docs/BUILDING.md) yourself.
+First, download the game for your platform from the list above. Alternatively, you can [build Julius](doc/BUILDING.md) yourself.
 
 Then you can either copy the game to the Caesar 3 folder, or run the game from an independent
 folder, in which case the game will ask you to point to the Caesar 3 folder.

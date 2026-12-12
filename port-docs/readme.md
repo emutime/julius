@@ -1,8 +1,10 @@
-# docs 文档索引
+# port-docs 文档索引
 
-本目录记录把 Julius（Caesar III 开源重实现）以**纯 TypeScript**移植到 H5 / 微信小游戏的约定、决议、台账与操作手册。
+本目录（`port-docs/`）记录把 Julius（Caesar III 开源重实现）以**纯 TypeScript**移植到 H5 / 微信小游戏的约定、决议、台账与操作手册。
 
 > **git 是唯一真相来源。** 所有操作流程、新增决议、进度变更都必须提交到 git。切换模型或上下文丢失后，从 [status.md](status.md) 读起。
+>
+> 本目录是**移植工程新增的流程文档**，与被移植的上游 Julius 文档分开存放：上游文档在仓库根目录的 [`doc/`](../doc/) 下，未被修改。
 
 ## 文档清单
 
@@ -21,7 +23,7 @@
 
 [decisions/](decisions/) 下的 `ADR-xxx` 是同类决议序列，按编号递增；其余分类文档不再加数字前缀。
 
-原有上游文档保留：[BUILDING.md](BUILDING.md)、[RUNNING.md](RUNNING.md)、[SOURCE_C_STRUCTURE.md](SOURCE_C_STRUCTURE.md)（C 源码结构与阅读顺序）。
+上游 Julius 文档（未修改，供参考）：[BUILDING.md](../doc/BUILDING.md)、[RUNNING.md](../doc/RUNNING.md)、[SOURCE_C_STRUCTURE.md](../doc/SOURCE_C_STRUCTURE.md)。
 
 ## 维护规则
 
