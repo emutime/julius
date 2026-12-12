@@ -13,9 +13,9 @@
 
 ### 2.1 取任务
 
-1. 打开 [alignment-tracker.csv](alignment-tracker.csv)，按 `wave` 筛选，从 `未开始` 里取一个。
+1. 打开 [alignment-tracker.csv](alignment-tracker.csv)，按行顺序取第一个 `未开始` 的文件（顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)）。
 2. 把该行 `status` 改为 `审核中`，填入 `reviewer`。
-3. 先审 `PRIOR-SAMPLE`（已有人工修正）/ `BASELINE`（工具产物基线）标记的文件——它们已归档但未审核，最容易发现偏差。
+3. `PRIOR-SAMPLE` / `BASELINE` 标记只记录文件来源，不改变审核顺序。
 
 ### 2.2 审核
 

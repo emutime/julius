@@ -41,7 +41,7 @@
 
 ## 下一步
 
-1. 从台账取 `PRIOR-SAMPLE` / `BASELINE` 标记的文件首批审核，产出 `RR-001`（流程见 [operations.md](operations.md)）。
+1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 的文件审核，产出 `RR-001`（当前为 id=1 `building/animation.ts`）。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)，操作见 [operations.md](operations.md)。
 2. 遇引用/指针或 CRT 语义问题，先在此标注阻塞，再开 ADR。
 3. 与 M0 并行启动 M1 构建选型（不得引入依赖 `document`/`window` 的库）。
 
