@@ -27,34 +27,6 @@
 
 ## 上下文恢复
 
-切换模型或上下文丢失后，按以下顺序读取：
+切换模型或上下文丢失后，先读 [status.md](status.md)（**读此文件即可接上**），需要细节时再按文档清单查阅；更早的记录查 `git log`。
 
-1. [status.md](status.md) — 当前状态与下一步（**读此文件即可接上**）。
-2. 本文件 — 文档索引与维护规则。
-3. [roadmap.md](roadmap.md) — 里程碑定义与退出条件。
-4. [decisions/README.md](decisions/README.md) — 已定/待决议；待决议项不得当作结论执行。
-5. [alignment-tracker.csv](alignment-tracker.csv) — 逐文件进度。
-6. `git log --oneline -10` — 提交历史与更早的记录。
-
-## 维护规则
-
-1. 里程碑相关改动 → 改 `roadmap.md` + `status.md`，一起提交。
-2. 新增决议 → 在 `decisions/` 新建 `ADR-xxx` + 更新 `decisions/README.md` + 更新 `status.md`，一起提交。
-3. 审核进度 → 更新 `alignment-tracker.csv`，审核报告存 `reports/`，提交。
-4. 操作流程变化 → 改 `operations.md`，提交。
-5. 所有改动以 git 提交为准；未提交的内容不视为项目状态。
-6. **`status.md` 的内容纪律**（防止膨胀）：
-   - 只记当前里程碑状态、进度快照、最近完成、下一步；**不记历史流水账**。
-   - 「最近完成」滚动保留最多 **5 条**，新条目进来删最旧的；提交明细查 `git log`。
-   - **总长度不超过 3000 字**，超出时先删最旧的完成条目，再精简表述。
-   - 稳定的规则（恢复顺序、变更归档表）放本文件，不放 `status.md`。
-
-## 变更必须归档
-
-| 变更类型 | 必须更新 | 一起提交 |
-|---|---|---|
-| 里程碑 / 进度 | `status.md`（+ `roadmap.md` 若涉及定义） | 是 |
-| 新增 / 修改决议 | `status.md`、`decisions/README.md`、新 `ADR-xxx` | 是 |
-| 审核进度 | `alignment-tracker.csv`、`reports/RR-xxx.md`、`status.md` 统计栏 | 是 |
-| 操作流程 | `operations.md` | 是 |
-| 风险变化 | `risk-register.md` | 是 |
+文档维护规则（含 `status.md` 内容纪律、变更归档要求）见 [operations.md](operations.md)「文档维护」。
