@@ -1,4 +1,4 @@
-# 02 源码级对齐台账说明
+# 源码级对齐台账说明
 
 逐文件进度表：[alignment-tracker.csv](alignment-tracker.csv)（353 个游戏逻辑文件，可用表格软件筛选）。
 
