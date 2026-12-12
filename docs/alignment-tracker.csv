@@ -166,7 +166,7 @@
 165,W3,input,input/cursor.ts,input/cursor.c,未开始,,,,
 166,W3,input,input/hotkey.ts,input/hotkey.c,未开始,,,,
 167,W3,input,input/input.ts,input/input.c,未开始,,,,
-168,W3,input,input/joystick.ts,input/joystick.c,未开始,,,,PRIOR-SAMPLE: modified in working tree
+168,W3,input,input/joystick.ts,input/joystick.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
 169,W3,input,input/keyboard.ts,input/keyboard.c,未开始,,,,
 170,W3,input,input/keys.ts,input/keys.c,未开始,,,,
 171,W3,input,input/mouse.ts,input/mouse.c,未开始,,,,
@@ -230,22 +230,22 @@
 229,W3,sound,sound/music.ts,sound/music.c,未开始,,,,
 230,W3,sound,sound/speech.ts,sound/speech.c,未开始,,,,
 231,W3,sound,sound/system.ts,sound/system.c,未开始,,,,
-232,W4,translation,translation/common.ts,translation/common.h,未开始,,,,PRIOR-SAMPLE: modified in working tree
-233,W4,translation,translation/czech.ts,translation/czech.c,未开始,,,,UNTRACKED: not in version control
+232,W4,translation,translation/common.ts,translation/common.h,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+233,W4,translation,translation/czech.ts,translation/czech.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
 234,W4,translation,translation/english.ts,translation/english.c,未开始,,,,
-235,W4,translation,translation/french.ts,translation/french.c,未开始,,,,UNTRACKED: not in version control
-236,W4,translation,translation/german.ts,translation/german.c,未开始,,,,UNTRACKED: not in version control
-237,W4,translation,translation/greek.ts,translation/greek.c,未开始,,,,UNTRACKED: not in version control
-238,W4,translation,translation/italian.ts,translation/italian.c,未开始,,,,UNTRACKED: not in version control
-239,W4,translation,translation/japanese.ts,translation/japanese.c,未开始,,,,UNTRACKED: not in version control
-240,W4,translation,translation/korean.ts,translation/korean.c,未开始,,,,UNTRACKED: not in version control
-241,W4,translation,translation/polish.ts,translation/polish.c,未开始,,,,UNTRACKED: not in version control
-242,W4,translation,translation/portuguese.ts,translation/portuguese.c,未开始,,,,UNTRACKED: not in version control
-243,W4,translation,translation/russian.ts,translation/russian.c,未开始,,,,UNTRACKED: not in version control
+235,W4,translation,translation/french.ts,translation/french.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+236,W4,translation,translation/german.ts,translation/german.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+237,W4,translation,translation/greek.ts,translation/greek.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+238,W4,translation,translation/italian.ts,translation/italian.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+239,W4,translation,translation/japanese.ts,translation/japanese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+240,W4,translation,translation/korean.ts,translation/korean.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+241,W4,translation,translation/polish.ts,translation/polish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+242,W4,translation,translation/portuguese.ts,translation/portuguese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+243,W4,translation,translation/russian.ts,translation/russian.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
 244,W4,translation,translation/simplified_chinese.ts,translation/simplified_chinese.c,未开始,,,,
-245,W4,translation,translation/spanish.ts,translation/spanish.c,未开始,,,,UNTRACKED: not in version control
-246,W4,translation,translation/swedish.ts,translation/swedish.c,未开始,,,,UNTRACKED: not in version control
-247,W4,translation,translation/traditional_chinese.ts,translation/traditional_chinese.c,未开始,,,,UNTRACKED: not in version control
+245,W4,translation,translation/spanish.ts,translation/spanish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+246,W4,translation,translation/swedish.ts,translation/swedish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+247,W4,translation,translation/traditional_chinese.ts,translation/traditional_chinese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
 248,W4,translation,translation/translation.ts,translation/translation.c,未开始,,,,
 249,W4,(root),types.d.ts,none,不适用,,,,type declaration only
 250,W3,widget,widget/city.ts,widget/city.c,未开始,,,,
@@ -263,28 +263,28 @@
 262,W3,widget,widget/input_box.ts,widget/input_box.c,未开始,,,,
 263,W3,widget,widget/map_editor.ts,widget/map_editor.c,未开始,,,,
 264,W3,widget,widget/map_editor_tool.ts,widget/map_editor_tool.c,未开始,,,,
-265,W3,widget,widget/minimap.ts,widget/minimap.c,未开始,,,,PRIOR-SAMPLE: modified in working tree
+265,W3,widget,widget/minimap.ts,widget/minimap.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
 266,W3,widget,widget/scenario_minimap.ts,widget/scenario_minimap.c,未开始,,,,
-267,W3,widget,widget/sidebar/city.ts,widget/sidebar/city.c,未开始,,,,PRIOR-SAMPLE: modified in working tree
-268,W3,widget,widget/sidebar/common.ts,widget/sidebar/common.c,未开始,,,,UNTRACKED: not in version control
-269,W3,widget,widget/sidebar/editor.ts,widget/sidebar/editor.c,未开始,,,,UNTRACKED: not in version control
-270,W3,widget,widget/sidebar/extra.ts,widget/sidebar/extra.c,未开始,,,,UNTRACKED: not in version control
-271,W3,widget,widget/sidebar/military.ts,widget/sidebar/military.c,未开始,,,,UNTRACKED: not in version control
-272,W3,widget,widget/sidebar/slide.ts,widget/sidebar/slide.c,未开始,,,,UNTRACKED: not in version control
+267,W3,widget,widget/sidebar/city.ts,widget/sidebar/city.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+268,W3,widget,widget/sidebar/common.ts,widget/sidebar/common.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+269,W3,widget,widget/sidebar/editor.ts,widget/sidebar/editor.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+270,W3,widget,widget/sidebar/extra.ts,widget/sidebar/extra.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+271,W3,widget,widget/sidebar/military.ts,widget/sidebar/military.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+272,W3,widget,widget/sidebar/slide.ts,widget/sidebar/slide.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
 273,W3,widget,widget/top_menu.ts,widget/top_menu.c,未开始,,,,
 274,W3,widget,widget/top_menu_editor.ts,widget/top_menu_editor.c,未开始,,,,
-275,W3,window,window/advisor/chief.ts,window/advisor/chief.c,未开始,,,,UNTRACKED: not in version control
-276,W3,window,window/advisor/education.ts,window/advisor/education.c,未开始,,,,UNTRACKED: not in version control
-277,W3,window,window/advisor/entertainment.ts,window/advisor/entertainment.c,未开始,,,,UNTRACKED: not in version control
-278,W3,window,window/advisor/financial.ts,window/advisor/financial.c,未开始,,,,UNTRACKED: not in version control
-279,W3,window,window/advisor/health.ts,window/advisor/health.c,未开始,,,,UNTRACKED: not in version control
-280,W3,window,window/advisor/imperial.ts,window/advisor/imperial.c,未开始,,,,UNTRACKED: not in version control
-281,W3,window,window/advisor/labor.ts,window/advisor/labor.c,未开始,,,,UNTRACKED: not in version control
-282,W3,window,window/advisor/military.ts,window/advisor/military.c,未开始,,,,UNTRACKED: not in version control
-283,W3,window,window/advisor/population.ts,window/advisor/population.c,未开始,,,,UNTRACKED: not in version control
-284,W3,window,window/advisor/ratings.ts,window/advisor/ratings.c,未开始,,,,UNTRACKED: not in version control
-285,W3,window,window/advisor/religion.ts,window/advisor/religion.c,未开始,,,,UNTRACKED: not in version control
-286,W3,window,window/advisor/trade.ts,window/advisor/trade.c,未开始,,,,UNTRACKED: not in version control
+275,W3,window,window/advisor/chief.ts,window/advisor/chief.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+276,W3,window,window/advisor/education.ts,window/advisor/education.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+277,W3,window,window/advisor/entertainment.ts,window/advisor/entertainment.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+278,W3,window,window/advisor/financial.ts,window/advisor/financial.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+279,W3,window,window/advisor/health.ts,window/advisor/health.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+280,W3,window,window/advisor/imperial.ts,window/advisor/imperial.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+281,W3,window,window/advisor/labor.ts,window/advisor/labor.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+282,W3,window,window/advisor/military.ts,window/advisor/military.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+283,W3,window,window/advisor/population.ts,window/advisor/population.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+284,W3,window,window/advisor/ratings.ts,window/advisor/ratings.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+285,W3,window,window/advisor/religion.ts,window/advisor/religion.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+286,W3,window,window/advisor/trade.ts,window/advisor/trade.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
 287,W3,window,window/advisors.ts,window/advisors.c,未开始,,,,
 288,W3,window,window/build_menu.ts,window/build_menu.c,未开始,,,,
 289,W3,window,window/building/common.ts,window/building/common.c,未开始,,,,
@@ -304,29 +304,29 @@
 303,W3,window,window/difficulty_options.ts,window/difficulty_options.c,未开始,,,,
 304,W3,window,window/display_options.ts,window/display_options.c,未开始,,,,
 305,W3,window,window/donate_to_city.ts,window/donate_to_city.c,未开始,,,,
-306,W3,window,window/editor/allowed_buildings.ts,window/editor/allowed_buildings.c,未开始,,,,UNTRACKED: not in version control
-307,W3,window,window/editor/attributes.ts,window/editor/attributes.c,未开始,,,,UNTRACKED: not in version control
-308,W3,window,window/editor/build_menu.ts,window/editor/build_menu.c,未开始,,,,UNTRACKED: not in version control
-309,W3,window,window/editor/demand_changes.ts,window/editor/demand_changes.c,未开始,,,,UNTRACKED: not in version control
-310,W3,window,window/editor/edit_demand_change.ts,window/editor/edit_demand_change.c,未开始,,,,UNTRACKED: not in version control
-311,W3,window,window/editor/edit_invasion.ts,window/editor/edit_invasion.c,未开始,,,,UNTRACKED: not in version control
-312,W3,window,window/editor/edit_price_change.ts,window/editor/edit_price_change.c,未开始,,,,UNTRACKED: not in version control
-313,W3,window,window/editor/edit_request.ts,window/editor/edit_request.c,未开始,,,,UNTRACKED: not in version control
+306,W3,window,window/editor/allowed_buildings.ts,window/editor/allowed_buildings.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+307,W3,window,window/editor/attributes.ts,window/editor/attributes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+308,W3,window,window/editor/build_menu.ts,window/editor/build_menu.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+309,W3,window,window/editor/demand_changes.ts,window/editor/demand_changes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+310,W3,window,window/editor/edit_demand_change.ts,window/editor/edit_demand_change.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+311,W3,window,window/editor/edit_invasion.ts,window/editor/edit_invasion.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+312,W3,window,window/editor/edit_price_change.ts,window/editor/edit_price_change.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+313,W3,window,window/editor/edit_request.ts,window/editor/edit_request.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
 314,W3,window,window/editor/empire.ts,window/editor/empire.c,未开始,,,,
-315,W3,window,window/editor/invasions.ts,window/editor/invasions.c,未开始,,,,UNTRACKED: not in version control
-316,W3,window,window/editor/map.ts,window/editor/map.c,未开始,,,,PRIOR-SAMPLE: modified in working tree
-317,W3,window,window/editor/price_changes.ts,window/editor/price_changes.c,未开始,,,,UNTRACKED: not in version control
-318,W3,window,window/editor/requests.ts,window/editor/requests.c,未开始,,,,UNTRACKED: not in version control
-319,W3,window,window/editor/special_events.ts,window/editor/special_events.c,未开始,,,,UNTRACKED: not in version control
-320,W3,window,window/editor/start_year.ts,window/editor/start_year.c,未开始,,,,UNTRACKED: not in version control
-321,W3,window,window/editor/starting_conditions.ts,window/editor/starting_conditions.c,未开始,,,,UNTRACKED: not in version control
-322,W3,window,window/editor/win_criteria.ts,window/editor/win_criteria.c,未开始,,,,UNTRACKED: not in version control
+315,W3,window,window/editor/invasions.ts,window/editor/invasions.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+316,W3,window,window/editor/map.ts,window/editor/map.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+317,W3,window,window/editor/price_changes.ts,window/editor/price_changes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+318,W3,window,window/editor/requests.ts,window/editor/requests.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+319,W3,window,window/editor/special_events.ts,window/editor/special_events.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+320,W3,window,window/editor/start_year.ts,window/editor/start_year.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+321,W3,window,window/editor/starting_conditions.ts,window/editor/starting_conditions.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+322,W3,window,window/editor/win_criteria.ts,window/editor/win_criteria.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
 323,W3,window,window/empire.ts,window/empire.c,未开始,,,,
 324,W3,window,window/file_dialog.ts,window/file_dialog.c,未开始,,,,
 325,W3,window,window/gift_to_emperor.ts,window/gift_to_emperor.c,未开始,,,,
 326,W3,window,window/hold_festival.ts,window/hold_festival.c,未开始,,,,
-327,W3,window,window/hotkey_config.ts,window/hotkey_config.c,未开始,,,,PRIOR-SAMPLE: modified in working tree
-328,W3,window,window/hotkey_editor.ts,window/hotkey_editor.c,未开始,,,,PRIOR-SAMPLE: modified in working tree
+327,W3,window,window/hotkey_config.ts,window/hotkey_config.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+328,W3,window,window/hotkey_editor.ts,window/hotkey_editor.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
 329,W3,window,window/intermezzo.ts,window/intermezzo.c,未开始,,,,
 330,W3,window,window/intro_video.ts,window/intro_video.c,未开始,,,,
 331,W3,window,window/labor_priority.ts,window/labor_priority.c,未开始,,,,

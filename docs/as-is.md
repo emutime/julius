@@ -24,13 +24,15 @@
 - `type joystick_axis = number` 之类的弱类型别名。
 - 数组初始化 `new Array(n).fill({})` 等与 C 语义不等价或可疑的写法。
 
-## 工作区未提交内容（盘点时）
+## 盘点时的工作区改动（已归档）
 
-已修改 8 个文件：`src/input/joystick.ts`、`src/translation/common.ts`、`src/widget/minimap.ts`、`src/widget/sidebar/city.ts`、`src/window/editor/map.ts`、`src/window/hotkey_config.ts`、`src/window/hotkey_editor.ts`、`tool/ast/main.ts`。
+> 本节记录盘点当时的状态。这些改动已在后续提交中归档，当前工作区无未提交源码改动；详见 [status.md](status.md) 的「基线归档记录」。
+
+盘点时有 8 个已修改文件：`src/input/joystick.ts`、`src/translation/common.ts`、`src/widget/minimap.ts`、`src/widget/sidebar/city.ts`、`src/window/editor/map.ts`、`src/window/hotkey_config.ts`、`src/window/hotkey_editor.ts`、`tool/ast/main.ts`。
 
 未跟踪：`.codebuddy/`、`tool/ast/debug_tail.ts`、`tool/ast/fix_brace_init.ts`、`tool/ast/sysroot/`、多个 `src/translation/*.ts` 与 `src/widget/sidebar/*.ts`、`src/window/advisor/*.ts`、`src/window/editor/*.ts`。
 
-> 这些改动属于既有人工修正，不是本次文档提交的一部分。它们应作为 M0 审核的**首批样本**，逐文件确认后单独提交。
+归档结果：游戏逻辑文件（`7128b0e1`）与工具文件（`02517e27`）分组提交；`.codebuddy/` 为空模板，加入 `.gitignore`。它们作为 M0 审核的**首批样本**，台账标记 `PRIOR-SAMPLE` / `BASELINE`，状态仍为 `未开始`。
 
 ## 结论
 

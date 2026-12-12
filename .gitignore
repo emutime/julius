@@ -38,3 +38,6 @@ local.properties
 /android/play-publisher.json
 /android/julius/src/main/play
 node_modules
+
+# Agent tooling templates
+.codebuddy/
