@@ -1,6 +1,6 @@
 # 源码级对齐台账说明
 
-逐文件进度表：[alignment-tracker.csv](alignment-tracker.csv)（317 个游戏逻辑文件，可用表格软件筛选）。范围依据 [ADR-003](decisions/ADR-003-alignment-scope.md) 与 [ADR-009](decisions/ADR-009-alignment-scope-prune.md)。
+逐文件进度表：[alignment-tracker.csv](alignment-tracker.csv)（317 个游戏逻辑文件，可用表格软件筛选）。范围依据 [ADR-003](decisions/ADR-003-alignment-scope.md)。
 
 ## 台账字段
 
@@ -35,6 +35,6 @@
 
 ## 特殊说明
 
-- 平台适配层（`platform/`、`input/`、`graphics/`、`sound/`）**不在 M0 范围**，未列入台账（见 ADR-009）。
+- 平台适配层（`platform/`、`input/`、`graphics/`、`sound/`）**不在 M0 范围**，未列入台账（见 [ADR-003](decisions/ADR-003-alignment-scope.md)）。
 - 台账中 `PRIOR-SAMPLE`（6 个，已有人工修正）与 `BASELINE`（45 个，工具产物）标记为首批审核样本，优先审核。
 - 当前所有文件初始状态为 `未开始`，报告编号为空。审核开始后按流程填写。
