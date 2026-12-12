@@ -20,7 +20,7 @@
 
 ## 2. 允许差异登记
 
-以下差异允许存在，但必须登记（[ADR-003](01-decisions/ADR-003-alignment-scope.md)）：
+以下差异允许存在，但必须登记（[ADR-003](decisions/ADR-003-alignment-scope.md)）：
 
 | 类型 | C 写法 | TS 写法 | 是否影响行为 |
 |---|---|---|---|
@@ -33,7 +33,7 @@
 
 ## 3. 引用 / 指针关注点
 
-记录 `Ref<T>`、出参、指针语义的位置与判定（[ADR-004](01-decisions/ADR-004-reference-and-pointer.md) 待决议）：
+记录 `Ref<T>`、出参、指针语义的位置与判定（[ADR-004](decisions/ADR-004-reference-and-pointer.md) 待决议）：
 
 - 位置 / 说明：
 - 是否按临时方案处理：是 / 否
@@ -41,7 +41,7 @@
 
 ## 4. CRT 依赖
 
-登记依赖的 CRT/标准库 API 与语义风险（[ADR-005](01-decisions/ADR-005-crt-api.md) 待决议）：
+登记依赖的 CRT/标准库 API 与语义风险（[ADR-005](decisions/ADR-005-crt-api.md) 待决议）：
 
 | API | 位置 | 语义风险 | 是否待适配 |
 |---|---|---|---|

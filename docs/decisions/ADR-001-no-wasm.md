@@ -23,7 +23,7 @@ Julius 是 C 语言实现，天然适配 Emscripten/wasm 路线；上游本身�
 
 - 游戏逻辑必须逐文件与 C 源码核对，形成审核报告。
 - 平台适配层（渲染/输入/音频/文件）需用宿主 API 重写。
-- 性能风险保留在 [02-risk-register.md](../02-risk-register.md)，以 H5 主循环实测数据作为复评依据。
+- 性能风险保留在 [risk-register.md](../risk-register.md)，以 H5 主循环实测数据作为复评依据。
 
 ## 复评触发条件
 

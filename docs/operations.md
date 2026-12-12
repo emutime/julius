@@ -13,27 +13,27 @@
 
 ### 2.1 取任务
 
-1. 打开 [02-alignment-tracker.csv](02-alignment-tracker.csv)，按 `wave` 筛选，从 `未开始` 里取一个。
+1. 打开 [alignment-tracker.csv](alignment-tracker.csv)，按 `wave` 筛选，从 `未开始` 里取一个。
 2. 把该行 `status` 改为 `审核中`，填入 `reviewer`。
 3. 先审 `PRIOR-SAMPLE` / `UNTRACKED` 标记的文件——它们已有人工改动，最容易发现偏差。
 
 ### 2.2 审核
 
 1. 同时打开两列：`src/<ts_file>` 与 `src/<c_source>`。
-2. 按 [ADR-003](01-decisions/ADR-003-alignment-scope.md) 核对**游戏逻辑行为**：
+2. 按 [ADR-003](decisions/ADR-003-alignment-scope.md) 核对**游戏逻辑行为**：
    - 状态转移是否一致；
    - 数值/公式是否一致；
    - 事件与调用顺序是否一致；
    - 边界条件（空值、0、越界）是否一致；
    - 存档读写语义是否一致（若涉及）。
 3. **不要**要求变量名、初始化写法、类名、union 表示一致。但要把差异登记下来。
-4. 遇到引用/指针写法，按 [ADR-004](01-decisions/ADR-004-reference-and-pointer.md) 的临时方案判定并登记。
-5. 遇到 CRT API，按 [ADR-005](01-decisions/ADR-005-crt-api.md) 登记依赖与语义风险，不默认通过。
+4. 遇到引用/指针写法，按 [ADR-004](decisions/ADR-004-reference-and-pointer.md) 的临时方案判定并登记。
+5. 遇到 CRT API，按 [ADR-005](decisions/ADR-005-crt-api.md) 登记依赖与语义风险，不默认通过。
 6. 平台相关调用只登记依赖点，不在 M0 适配。
 
 ### 2.3 写报告与回填
 
-1. 复制 [02-review-report-template.md](02-review-report-template.md) 到 `doc/reports/RR-<三位序号>.md`。
+1. 复制 [review-report-template.md](review-report-template.md) 到 `docs/reports/RR-<三位序号>.md`。
 2. 填写核对表、差异登记、Ref/CRT/平台依赖、结论。
 3. 回填 CSV：
    - `status`：`已对齐` / `需返工`；
@@ -48,9 +48,9 @@
 
 ## 3. 已有改动的提交约定
 
-工作区已有 8 个修改文件和若干未跟踪文件（见 [01-as-is.md](01-as-is.md)）。它们属于人工修正，不是本次文档提交的内容。
+工作区已有 8 个修改文件和若干未跟踪文件（见 [as-is.md](as-is.md)）。它们属于人工修正，不是本次文档提交的内容。
 
-- 本次文档提交**只含 `doc/` 下的新文件**。
+- 文档变更**只含 `docs/` 下的文件**，与源码改动分开提交。
 - 已有改动的 `.ts` 文件在审核通过后，按审核报告逐批提交，提交信息注明对应的 `RR-xxx`。
 - `tool/ast/` 下的改动归档保留，不进入移植流程。
 
@@ -72,7 +72,7 @@ M1 开始前需先确定构建工具与入口，写入 ADR 或本节：
 npx tsc --noEmit
 
 # 查看台账统计（PowerShell）
-Import-Csv doc/02-alignment-tracker.csv | Group-Object status | Select-Object Name, Count
+Import-Csv docs/alignment-tracker.csv | Group-Object status | Select-Object Name, Count
 
 # 查看当前仓库状态
 git status --short

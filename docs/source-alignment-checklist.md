@@ -1,6 +1,6 @@
 # 02 源码级对齐台账说明
 
-逐文件进度表：[02-alignment-tracker.csv](02-alignment-tracker.csv)（353 个游戏逻辑文件，可用表格软件筛选）。
+逐文件进度表：[alignment-tracker.csv](alignment-tracker.csv)（353 个游戏逻辑文件，可用表格软件筛选）。
 
 ## 台账字段
 
@@ -12,7 +12,7 @@
 | ts_file | 待审核 TS 文件（相对 `src/`） |
 | c_source | 对照的 C 源文件（`.c` 优先，缺失时用 `.h`） |
 | status | `未开始` / `审核中` / `已对齐` / `需返工` / `不适用` |
-| report | 审核报告编号（如 `RR-001`），对应 `doc/reports/` 下的文件 |
+| report | 审核报告编号（如 `RR-001`），对应 `docs/reports/` 下的文件 |
 | reviewer | 审核人 |
 | date | 审核日期（YYYY-MM-DD） |
 | notes | 差异、关注点、阻塞项摘要 |
@@ -20,8 +20,8 @@
 ## 审核流程
 
 1. 从台账取一个 `未开始` 文件，状态改为 `审核中`，填写审核人。
-2. 打开 TS 文件与 `c_source` 对照，按 [ADR-003](01-decisions/ADR-003-alignment-scope.md) 判定行为是否等价。
-3. 写审核报告：复制 [02-review-report-template.md](02-review-report-template.md)，编号 `RR-xxx`，存到 `doc/reports/`。
+2. 打开 TS 文件与 `c_source` 对照，按 [ADR-003](decisions/ADR-003-alignment-scope.md) 判定行为是否等价。
+3. 写审核报告：复制 [review-report-template.md](review-report-template.md)，编号 `RR-xxx`，存到 `docs/reports/`。
 4. 回填台账：`status`、`report`、`date`、`notes`。
 5. 若不通过，状态设为 `需返工`，并在 notes 写明具体问题；修改后重新审核，报告编号沿用并追加修订记录。
 6. 遇到规则性问题（如某类 union 全部无法判定），先开 ADR，再继续审核。

@@ -18,12 +18,12 @@
 
 **排除**：平台适配层（`src/platform/`）、渲染/输入/音频/文件的宿主调用实现——这些只登记依赖点，留到 M1/M3。
 
-**判定**：见 [ADR-003](01-decisions/ADR-003-alignment-scope.md)。行为等价即通过；变量名、初始化、类名、union 表示允许差异，但必须登记。
+**判定**：见 [ADR-003](decisions/ADR-003-alignment-scope.md)。行为等价即通过；变量名、初始化、类名、union 表示允许差异，但必须登记。
 
 **交付物**：
 
-1. [02-alignment-tracker.csv](02-alignment-tracker.csv)：每个文件的状态、审核报告编号、审核人、日期。
-2. 每个已审核文件一份审核报告（模板见 [02-review-report-template.md](02-review-report-template.md)），放在 `doc/reports/`。
+1. [alignment-tracker.csv](alignment-tracker.csv)：每个文件的状态、审核报告编号、审核人、日期。
+2. 每个已审核文件一份审核报告（模板见 [review-report-template.md](review-report-template.md)），放在 `docs/reports/`。
 
 **状态取值**：`未开始` / `审核中` / `已对齐` / `需返工` / `不适用`（如 `types.d.ts`）。
 
@@ -38,7 +38,7 @@
 
 ## M1 H5 + Canvas 跑通主循环
 
-**依据**：[ADR-006](01-decisions/ADR-006-h5-canvas-first.md)。可与 M0 并行。
+**依据**：[ADR-006](decisions/ADR-006-h5-canvas-first.md)。可与 M0 并行。
 
 **范围**：构建链路、Canvas 渲染后端、主循环调度、最小输入。
 
@@ -69,7 +69,7 @@
 
 ## M3 微信小游戏移植
 
-**依据**：[ADR-007](01-decisions/ADR-007-wechat-port-milestone.md)。
+**依据**：[ADR-007](decisions/ADR-007-wechat-port-milestone.md)。
 
 **范围**：Adapter、平台接口微信实现、触摸映射、分包/包体、真机验证。
 
