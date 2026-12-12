@@ -19,7 +19,7 @@
 
 ### 2.2 审核
 
-1. 同时打开两列：`src/<ts_file>` 与 `src/<c_source>`。
+1. 打开 `src/<ts_file>` 与 `c_source` 列出的全部对照源（同名 `.c` / `.h`，多个用 ` + ` 连接）。对照范围与 import 的处理见 [source-alignment-checklist.md](source-alignment-checklist.md)「对照范围」——只有同名 C 文件的内容属于本文件移植范围，import 的其他模块不算。
 2. 按 [ADR-003](decisions/ADR-003-alignment-scope.md) 核对**游戏逻辑行为**：
    - 状态转移是否一致；
    - 数值/公式是否一致；

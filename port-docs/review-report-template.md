@@ -1,7 +1,7 @@
 # RR-xxx <文件名> 源码对齐审核报告
 
 - 审核文件：`src/<path>.ts`
-- 对照 C 源码：`src/<path>.c`（或 `.h`）
+- 对照 C 源码：`src/<path>.c` + `src/<path>.h`（按实际存在的同名文件列全；范围规则见 [source-alignment-checklist.md](source-alignment-checklist.md)「对照范围」）
 - 审核人：
 - 日期：YYYY-MM-DD
 - 结论：`通过` / `不通过-需返工` / `不适用`
