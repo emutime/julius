@@ -10,7 +10,7 @@
 
 - `onlyDirs` 只开启 4 个目录（`window/advisor`、`window/editor`、`translation`、`widget/sidebar`）。
 - 依赖 `CLANG_PATH` 与自建 `tool/ast/sysroot`。
-- 生成物大部分**只调通编译**，存在 C 残留（见 [as-is.md](../as-is.md)）。
+- 生成物大部分**只调通编译**，存在 C 残留（`Ref<T>` 出参、`export const enum`、自动编号类等）。
 - 已建立「已有 `.ts` 默认跳过、`FORCE_FILES` 强制重生成」的保护机制，说明生成物已经被大量人工修正。
 
 结论：该工具是半残品，继续用于扩产会引入不可控差异，并可能覆盖人工修正。
