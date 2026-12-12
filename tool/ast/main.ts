@@ -1,4 +1,5 @@
 import { execFile } from 'child_process';
+import * as fs from 'fs';
 import * as path from 'path';
 import * as tsMorph from 'ts-morph';
 import "./initialize";
@@ -12,36 +13,25 @@ import TransPrinter from './core/Printer/TransPrinter';
 import { SynxType } from './core/SynxType';
 import { traverse } from './core/Traverse';
 
+const clangBin = process.env.CLANG_PATH || 'D:\\exe\\clang\\bin\\clang.exe';
+
 const args = [
     '-Xclang',
     '-ast-dump=json',
     '-fsyntax-only',
     '-I./src',
     '-I./ext/png',
+    '-isystem./tool/ast/sysroot',
     '-D_CRT_SECURE_NO_WARNINGS', // 禁用CRT安全警告
     '-Wno-deprecated-declarations', // 禁用弃用函数警告
-    '-isystemC:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt',
-    '-isystemC:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.43.34808/include'
 ];
 
-const dirs = [
-    './src/building',
-    './src/city',
-    './src/core',
-    './src/editor',
-    './src/empire',
-    './src/figure',
-    './src/figuretype',
-    './src/game',
-    './src/graphics',
-    './src/input',
-    './src/map',
-    //'./src/platform',
-    './src/scenario',
-    './src/sound',
+// 只处理这些目录（为空则处理全部）
+const onlyDirs: string[] = [
+    './src/window/advisor',
+    './src/window/editor',
     './src/translation',
-    './src/widget',
-    './src/window',
+    './src/widget/sidebar',
 ];
 
 const except = [
@@ -49,7 +39,7 @@ const except = [
     './src/graphics/screenshot.h',
 ].map(filePath => path.resolve(process.cwd(), filePath));
 
-let files = dirs.map(dir => path.resolve(process.cwd(), dir)).map(dir => globSync(path.join(dir, '*.{c,h}').replace(/\\/g, '/'))).flat();
+let files = onlyDirs.map(dir => path.resolve(process.cwd(), dir)).map(dir => globSync(path.join(dir, '*.{c,h}').replace(/\\/g, '/'))).flat();
 
 files = files.filter(filePath => {
     return !except.some(except => filePath.includes(except));
@@ -59,7 +49,7 @@ files = files.filter(filePath => {
 
 function clangParseAst(args: string[]) {
     return new Promise<string>((resolve, reject) => {
-        execFile("clang", args, { encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024 }, (error, stdout, stderr) => {
+        execFile(clangBin, args, { encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024 }, (error, stdout, stderr) => {
             if (error) {
                 reject(error);
             } else if (stderr) {
@@ -103,6 +93,18 @@ async function main() {
     });
 
     const project = new tsMorph.Project();
+
+    // 跳过已有 .ts 的文件对，避免覆盖已翻译/手工修正过的文件
+    // FORCE_FILES=name1,name2 可强制重新生成指定文件对
+    const forceFiles = (process.env.FORCE_FILES || '').split(',').map(s => s.trim()).filter(s => s.length > 0);
+    Array.from(sourceFilesPair.keys()).forEach(key => {
+        if (fs.existsSync(`${key}.ts`)) {
+            const base = path.basename(key);
+            if (!forceFiles.includes(base)) {
+                sourceFilesPair.delete(key);
+            }
+        }
+    });
 
     sourceFilesPair.forEach((pair, key) => {
         const tsFilePath = `${key}.ts`;
