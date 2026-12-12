@@ -30,6 +30,7 @@
 4. 遇到引用/指针写法，按 [ADR-004](decisions/ADR-004-reference-and-pointer.md) 的临时方案判定并登记。
 5. 遇到 CRT API，按 [ADR-005](decisions/ADR-005-crt-api.md) 登记依赖与语义风险，不默认通过。
 6. 平台相关调用只登记依赖点，不在 M0 适配。
+7. 原项目内容与目录结构为只读（见 [charter.md](charter.md)「只读边界」）：对照的 `.c` / `.h` 只读不改，发现问题写入审核报告，不改上游文件。
 
 ### 2.3 写报告与回填
 
