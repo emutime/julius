@@ -1,6 +1,6 @@
 # 源码级对齐台账说明
 
-逐文件进度表：[alignment-tracker.csv](alignment-tracker.csv)（353 个游戏逻辑文件，可用表格软件筛选）。
+逐文件进度表：[alignment-tracker.csv](alignment-tracker.csv)（317 个游戏逻辑文件，可用表格软件筛选）。范围依据 [ADR-003](decisions/ADR-003-alignment-scope.md) 与 [ADR-009](decisions/ADR-009-alignment-scope-prune.md)。
 
 ## 台账字段
 
@@ -30,11 +30,11 @@
 
 - **W1**：`core/`、`game/` —— 基础设施与主循环，后续所有模块依赖，先审。
 - **W2**：`building/`、`city/`、`map/`、`figure/`、`figuretype/`、`empire/`、`scenario/`、`editor/` —— 玩法核心。
-- **W3**：`graphics/`、`input/`、`sound/`、`widget/`、`window/` —— UI 与交互，量大，依赖 W1/W2 的结论。
+- **W3**：`widget/`、`window/` —— UI 与交互，量大，依赖 W1/W2 的结论。
 - **W4**：`translation/` —— 数据型文件，行为核对相对简单；`types.d.ts` 标 `不适用`。
 
 ## 特殊说明
 
-- `src/platform/file_manager.ts` 属于平台适配层，**不在 M0 范围**，未列入台账。
-- 工作区已有的 8 个修改文件（`joystick.ts`、`common.ts`、`minimap.ts`、`sidebar/city.ts`、`editor/map.ts`、`hotkey_config.ts`、`hotkey_editor.ts`、`tool/ast/main.ts`）应作为首批审核样本。除 `tool/ast/main.ts`（工具文件，归档保留）外，均已在台账中标注。
+- 平台适配层（`platform/`、`input/`、`graphics/`、`sound/`）**不在 M0 范围**，未列入台账（见 ADR-009）。
+- 台账中 `PRIOR-SAMPLE`（6 个，已有人工修正）与 `BASELINE`（45 个，工具产物）标记为首批审核样本，优先审核。
 - 当前所有文件初始状态为 `未开始`，报告编号为空。审核开始后按流程填写。

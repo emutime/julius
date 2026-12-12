@@ -14,7 +14,7 @@
 | [charter.md](charter.md) | 项目章程：目标、非目标、关键定义、平台硬约束 |
 | [as-is.md](as-is.md) | 仓库现状盘点：代码规模、工具状态、工作区已有改动 |
 | [roadmap.md](roadmap.md) | 里程碑 `M0–M4` 的**唯一定义处**：编号、顺序、范围、退出条件 |
-| [alignment-tracker.csv](alignment-tracker.csv) | 353 个游戏逻辑文件的对齐进度表（可筛选） |
+| [alignment-tracker.csv](alignment-tracker.csv) | 317 个游戏逻辑文件的对齐进度表（可筛选） |
 | [source-alignment-checklist.md](source-alignment-checklist.md) | 对齐台账的规则、状态定义、审核流程 |
 | [review-report-template.md](review-report-template.md) | 单文件源码对齐审核报告模板 |
 | [decisions/README.md](decisions/README.md) | ADR 索引与模板；含「待决议」清单 |

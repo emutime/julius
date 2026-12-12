@@ -143,212 +143,176 @@
 142,W1,game,game/time.ts,game/time.c,未开始,,,,
 143,W1,game,game/tutorial.ts,game/tutorial.c,未开始,,,,
 144,W1,game,game/undo.ts,game/undo.c,未开始,,,,
-145,W3,graphics,graphics/arrow_button.ts,graphics/arrow_button.c,未开始,,,,
-146,W3,graphics,graphics/button.ts,graphics/button.c,未开始,,,,
-147,W3,graphics,graphics/color.ts,graphics/color.h,未开始,,,,
-148,W3,graphics,graphics/font.ts,graphics/font.c,未开始,,,,
-149,W3,graphics,graphics/generic_button.ts,graphics/generic_button.c,未开始,,,,
-150,W3,graphics,graphics/graphics.ts,graphics/graphics.c,未开始,,,,
-151,W3,graphics,graphics/image.ts,graphics/image.c,未开始,,,,
-152,W3,graphics,graphics/image_button.ts,graphics/image_button.c,未开始,,,,
-153,W3,graphics,graphics/lang_text.ts,graphics/lang_text.c,未开始,,,,
-154,W3,graphics,graphics/menu.ts,graphics/menu.c,未开始,,,,
-155,W3,graphics,graphics/panel.ts,graphics/panel.c,未开始,,,,
-156,W3,graphics,graphics/rich_text.ts,graphics/rich_text.c,未开始,,,,
-157,W3,graphics,graphics/screen.ts,graphics/screen.c,未开始,,,,
-158,W3,graphics,graphics/screenshot.ts,graphics/screenshot.c,未开始,,,,
-159,W3,graphics,graphics/scrollbar.ts,graphics/scrollbar.c,未开始,,,,
-160,W3,graphics,graphics/text.ts,graphics/text.c,未开始,,,,
-161,W3,graphics,graphics/tooltip.ts,graphics/tooltip.c,未开始,,,,
-162,W3,graphics,graphics/video.ts,graphics/video.c,未开始,,,,
-163,W3,graphics,graphics/warning.ts,graphics/warning.c,未开始,,,,
-164,W3,graphics,graphics/window.ts,graphics/window.c,未开始,,,,
-165,W3,input,input/cursor.ts,input/cursor.c,未开始,,,,
-166,W3,input,input/hotkey.ts,input/hotkey.c,未开始,,,,
-167,W3,input,input/input.ts,input/input.c,未开始,,,,
-168,W3,input,input/joystick.ts,input/joystick.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
-169,W3,input,input/keyboard.ts,input/keyboard.c,未开始,,,,
-170,W3,input,input/keys.ts,input/keys.c,未开始,,,,
-171,W3,input,input/mouse.ts,input/mouse.c,未开始,,,,
-172,W3,input,input/scroll.ts,input/scroll.c,未开始,,,,
-173,W3,input,input/touch.ts,input/touch.c,未开始,,,,
-174,W2,map,map/aqueduct.ts,map/aqueduct.c,未开始,,,,
-175,W2,map,map/bookmark.ts,map/bookmark.c,未开始,,,,
-176,W2,map,map/bridge.ts,map/bridge.c,未开始,,,,
-177,W2,map,map/building.ts,map/building.c,未开始,,,,
-178,W2,map,map/building_tiles.ts,map/building_tiles.c,未开始,,,,
-179,W2,map,map/data.ts,map/data.h,未开始,,,,
-180,W2,map,map/desirability.ts,map/desirability.c,未开始,,,,
-181,W2,map,map/elevation.ts,map/elevation.c,未开始,,,,
-182,W2,map,map/figure.ts,map/figure.c,未开始,,,,
-183,W2,map,map/grid.ts,map/grid.c,未开始,,,,
-184,W2,map,map/image.ts,map/image.c,未开始,,,,
-185,W2,map,map/image_context.ts,map/image_context.c,未开始,,,,
-186,W2,map,map/natives.ts,map/natives.c,未开始,,,,
-187,W2,map,map/orientation.ts,map/orientation.c,未开始,,,,
-188,W2,map,map/point.ts,map/point.c,未开始,,,,
-189,W2,map,map/property.ts,map/property.c,未开始,,,,
-190,W2,map,map/random.ts,map/random.c,未开始,,,,
-191,W2,map,map/ring.ts,map/ring.c,未开始,,,,
-192,W2,map,map/road_access.ts,map/road_access.c,未开始,,,,
-193,W2,map,map/road_aqueduct.ts,map/road_aqueduct.c,未开始,,,,
-194,W2,map,map/road_network.ts,map/road_network.c,未开始,,,,
-195,W2,map,map/routing.ts,map/routing.c,未开始,,,,
-196,W2,map,map/routing_data.ts,map/routing_data.c,未开始,,,,
-197,W2,map,map/routing_path.ts,map/routing_path.c,未开始,,,,
-198,W2,map,map/routing_terrain.ts,map/routing_terrain.c,未开始,,,,
-199,W2,map,map/soldier_strength.ts,map/soldier_strength.c,未开始,,,,
-200,W2,map,map/sprite.ts,map/sprite.c,未开始,,,,
-201,W2,map,map/terrain.ts,map/terrain.c,未开始,,,,
-202,W2,map,map/tiles.ts,map/tiles.c,未开始,,,,
-203,W2,map,map/water.ts,map/water.c,未开始,,,,
-204,W2,map,map/water_supply.ts,map/water_supply.c,未开始,,,,
-205,W2,scenario,scenario/building.ts,scenario/building.c,未开始,,,,
-206,W2,scenario,scenario/criteria.ts,scenario/criteria.c,未开始,,,,
-207,W2,scenario,scenario/data.ts,scenario/data.h,未开始,,,,
-208,W2,scenario,scenario/demand_change.ts,scenario/demand_change.c,未开始,,,,
-209,W2,scenario,scenario/distant_battle.ts,scenario/distant_battle.c,未开始,,,,
-210,W2,scenario,scenario/earthquake.ts,scenario/earthquake.c,未开始,,,,
-211,W2,scenario,scenario/editor.ts,scenario/editor.c,未开始,,,,
-212,W2,scenario,scenario/editor_events.ts,scenario/editor_events.c,未开始,,,,
-213,W2,scenario,scenario/editor_map.ts,scenario/editor_map.c,未开始,,,,
-214,W2,scenario,scenario/emperor_change.ts,scenario/emperor_change.c,未开始,,,,
-215,W2,scenario,scenario/empire.ts,scenario/empire.c,未开始,,,,
-216,W2,scenario,scenario/gladiator_revolt.ts,scenario/gladiator_revolt.c,未开始,,,,
-217,W2,scenario,scenario/invasion.ts,scenario/invasion.c,未开始,,,,
-218,W2,scenario,scenario/map.ts,scenario/map.c,未开始,,,,
-219,W2,scenario,scenario/price_change.ts,scenario/price_change.c,未开始,,,,
-220,W2,scenario,scenario/property.ts,scenario/property.c,未开始,,,,
-221,W2,scenario,scenario/random_event.ts,scenario/random_event.c,未开始,,,,
-222,W2,scenario,scenario/request.ts,scenario/request.c,未开始,,,,
-223,W2,scenario,scenario/scenario.ts,scenario/scenario.c,未开始,,,,
-224,W2,scenario,scenario/types.ts,scenario/types.h,未开始,,,,
-225,W3,sound,sound/channel.ts,sound/channel.h,未开始,,,,
-226,W3,sound,sound/city.ts,sound/city.c,未开始,,,,
-227,W3,sound,sound/device.ts,sound/device.h,未开始,,,,
-228,W3,sound,sound/effect.ts,sound/effect.c,未开始,,,,
-229,W3,sound,sound/music.ts,sound/music.c,未开始,,,,
-230,W3,sound,sound/speech.ts,sound/speech.c,未开始,,,,
-231,W3,sound,sound/system.ts,sound/system.c,未开始,,,,
-232,W4,translation,translation/common.ts,translation/common.h,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
-233,W4,translation,translation/czech.ts,translation/czech.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-234,W4,translation,translation/english.ts,translation/english.c,未开始,,,,
-235,W4,translation,translation/french.ts,translation/french.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-236,W4,translation,translation/german.ts,translation/german.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-237,W4,translation,translation/greek.ts,translation/greek.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-238,W4,translation,translation/italian.ts,translation/italian.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-239,W4,translation,translation/japanese.ts,translation/japanese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-240,W4,translation,translation/korean.ts,translation/korean.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-241,W4,translation,translation/polish.ts,translation/polish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-242,W4,translation,translation/portuguese.ts,translation/portuguese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-243,W4,translation,translation/russian.ts,translation/russian.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-244,W4,translation,translation/simplified_chinese.ts,translation/simplified_chinese.c,未开始,,,,
-245,W4,translation,translation/spanish.ts,translation/spanish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-246,W4,translation,translation/swedish.ts,translation/swedish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-247,W4,translation,translation/traditional_chinese.ts,translation/traditional_chinese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-248,W4,translation,translation/translation.ts,translation/translation.c,未开始,,,,
-249,W4,(root),types.d.ts,none,不适用,,,,type declaration only
-250,W3,widget,widget/city.ts,widget/city.c,未开始,,,,
-251,W3,widget,widget/city_bridge.ts,widget/city_bridge.c,未开始,,,,
-252,W3,widget,widget/city_building_ghost.ts,widget/city_building_ghost.c,未开始,,,,
-253,W3,widget,widget/city_figure.ts,widget/city_figure.c,未开始,,,,
-254,W3,widget,widget/city_overlay.ts,widget/city_overlay.h,未开始,,,,
-255,W3,widget,widget/city_overlay_education.ts,widget/city_overlay_education.c,未开始,,,,
-256,W3,widget,widget/city_overlay_entertainment.ts,widget/city_overlay_entertainment.c,未开始,,,,
-257,W3,widget,widget/city_overlay_health.ts,widget/city_overlay_health.c,未开始,,,,
-258,W3,widget,widget/city_overlay_other.ts,widget/city_overlay_other.c,未开始,,,,
-259,W3,widget,widget/city_overlay_risks.ts,widget/city_overlay_risks.c,未开始,,,,
-260,W3,widget,widget/city_with_overlay.ts,widget/city_with_overlay.c,未开始,,,,
-261,W3,widget,widget/city_without_overlay.ts,widget/city_without_overlay.c,未开始,,,,
-262,W3,widget,widget/input_box.ts,widget/input_box.c,未开始,,,,
-263,W3,widget,widget/map_editor.ts,widget/map_editor.c,未开始,,,,
-264,W3,widget,widget/map_editor_tool.ts,widget/map_editor_tool.c,未开始,,,,
-265,W3,widget,widget/minimap.ts,widget/minimap.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
-266,W3,widget,widget/scenario_minimap.ts,widget/scenario_minimap.c,未开始,,,,
-267,W3,widget,widget/sidebar/city.ts,widget/sidebar/city.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
-268,W3,widget,widget/sidebar/common.ts,widget/sidebar/common.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-269,W3,widget,widget/sidebar/editor.ts,widget/sidebar/editor.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-270,W3,widget,widget/sidebar/extra.ts,widget/sidebar/extra.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-271,W3,widget,widget/sidebar/military.ts,widget/sidebar/military.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-272,W3,widget,widget/sidebar/slide.ts,widget/sidebar/slide.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-273,W3,widget,widget/top_menu.ts,widget/top_menu.c,未开始,,,,
-274,W3,widget,widget/top_menu_editor.ts,widget/top_menu_editor.c,未开始,,,,
-275,W3,window,window/advisor/chief.ts,window/advisor/chief.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-276,W3,window,window/advisor/education.ts,window/advisor/education.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-277,W3,window,window/advisor/entertainment.ts,window/advisor/entertainment.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-278,W3,window,window/advisor/financial.ts,window/advisor/financial.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-279,W3,window,window/advisor/health.ts,window/advisor/health.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-280,W3,window,window/advisor/imperial.ts,window/advisor/imperial.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-281,W3,window,window/advisor/labor.ts,window/advisor/labor.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-282,W3,window,window/advisor/military.ts,window/advisor/military.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-283,W3,window,window/advisor/population.ts,window/advisor/population.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-284,W3,window,window/advisor/ratings.ts,window/advisor/ratings.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-285,W3,window,window/advisor/religion.ts,window/advisor/religion.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-286,W3,window,window/advisor/trade.ts,window/advisor/trade.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-287,W3,window,window/advisors.ts,window/advisors.c,未开始,,,,
-288,W3,window,window/build_menu.ts,window/build_menu.c,未开始,,,,
-289,W3,window,window/building/common.ts,window/building/common.c,未开始,,,,
-290,W3,window,window/building/culture.ts,window/building/culture.c,未开始,,,,
-291,W3,window,window/building/distribution.ts,window/building/distribution.c,未开始,,,,
-292,W3,window,window/building/figures.ts,window/building/figures.c,未开始,,,,
-293,W3,window,window/building/government.ts,window/building/government.c,未开始,,,,
-294,W3,window,window/building/house.ts,window/building/house.c,未开始,,,,
-295,W3,window,window/building/industry.ts,window/building/industry.c,未开始,,,,
-296,W3,window,window/building/military.ts,window/building/military.c,未开始,,,,
-297,W3,window,window/building/terrain.ts,window/building/terrain.c,未开始,,,,
-298,W3,window,window/building/utility.ts,window/building/utility.c,未开始,,,,
-299,W3,window,window/building_info.ts,window/building_info.c,未开始,,,,
-300,W3,window,window/cck_selection.ts,window/cck_selection.c,未开始,,,,
-301,W3,window,window/city.ts,window/city.c,未开始,,,,
-302,W3,window,window/config.ts,window/config.c,未开始,,,,
-303,W3,window,window/difficulty_options.ts,window/difficulty_options.c,未开始,,,,
-304,W3,window,window/display_options.ts,window/display_options.c,未开始,,,,
-305,W3,window,window/donate_to_city.ts,window/donate_to_city.c,未开始,,,,
-306,W3,window,window/editor/allowed_buildings.ts,window/editor/allowed_buildings.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-307,W3,window,window/editor/attributes.ts,window/editor/attributes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-308,W3,window,window/editor/build_menu.ts,window/editor/build_menu.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-309,W3,window,window/editor/demand_changes.ts,window/editor/demand_changes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-310,W3,window,window/editor/edit_demand_change.ts,window/editor/edit_demand_change.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-311,W3,window,window/editor/edit_invasion.ts,window/editor/edit_invasion.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-312,W3,window,window/editor/edit_price_change.ts,window/editor/edit_price_change.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-313,W3,window,window/editor/edit_request.ts,window/editor/edit_request.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-314,W3,window,window/editor/empire.ts,window/editor/empire.c,未开始,,,,
-315,W3,window,window/editor/invasions.ts,window/editor/invasions.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-316,W3,window,window/editor/map.ts,window/editor/map.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
-317,W3,window,window/editor/price_changes.ts,window/editor/price_changes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-318,W3,window,window/editor/requests.ts,window/editor/requests.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-319,W3,window,window/editor/special_events.ts,window/editor/special_events.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-320,W3,window,window/editor/start_year.ts,window/editor/start_year.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-321,W3,window,window/editor/starting_conditions.ts,window/editor/starting_conditions.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-322,W3,window,window/editor/win_criteria.ts,window/editor/win_criteria.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
-323,W3,window,window/empire.ts,window/empire.c,未开始,,,,
-324,W3,window,window/file_dialog.ts,window/file_dialog.c,未开始,,,,
-325,W3,window,window/gift_to_emperor.ts,window/gift_to_emperor.c,未开始,,,,
-326,W3,window,window/hold_festival.ts,window/hold_festival.c,未开始,,,,
-327,W3,window,window/hotkey_config.ts,window/hotkey_config.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
-328,W3,window,window/hotkey_editor.ts,window/hotkey_editor.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
-329,W3,window,window/intermezzo.ts,window/intermezzo.c,未开始,,,,
-330,W3,window,window/intro_video.ts,window/intro_video.c,未开始,,,,
-331,W3,window,window/labor_priority.ts,window/labor_priority.c,未开始,,,,
-332,W3,window,window/logo.ts,window/logo.c,未开始,,,,
-333,W3,window,window/main_menu.ts,window/main_menu.c,未开始,,,,
-334,W3,window,window/message_dialog.ts,window/message_dialog.c,未开始,,,,
-335,W3,window,window/message_list.ts,window/message_list.c,未开始,,,,
-336,W3,window,window/military_menu.ts,window/military_menu.c,未开始,,,,
-337,W3,window,window/mission_briefing.ts,window/mission_briefing.c,未开始,,,,
-338,W3,window,window/mission_end.ts,window/mission_end.c,未开始,,,,
-339,W3,window,window/mission_selection.ts,window/mission_selection.c,未开始,,,,
-340,W3,window,window/new_career.ts,window/new_career.c,未开始,,,,
-341,W3,window,window/numeric_input.ts,window/numeric_input.c,未开始,,,,
-342,W3,window,window/overlay_menu.ts,window/overlay_menu.c,未开始,,,,
-343,W3,window,window/plain_message_dialog.ts,window/plain_message_dialog.c,未开始,,,,
-344,W3,window,window/popup_dialog.ts,window/popup_dialog.c,未开始,,,,
-345,W3,window,window/resource_settings.ts,window/resource_settings.c,未开始,,,,
-346,W3,window,window/select_list.ts,window/select_list.c,未开始,,,,
-347,W3,window,window/set_salary.ts,window/set_salary.c,未开始,,,,
-348,W3,window,window/sound_options.ts,window/sound_options.c,未开始,,,,
-349,W3,window,window/speed_options.ts,window/speed_options.c,未开始,,,,
-350,W3,window,window/trade_opened.ts,window/trade_opened.c,未开始,,,,
-351,W3,window,window/trade_prices.ts,window/trade_prices.c,未开始,,,,
-352,W3,window,window/victory_dialog.ts,window/victory_dialog.c,未开始,,,,
-353,W3,window,window/victory_video.ts,window/victory_video.c,未开始,,,,
+145,W2,map,map/aqueduct.ts,map/aqueduct.c,未开始,,,,
+146,W2,map,map/bookmark.ts,map/bookmark.c,未开始,,,,
+147,W2,map,map/bridge.ts,map/bridge.c,未开始,,,,
+148,W2,map,map/building.ts,map/building.c,未开始,,,,
+149,W2,map,map/building_tiles.ts,map/building_tiles.c,未开始,,,,
+150,W2,map,map/data.ts,map/data.h,未开始,,,,
+151,W2,map,map/desirability.ts,map/desirability.c,未开始,,,,
+152,W2,map,map/elevation.ts,map/elevation.c,未开始,,,,
+153,W2,map,map/figure.ts,map/figure.c,未开始,,,,
+154,W2,map,map/grid.ts,map/grid.c,未开始,,,,
+155,W2,map,map/image.ts,map/image.c,未开始,,,,
+156,W2,map,map/image_context.ts,map/image_context.c,未开始,,,,
+157,W2,map,map/natives.ts,map/natives.c,未开始,,,,
+158,W2,map,map/orientation.ts,map/orientation.c,未开始,,,,
+159,W2,map,map/point.ts,map/point.c,未开始,,,,
+160,W2,map,map/property.ts,map/property.c,未开始,,,,
+161,W2,map,map/random.ts,map/random.c,未开始,,,,
+162,W2,map,map/ring.ts,map/ring.c,未开始,,,,
+163,W2,map,map/road_access.ts,map/road_access.c,未开始,,,,
+164,W2,map,map/road_aqueduct.ts,map/road_aqueduct.c,未开始,,,,
+165,W2,map,map/road_network.ts,map/road_network.c,未开始,,,,
+166,W2,map,map/routing.ts,map/routing.c,未开始,,,,
+167,W2,map,map/routing_data.ts,map/routing_data.c,未开始,,,,
+168,W2,map,map/routing_path.ts,map/routing_path.c,未开始,,,,
+169,W2,map,map/routing_terrain.ts,map/routing_terrain.c,未开始,,,,
+170,W2,map,map/soldier_strength.ts,map/soldier_strength.c,未开始,,,,
+171,W2,map,map/sprite.ts,map/sprite.c,未开始,,,,
+172,W2,map,map/terrain.ts,map/terrain.c,未开始,,,,
+173,W2,map,map/tiles.ts,map/tiles.c,未开始,,,,
+174,W2,map,map/water.ts,map/water.c,未开始,,,,
+175,W2,map,map/water_supply.ts,map/water_supply.c,未开始,,,,
+176,W2,scenario,scenario/building.ts,scenario/building.c,未开始,,,,
+177,W2,scenario,scenario/criteria.ts,scenario/criteria.c,未开始,,,,
+178,W2,scenario,scenario/data.ts,scenario/data.h,未开始,,,,
+179,W2,scenario,scenario/demand_change.ts,scenario/demand_change.c,未开始,,,,
+180,W2,scenario,scenario/distant_battle.ts,scenario/distant_battle.c,未开始,,,,
+181,W2,scenario,scenario/earthquake.ts,scenario/earthquake.c,未开始,,,,
+182,W2,scenario,scenario/editor.ts,scenario/editor.c,未开始,,,,
+183,W2,scenario,scenario/editor_events.ts,scenario/editor_events.c,未开始,,,,
+184,W2,scenario,scenario/editor_map.ts,scenario/editor_map.c,未开始,,,,
+185,W2,scenario,scenario/emperor_change.ts,scenario/emperor_change.c,未开始,,,,
+186,W2,scenario,scenario/empire.ts,scenario/empire.c,未开始,,,,
+187,W2,scenario,scenario/gladiator_revolt.ts,scenario/gladiator_revolt.c,未开始,,,,
+188,W2,scenario,scenario/invasion.ts,scenario/invasion.c,未开始,,,,
+189,W2,scenario,scenario/map.ts,scenario/map.c,未开始,,,,
+190,W2,scenario,scenario/price_change.ts,scenario/price_change.c,未开始,,,,
+191,W2,scenario,scenario/property.ts,scenario/property.c,未开始,,,,
+192,W2,scenario,scenario/random_event.ts,scenario/random_event.c,未开始,,,,
+193,W2,scenario,scenario/request.ts,scenario/request.c,未开始,,,,
+194,W2,scenario,scenario/scenario.ts,scenario/scenario.c,未开始,,,,
+195,W2,scenario,scenario/types.ts,scenario/types.h,未开始,,,,
+196,W4,translation,translation/common.ts,translation/common.h,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+197,W4,translation,translation/czech.ts,translation/czech.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+198,W4,translation,translation/english.ts,translation/english.c,未开始,,,,
+199,W4,translation,translation/french.ts,translation/french.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+200,W4,translation,translation/german.ts,translation/german.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+201,W4,translation,translation/greek.ts,translation/greek.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+202,W4,translation,translation/italian.ts,translation/italian.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+203,W4,translation,translation/japanese.ts,translation/japanese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+204,W4,translation,translation/korean.ts,translation/korean.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+205,W4,translation,translation/polish.ts,translation/polish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+206,W4,translation,translation/portuguese.ts,translation/portuguese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+207,W4,translation,translation/russian.ts,translation/russian.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+208,W4,translation,translation/simplified_chinese.ts,translation/simplified_chinese.c,未开始,,,,
+209,W4,translation,translation/spanish.ts,translation/spanish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+210,W4,translation,translation/swedish.ts,translation/swedish.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+211,W4,translation,translation/traditional_chinese.ts,translation/traditional_chinese.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+212,W4,translation,translation/translation.ts,translation/translation.c,未开始,,,,
+213,W4,(root),types.d.ts,none,不适用,,,,type declaration only
+214,W3,widget,widget/city.ts,widget/city.c,未开始,,,,
+215,W3,widget,widget/city_bridge.ts,widget/city_bridge.c,未开始,,,,
+216,W3,widget,widget/city_building_ghost.ts,widget/city_building_ghost.c,未开始,,,,
+217,W3,widget,widget/city_figure.ts,widget/city_figure.c,未开始,,,,
+218,W3,widget,widget/city_overlay.ts,widget/city_overlay.h,未开始,,,,
+219,W3,widget,widget/city_overlay_education.ts,widget/city_overlay_education.c,未开始,,,,
+220,W3,widget,widget/city_overlay_entertainment.ts,widget/city_overlay_entertainment.c,未开始,,,,
+221,W3,widget,widget/city_overlay_health.ts,widget/city_overlay_health.c,未开始,,,,
+222,W3,widget,widget/city_overlay_other.ts,widget/city_overlay_other.c,未开始,,,,
+223,W3,widget,widget/city_overlay_risks.ts,widget/city_overlay_risks.c,未开始,,,,
+224,W3,widget,widget/city_with_overlay.ts,widget/city_with_overlay.c,未开始,,,,
+225,W3,widget,widget/city_without_overlay.ts,widget/city_without_overlay.c,未开始,,,,
+226,W3,widget,widget/input_box.ts,widget/input_box.c,未开始,,,,
+227,W3,widget,widget/map_editor.ts,widget/map_editor.c,未开始,,,,
+228,W3,widget,widget/map_editor_tool.ts,widget/map_editor_tool.c,未开始,,,,
+229,W3,widget,widget/minimap.ts,widget/minimap.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+230,W3,widget,widget/scenario_minimap.ts,widget/scenario_minimap.c,未开始,,,,
+231,W3,widget,widget/sidebar/city.ts,widget/sidebar/city.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+232,W3,widget,widget/sidebar/common.ts,widget/sidebar/common.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+233,W3,widget,widget/sidebar/editor.ts,widget/sidebar/editor.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+234,W3,widget,widget/sidebar/extra.ts,widget/sidebar/extra.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+235,W3,widget,widget/sidebar/military.ts,widget/sidebar/military.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+236,W3,widget,widget/sidebar/slide.ts,widget/sidebar/slide.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+237,W3,widget,widget/top_menu.ts,widget/top_menu.c,未开始,,,,
+238,W3,widget,widget/top_menu_editor.ts,widget/top_menu_editor.c,未开始,,,,
+239,W3,window,window/advisor/chief.ts,window/advisor/chief.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+240,W3,window,window/advisor/education.ts,window/advisor/education.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+241,W3,window,window/advisor/entertainment.ts,window/advisor/entertainment.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+242,W3,window,window/advisor/financial.ts,window/advisor/financial.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+243,W3,window,window/advisor/health.ts,window/advisor/health.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+244,W3,window,window/advisor/imperial.ts,window/advisor/imperial.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+245,W3,window,window/advisor/labor.ts,window/advisor/labor.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+246,W3,window,window/advisor/military.ts,window/advisor/military.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+247,W3,window,window/advisor/population.ts,window/advisor/population.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+248,W3,window,window/advisor/ratings.ts,window/advisor/ratings.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+249,W3,window,window/advisor/religion.ts,window/advisor/religion.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+250,W3,window,window/advisor/trade.ts,window/advisor/trade.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+251,W3,window,window/advisors.ts,window/advisors.c,未开始,,,,
+252,W3,window,window/build_menu.ts,window/build_menu.c,未开始,,,,
+253,W3,window,window/building/common.ts,window/building/common.c,未开始,,,,
+254,W3,window,window/building/culture.ts,window/building/culture.c,未开始,,,,
+255,W3,window,window/building/distribution.ts,window/building/distribution.c,未开始,,,,
+256,W3,window,window/building/figures.ts,window/building/figures.c,未开始,,,,
+257,W3,window,window/building/government.ts,window/building/government.c,未开始,,,,
+258,W3,window,window/building/house.ts,window/building/house.c,未开始,,,,
+259,W3,window,window/building/industry.ts,window/building/industry.c,未开始,,,,
+260,W3,window,window/building/military.ts,window/building/military.c,未开始,,,,
+261,W3,window,window/building/terrain.ts,window/building/terrain.c,未开始,,,,
+262,W3,window,window/building/utility.ts,window/building/utility.c,未开始,,,,
+263,W3,window,window/building_info.ts,window/building_info.c,未开始,,,,
+264,W3,window,window/cck_selection.ts,window/cck_selection.c,未开始,,,,
+265,W3,window,window/city.ts,window/city.c,未开始,,,,
+266,W3,window,window/config.ts,window/config.c,未开始,,,,
+267,W3,window,window/difficulty_options.ts,window/difficulty_options.c,未开始,,,,
+268,W3,window,window/display_options.ts,window/display_options.c,未开始,,,,
+269,W3,window,window/donate_to_city.ts,window/donate_to_city.c,未开始,,,,
+270,W3,window,window/editor/allowed_buildings.ts,window/editor/allowed_buildings.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+271,W3,window,window/editor/attributes.ts,window/editor/attributes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+272,W3,window,window/editor/build_menu.ts,window/editor/build_menu.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+273,W3,window,window/editor/demand_changes.ts,window/editor/demand_changes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+274,W3,window,window/editor/edit_demand_change.ts,window/editor/edit_demand_change.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+275,W3,window,window/editor/edit_invasion.ts,window/editor/edit_invasion.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+276,W3,window,window/editor/edit_price_change.ts,window/editor/edit_price_change.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+277,W3,window,window/editor/edit_request.ts,window/editor/edit_request.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+278,W3,window,window/editor/empire.ts,window/editor/empire.c,未开始,,,,
+279,W3,window,window/editor/invasions.ts,window/editor/invasions.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+280,W3,window,window/editor/map.ts,window/editor/map.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+281,W3,window,window/editor/price_changes.ts,window/editor/price_changes.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+282,W3,window,window/editor/requests.ts,window/editor/requests.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+283,W3,window,window/editor/special_events.ts,window/editor/special_events.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+284,W3,window,window/editor/start_year.ts,window/editor/start_year.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+285,W3,window,window/editor/starting_conditions.ts,window/editor/starting_conditions.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+286,W3,window,window/editor/win_criteria.ts,window/editor/win_criteria.c,未开始,,,,BASELINE: 工具产物基线，优先审核（已归档 7128b0e1）
+287,W3,window,window/empire.ts,window/empire.c,未开始,,,,
+288,W3,window,window/file_dialog.ts,window/file_dialog.c,未开始,,,,
+289,W3,window,window/gift_to_emperor.ts,window/gift_to_emperor.c,未开始,,,,
+290,W3,window,window/hold_festival.ts,window/hold_festival.c,未开始,,,,
+291,W3,window,window/hotkey_config.ts,window/hotkey_config.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+292,W3,window,window/hotkey_editor.ts,window/hotkey_editor.c,未开始,,,,PRIOR-SAMPLE: 已有人工修正，优先审核（已归档 7128b0e1）
+293,W3,window,window/intermezzo.ts,window/intermezzo.c,未开始,,,,
+294,W3,window,window/intro_video.ts,window/intro_video.c,未开始,,,,
+295,W3,window,window/labor_priority.ts,window/labor_priority.c,未开始,,,,
+296,W3,window,window/logo.ts,window/logo.c,未开始,,,,
+297,W3,window,window/main_menu.ts,window/main_menu.c,未开始,,,,
+298,W3,window,window/message_dialog.ts,window/message_dialog.c,未开始,,,,
+299,W3,window,window/message_list.ts,window/message_list.c,未开始,,,,
+300,W3,window,window/military_menu.ts,window/military_menu.c,未开始,,,,
+301,W3,window,window/mission_briefing.ts,window/mission_briefing.c,未开始,,,,
+302,W3,window,window/mission_end.ts,window/mission_end.c,未开始,,,,
+303,W3,window,window/mission_selection.ts,window/mission_selection.c,未开始,,,,
+304,W3,window,window/new_career.ts,window/new_career.c,未开始,,,,
+305,W3,window,window/numeric_input.ts,window/numeric_input.c,未开始,,,,
+306,W3,window,window/overlay_menu.ts,window/overlay_menu.c,未开始,,,,
+307,W3,window,window/plain_message_dialog.ts,window/plain_message_dialog.c,未开始,,,,
+308,W3,window,window/popup_dialog.ts,window/popup_dialog.c,未开始,,,,
+309,W3,window,window/resource_settings.ts,window/resource_settings.c,未开始,,,,
+310,W3,window,window/select_list.ts,window/select_list.c,未开始,,,,
+311,W3,window,window/set_salary.ts,window/set_salary.c,未开始,,,,
+312,W3,window,window/sound_options.ts,window/sound_options.c,未开始,,,,
+313,W3,window,window/speed_options.ts,window/speed_options.c,未开始,,,,
+314,W3,window,window/trade_opened.ts,window/trade_opened.c,未开始,,,,
+315,W3,window,window/trade_prices.ts,window/trade_prices.c,未开始,,,,
+316,W3,window,window/victory_dialog.ts,window/victory_dialog.c,未开始,,,,
+317,W3,window,window/victory_video.ts,window/victory_video.c,未开始,,,,
