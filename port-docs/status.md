@@ -11,7 +11,7 @@
 
 | 里程碑 | 状态 | 当前要点 |
 |---|---|---|
-| M0 游戏逻辑源码级对齐 | 进行中 | 台账 317 文件，审核未开始 |
+| M0 游戏逻辑源码级对齐 | 进行中 | 台账 317 文件，已对齐 1 |
 | M1 H5 + Canvas 主循环 | 未开始 | 可与 M0 并行 |
 | M2 H5 完整玩法闭环 | 未开始 | — |
 | M3 微信小游戏移植 | 未开始 | — |
@@ -22,9 +22,9 @@
 | 项 | 数值 |
 |---|---|
 | 台账总数 | 317 |
-| 已对齐 / 需返工 | 0 / 0 |
-| 未开始 | 316（另 1 项不适用） |
-| 审核报告 | 0 |
+| 已对齐 / 需返工 | 1 / 0 |
+| 未开始 | 315（另 1 项不适用） |
+| 审核报告 | 1（RR-001） |
 | 已定 / 待决议 | 6 / 3（待决议 ADR-004、005、008） |
 
 批次分布：W1 41 · W2 154 · W3 104 · W4 18。逐文件明细见 [alignment-tracker.csv](alignment-tracker.csv)。
@@ -33,15 +33,15 @@
 
 > 滚动窗口，最多 5 条；新条目进来删最旧的，历史查 `git log`。
 
+- 完成首份审核 [RR-001](reports/RR-001.md)：`building/animation.ts` 行为等价通过，台账 id=1 已对齐。
+- 明确对照范围：只审同名 `.c`/`.h`，import 不算对照源；台账补齐 286 行的 `.h`。
+- 审核顺序统一为台账行顺序，取消标签插队（见 [checklist](source-alignment-checklist.md)）。
+- ADR 改为原地修改，只写现状；合并 ADR-009 回 ADR-003。
 - 对齐范围确定为 317 个游戏逻辑文件，宿主设备层目录不纳入（见 [ADR-003](decisions/ADR-003-alignment-scope.md)）。
-- 新增「只读边界」规则：原项目源码、目录结构、上游文档只读（见 [charter.md](charter.md)）；审核步骤加引用。
-- 文档目录分离：`doc/` 为上游只读文档，`port-docs/` 为移植流程文档，全部路径引用已修复。
-- 工作区基线归档：52 个游戏逻辑文件 + 15 个工具文件分组提交；台账标记改为 `PRIOR-SAMPLE` / `BASELINE`。
-- 操作手册清理：去掉标题数字前缀，删除过时的历史快照，只保留规则。
 
 ## 下一步
 
-1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 的文件审核，产出 `RR-001`（当前为 id=1 `building/animation.ts`）。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)，操作见 [operations.md](operations.md)。
+1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 的文件审核（当前为 id=2 `building/barracks.ts`），产出 `RR-002`。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)，操作见 [operations.md](operations.md)。
 2. 遇引用/指针或 CRT 语义问题，先在此标注阻塞，再开 ADR。
 3. 与 M0 并行启动 M1 构建选型（不得引入依赖 `document`/`window` 的库）。
 
