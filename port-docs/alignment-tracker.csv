@@ -24,7 +24,7 @@
 23,W2,building,building/maintenance.ts,building/maintenance.c + building/maintenance.h,已对齐,RR-023,WorkBuddy,2026-12-16,行为等价通过(7函数控制流91/91/调用102→110为8个Ref/数字差异+8个0-1个1)；清理L39双分号；GRID_SIZE未使用import登记不删
 24,W2,building,building/market.ts,building/market.c + building/market.h,已对齐,RR-024,WorkBuddy,2026-12-16,行为等价通过(5函数控制流78/78/调用18→22仅4处局部数组实例化/数字29:29)；resource_data按ADR-009改12B StructView并修复未初始化resources数组；清理原L11双分号；RESOURCE_MAX未使用import登记不删
 25,W2,building,building/menu.ts,building/menu.c + building/menu.h,已对齐,RR-025,WorkBuddy,2026-12-16,行为等价通过(23函数控制流54/54/调用148/148/数字32/32)；修复menu_enabled未初始化→18x30Ref矩阵与指针别名、MENU_BUILDING_TYPE固定表补零；清理首行空行和双分号；RESOURCE_MAX未使用import登记不删
-26,W2,building,building/model.ts,building/model.c + building/model.h,未开始,,,,
+26,W2,building,building/model.ts,building/model.c + building/model.h,已对齐,RR-026,WorkBuddy,2026-12-16,行为等价通过(8函数控制流33/33/调用57→75/数字32→39均属PtrBuffer与charCodeAt)；model_building24B与model_house68B按ADR-009改StructView并共享静态数组buffer；修复skip_non_digits/get_value指针解析；附带修core/string死循环；隔离验证21项全过
 27,W2,building,building/properties.ts,building/properties.c + building/properties.h,未开始,,,,
 28,W2,building,building/storage.ts,building/storage.c + building/storage.h,未开始,,,,
 29,W2,building,building/type.ts,building/type.h,未开始,,,,
@@ -77,7 +77,7 @@
 76,W1,core,core/smacker.ts,core/smacker.c + core/smacker.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 77,W1,core,core/speed.ts,core/speed.c + core/speed.h,未开始,,,,
 78,W1,core,core/stdio.ts,none,未开始,,,,
-79,W1,core,core/string.ts,core/string.c + core/string.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
+79,W1,core,core/string.ts,core/string.c + core/string.h,未开始,,,,ADR-010批量修复整数除法，待审核复核；string_to_int死循环已修复(RR-026附带)
 80,W1,core,core/time.ts,core/time.c + core/time.h,未开始,,,,
 81,W1,core,core/zip.ts,core/zip.c + core/zip.h,未开始,,,,
 82,W2,editor,editor/editor.ts,editor/editor.c + editor/editor.h,未开始,,,,
