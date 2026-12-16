@@ -55,7 +55,7 @@
 54,W2,city,city/sound.ts,city/sound.c + city/sound.h,已对齐,RR-054,WorkBuddy,2026-12-17,行为等价通过(13函数控制流20/20/调用13/13/数字19/19)；city_data改共享导入data_private；删首行空行与孤立分号；update_field用Ref按ADR-004；无整数除法；2个未使用import登记；隔离验证18项全过
 55,W2,city,city/trade.ts,city/trade.c + city/trade.h,已对齐,RR-055,WorkBuddy,2026-12-17,行为等价通过(14函数控制流18/18/调用10/10/数字13/13)；city_data改共享导入data_private；删首行空行与孤立分号补1处分号；无整数除法；1个未使用import登记；隔离验证22项全过
 56,W2,city,city/victory.ts,city/victory.c + city/victory.h,已对齐,RR-056,WorkBuddy,2026-12-17,行为等价通过(9函数控制流38/38/调用57/58 Math.trunc/数字27/26)；unnamed16_8按ADR-009改StructView；city_data改共享导入data_private(本地实例归零)；删首行空行补1处分号；2个未使用import登记；隔离验证49项全过
-57,W2,city,city/view.ts,city/view.c + city/view.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
+57,W2,city,city/view.ts,city/view.c + city/view.h,已对齐,RR-057,WorkBuddy,2026-12-17,行为等价通过(44函数控制流104/104/调用139/171 Math.trunc32/数字180/192 Ref12)；5个struct按ADR-009改StructView并修嵌套null；修复稀疏lookup数组为165x325二维；补51处分号；隔离验证81项全过
 58,W2,city,city/warning.ts,city/warning.c + city/warning.h,未开始,,,,
 59,W1,core,core/backtrace.ts,core/backtrace.c + core/backtrace.h,未开始,,,,
 60,W1,core,core/buffer.ts,core/buffer.c + core/buffer.h,未开始,,,,
