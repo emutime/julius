@@ -1,11 +1,9 @@
-
 import { building } from 'building/building';
-import { city_data_t } from 'city/data_private';
+import { city_data } from 'city/data_private';
 import { resource_type } from 'game/resource';
 import { Ref } from '../../ext/crt';
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 export function city_buildings_has_senate() {
     return city_data.building.senate_placed;
 }
