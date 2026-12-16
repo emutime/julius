@@ -1,4 +1,3 @@
-
 export const enum building_type {
     BUILDING_NONE = 0,
     BUILDING_MENU_FARMS = 2,
