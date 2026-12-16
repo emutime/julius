@@ -26,7 +26,7 @@
 25,W2,building,building/menu.ts,building/menu.c + building/menu.h,已对齐,RR-025,WorkBuddy,2026-12-16,行为等价通过(23函数控制流54/54/调用148/148/数字32/32)；修复menu_enabled未初始化→18x30Ref矩阵与指针别名、MENU_BUILDING_TYPE固定表补零；清理首行空行和双分号；RESOURCE_MAX未使用import登记不删
 26,W2,building,building/model.ts,building/model.c + building/model.h,已对齐,RR-026,WorkBuddy,2026-12-16,行为等价通过(8函数控制流33/33/调用57→75/数字32→39均属PtrBuffer与charCodeAt)；model_building24B与model_house68B按ADR-009改StructView并共享静态数组buffer；修复skip_non_digits/get_value指针解析；附带修core/string死循环；隔离验证21项全过
 27,W2,building,building/properties.ts,building/properties.c + building/properties.h,已对齐,RR-027,WorkBuddy,2026-12-16,行为等价通过(1函数控制流1/1/调用1/1/数字0/0)；140项表值逐项一致；building_properties按ADR-009改16B StructView并改140项2240B共享buffer；清理首行空行与末项补参
-28,W2,building,building/storage.ts,building/storage.c + building/storage.h,未开始,,,,
+28,W2,building,building/storage.ts,building/storage.c + building/storage.h,已对齐,RR-028,WorkBuddy,2026-12-16,行为等价通过(11函数控制流27/27/调用36→34仅-2sizeof/数字22/22一致)；building_storage68B与data_storage76B及200项15200B静态区按ADR-009改StructView共享buffer；修复memset缺长度与稀疏数组未初始化；隔离验证29项全过
 29,W2,building,building/type.ts,building/type.h,未开始,,,,
 30,W2,building,building/warehouse.ts,building/warehouse.c + building/warehouse.h,未开始,,,,
 31,W2,city,city/buildings.ts,city/buildings.c + city/buildings.h,未开始,,,,
