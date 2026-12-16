@@ -5,7 +5,7 @@ import { calc_adjust_with_percentage } from 'core/calc';
 import { config_get, config_key } from 'core/config';
 import { random_from_pool } from 'core/random';
 import { resource_type } from 'game/resource';
-import { city_data_t } from './data_private';
+import { city_data } from './data_private';
 import HOUSE_LARGE_TENT = house_level.HOUSE_LARGE_TENT;
 import HOUSE_LARGE_SHACK = house_level.HOUSE_LARGE_SHACK;
 import HOUSE_LARGE_INSULA = house_level.HOUSE_LARGE_INSULA;
@@ -13,15 +13,14 @@ import HOUSE_SMALL_VILLA = house_level.HOUSE_SMALL_VILLA;
 import BUILDING_STATE_UNUSED = building_state.BUILDING_STATE_UNUSED;
 import BUILDING_STATE_UNDO = building_state.BUILDING_STATE_UNDO;
 import BUILDING_STATE_DELETED_BY_GAME = building_state.BUILDING_STATE_DELETED_BY_GAME;
-import BUILDING_STATE_DELETED_BY_PLAYER = building_state.BUILDING_STATE_DELETED_BY_PLAYER;;
+import BUILDING_STATE_DELETED_BY_PLAYER = building_state.BUILDING_STATE_DELETED_BY_PLAYER;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 import CONFIG_GP_FIX_100_YEAR_GHOSTS = config_key.CONFIG_GP_FIX_100_YEAR_GHOSTS;
-let BIRTHS_PER_AGE_DECENNIUM: number[] = new Array(10).fill([
+let BIRTHS_PER_AGE_DECENNIUM: number[] = [
     0, 3, 16, 9, 2, 0, 0, 0, 0, 0
-]);
-let DEATHS_PER_HEALTH_PER_AGE_DECENNIUM: number[] = new Array(11).fill([
+];
+let DEATHS_PER_HEALTH_PER_AGE_DECENNIUM: number[][] = [
     [20, 10, 5, 10, 20, 30, 50, 85, 100, 100],
     [15, 8, 4, 8, 16, 25, 45, 70, 90, 100],
     [10, 6, 2, 6, 12, 20, 30, 55, 80, 90],
@@ -33,7 +32,7 @@ let DEATHS_PER_HEALTH_PER_AGE_DECENNIUM: number[] = new Array(11).fill([
     [0, 0, 0, 0, 0, 2, 6, 10, 15, 30],
     [0, 0, 0, 0, 0, 0, 4, 5, 10, 20],
     [0, 0, 0, 0, 0, 0, 0, 2, 5, 1]
-]);
+];
 export function city_population() {
     return city_data.population.population;
 }
@@ -60,13 +59,13 @@ export function city_population_clear_capacity() {
     city_data.population.room_in_houses = 0;
 }
 export function city_population_add_capacity(people_in_house: number, max_people: number) {
-    city_data.population.total_capacity += max_people
-    city_data.population.room_in_houses += max_people - people_in_house
+    city_data.population.total_capacity += max_people;
+    city_data.population.room_in_houses += max_people - people_in_house;
 }
 function recalculate_population() {
     city_data.population.population = 0;
     for (let i: number = 0; i < 100; i++) {
-        city_data.population.population += city_data.population.at_age[i]
+        city_data.population.population += city_data.population.at_age[i];
     }
     if (city_data.population.population > city_data.population.highest_ever) {
         city_data.population.highest_ever = city_data.population.population;
@@ -78,9 +77,9 @@ function add_to_census(num_people: number) {
     for (let i: number = 0; i < num_people; i++, odd = 1 - odd) {
         let age: number = random_from_pool(index++) & 0x3f;
         if (age > 50) {
-            age -= 30
+            age -= 30;
         } else if (age < 10 && odd) {
-            age += 20
+            age += 20;
         }
         city_data.population.at_age[age]++;
     }
@@ -134,7 +133,7 @@ function remove_from_census_in_age_decennium(decennium: number, num_people: numb
 function get_people_in_age_decennium(decennium: number) {
     let pop: number = 0;
     for (let i: number = 0; i < 10; i++) {
-        pop += city_data.population.at_age[10 * decennium + i]
+        pop += city_data.population.at_age[10 * decennium + i];
     }
     return pop;
 }
@@ -149,24 +148,24 @@ export function city_population_remove(num_people: number) {
     recalculate_population();
 }
 export function city_population_add_homeless(num_people: number) {
-    city_data.population.lost_homeless -= num_people
+    city_data.population.lost_homeless -= num_people;
     add_to_census(num_people);
     recalculate_population();
 }
 export function city_population_remove_homeless(num_people: number) {
-    city_data.population.lost_homeless += num_people
+    city_data.population.lost_homeless += num_people;
     remove_from_census(num_people);
     recalculate_population();
 }
 export function city_population_remove_home_removed(num_people: number) {
-    city_data.population.lost_removal += num_people
+    city_data.population.lost_removal += num_people;
     remove_from_census(num_people);
     recalculate_population();
 }
 export function city_population_remove_for_troop_request(num_people: number) {
     let removed: number = house_population_remove_from_city(num_people);
     remove_from_census(removed);
-    city_data.population.lost_troop_request += num_people
+    city_data.population.lost_troop_request += num_people;
     recalculate_population();
 }
 export function city_population_people_of_working_age() {
@@ -177,7 +176,7 @@ export function city_population_people_of_working_age() {
 function get_people_aged_between(min: number, max: number) {
     let pop: number = 0;
     for (let i: number = min; i < max; i++) {
-        pop += city_data.population.at_age[i]
+        pop += city_data.population.at_age[i];
     }
     return pop;
 }
@@ -226,7 +225,7 @@ function yearly_advance_ages_and_calculate_deaths() {
         } else {
             remove_from_census_in_age_decennium(decennium, removed);
         }
-        city_data.population.yearly_deaths += removed
+        city_data.population.yearly_deaths += removed;
         aged100 = 0;
     }
 }
@@ -236,8 +235,8 @@ function yearly_calculate_births() {
         let people: number = get_people_in_age_decennium(decennium);
         let births: number = calc_adjust_with_percentage(people, BIRTHS_PER_AGE_DECENNIUM[decennium]);
         let added: number = house_population_add_to_city(births);
-        city_data.population.at_age[0] += added
-        city_data.population.yearly_births += added
+        city_data.population.at_age[0] += added;
+        city_data.population.yearly_births += added;
     }
 }
 function yearly_recalculate_population() {
@@ -245,7 +244,7 @@ function yearly_recalculate_population() {
     city_data.population.population_last_year = city_data.population.population;
     recalculate_population();
     city_data.population.lost_removal = 0;
-    city_data.population.total_all_years += city_data.population.population
+    city_data.population.total_all_years += city_data.population.population;
     city_data.population.total_years++;
     city_data.population.average_per_year = Math.trunc(city_data.population.total_all_years / city_data.population.total_years);
 }
@@ -261,22 +260,22 @@ function calculate_people_per_house_type() {
             b.state == BUILDING_STATE_UNDO ||
             b.state == BUILDING_STATE_DELETED_BY_GAME ||
             b.state == BUILDING_STATE_DELETED_BY_PLAYER) {
-            continue
+            continue;
         }
         if (b.house_size) {
             let pop: number = b.house_population;
-            total += pop
+            total += pop;
             if (b.subtype.house_level <= HOUSE_LARGE_TENT) {
-                city_data.population.people_in_tents += pop
+                city_data.population.people_in_tents += pop;
             }
             if (b.subtype.house_level <= HOUSE_LARGE_SHACK) {
-                city_data.population.people_in_tents_shacks += pop
+                city_data.population.people_in_tents_shacks += pop;
             }
             if (b.subtype.house_level >= HOUSE_LARGE_INSULA) {
-                city_data.population.people_in_large_insula_and_above += pop
+                city_data.population.people_in_large_insula_and_above += pop;
             }
             if (b.subtype.house_level >= HOUSE_SMALL_VILLA) {
-                city_data.population.people_in_villas_palaces += pop
+                city_data.population.people_in_villas_palaces += pop;
             }
         }
     }
