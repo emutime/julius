@@ -11,7 +11,7 @@
 
 | 里程碑 | 状态 | 当前要点 |
 |---|---|---|
-| M0 游戏逻辑源码级对齐 | 进行中 | 台账 317 文件，已对齐 44、需返工 0；ADR-010 已批量回改 85 个台账文件（另 16 个非台账文件）待复核 |
+| M0 游戏逻辑源码级对齐 | 进行中 | 台账 317 文件，已对齐 45、需返工 0；ADR-010 已批量回改 85 个台账文件（另 16 个非台账文件）待复核 |
 | M1 H5 + Canvas 主循环 | 阻塞 | 构建链路已搭（esbuild）；完整主循环被既有翻译缺陷阻塞，见「下一步」 |
 | M2 H5 完整玩法闭环 | 未开始 | — |
 | M3 微信小游戏移植 | 未开始 | — |
@@ -22,9 +22,9 @@
 | 项 | 数值 |
 |---|---|
 | 台账总数 | 317 |
-| 已对齐 / 需返工 | 44 / 0 |
-| 未开始 | 272（另 1 项不适用；其中 7 项已被连带改造、待正式审核） |
-| 审核报告 | 44（RR-001～RR-044） |
+| 已对齐 / 需返工 | 45 / 0 |
+| 未开始 | 271（另 1 项不适用；其中 7 项已被连带改造、待正式审核） |
+| 审核报告 | 45（RR-001～RR-045） |
 | 已定 / 待决议 | 10 / 1（待决议 ADR-008 素材合规） |
 
 批次分布：W1 41 · W2 154 · W3 104 · W4 18。逐文件明细见 [alignment-tracker.csv](alignment-tracker.csv)。
@@ -33,15 +33,15 @@
 
 > 滚动窗口，最多 5 条；新条目进来删最旧的，历史查 `git log`。
 
+- [RR-045](reports/RR-045.md)：`city/map.ts` 通过——12 函数控制流 16/16、调用 11/11、数字 12/12；`city_data` 改共享导入；补 `break;`；隔离验证 21 项全过。
 - [RR-044](reports/RR-044.md)：`city/labor.ts` 通过——25 函数控制流 132/132、调用 118/124（+6）、数字 105/105；修复 8 个 `LABOR_CATEGORY_*` 别名错位与 `start_building_id` 静态状态；`city_data` 改共享导入；`labor_category_data`/`unnamed43_8` 按 ADR-009 改 20B/8B `StructView`；隔离验证 55 项全过。
 - [RR-043](reports/RR-043.md)：`city/houses.ts` 通过——3 函数控制流 16/16、调用 12/12、数字 38/38；`city_data` 改共享导入；`house_demands`/`missing`/`requiring` 按 ADR-009 改 100B/60B/24B packed `StructView`；隔离验证 13 项全过。
 - [RR-042](reports/RR-042.md)：`city/health.ts` 通过——6 函数控制流 45/45、调用 50/53（+3 `Math.trunc`）、数字 44/41（-3 `true`）；`city_data` 改共享导入；ADR-010 复核 3 处 `/4`；隔离验证 21 项全过。
 - [RR-041](reports/RR-041.md)：`city/gods.ts` 通过——15 函数控制流 140/140、调用 129/129、数字 178/158（-20 `1/0→true/false`）；`city_data` 改共享导入；`TIE` 改模块内 `const`；无整数除法；隔离验证 62 项全过。
-- [RR-040](reports/RR-040.md)：`city/finance.ts` 通过——30 函数控制流 47/47、调用 55/66（+11 `Math.trunc`）、数字 76/76；`city_data` 改共享导入；`finance_overview`/`income`/`expenses` 按 ADR-009 改 56B/16B/32B packed `StructView`；ADR-010 复核 11 处整数除法；隔离验证 74 项全过。
 
 ## 下一步
 
-1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 文件继续审核（当前 id=45 `city/map.ts`）。注意：有 7 项虽标 `未开始` 但已被 RR-006 连带改造（台账 notes 标注），正式审核时需先确认其现状。遇 ADR-004/009 已定义的结构性问题，按 ADR-009 手法就地修复并复审。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)。已发现系统性缺陷：仍有 11 个 `src/city/*.ts` 各自 `export let city_data = new city_data_t()`，与 C extern 单例不符（`buildings.ts`、`culture.ts`、`data.ts`、`emperor.ts`、`entertainment.ts`、`festival.ts`、`figures.ts`、`finance.ts`、`gods.ts`、`health.ts`、`houses.ts`、`labor.ts` 已修）；轮到各 city 文件时改为从 `city/data_private` 共享导入。`data_private.ts` 已按 ADR-009 完成，`city_data` 为共享 backing `StructView`。
+1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 文件继续审核（当前 id=46 `city/migration.ts`）。注意：有 7 项虽标 `未开始` 但已被 RR-006 连带改造（台账 notes 标注），正式审核时需先确认其现状。遇 ADR-004/009 已定义的结构性问题，按 ADR-009 手法就地修复并复审。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)。已发现系统性缺陷：仍有 10 个 `src/city/*.ts` 各自 `export let city_data = new city_data_t()`，与 C extern 单例不符（`buildings.ts`、`culture.ts`、`data.ts`、`emperor.ts`、`entertainment.ts`、`festival.ts`、`figures.ts`、`finance.ts`、`gods.ts`、`health.ts`、`houses.ts`、`labor.ts`、`map.ts` 已修）；轮到各 city 文件时改为从 `city/data_private` 共享导入。`data_private.ts` 已按 ADR-009 完成，`city_data` 为共享 backing `StructView`。
 2. 推广 ADR-009 批量修复：后续 struct/union 文件按 building.ts 的范式改造（基础设施在 `ext/crt/struct.ts`）。ADR-010 整数除法已批量回改 85 个台账文件（notes 标注）及 16 个非台账 `graphics/input/sound` 文件；`tsc` 0 错误，正式审核时按同名 C 复核。
 3. M1 完整主循环的阻塞项（需决议）：翻译产物存在循环依赖导致的运行时错误（`new translation_string` 时类尚未定义）、`export type` 被当值导入；缺 C3 素材（ADR-008）与平台层实现。M1 构建链路（esbuild + type-only 剥离插件）已在 `m1/` 搭好，但 smoke 无法加载完整依赖图。
 
