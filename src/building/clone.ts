@@ -1,4 +1,3 @@
-
 import { building, building_get, building_is_house, building_main } from 'building/building';
 import { building_type } from 'building/type';
 import { figure_type } from 'figure/type';
@@ -25,7 +24,6 @@ import BUILDING_NATIVE_MEETING = building_type.BUILDING_NATIVE_MEETING;
 import BUILDING_RESERVOIR = building_type.BUILDING_RESERVOIR;
 import BUILDING_NATIVE_CROPS = building_type.BUILDING_NATIVE_CROPS;
 import BUILDING_BURNING_RUIN = building_type.BUILDING_BURNING_RUIN;
-;
 import FIGURE_FORT_JAVELIN = figure_type.FIGURE_FORT_JAVELIN;
 import FIGURE_FORT_MOUNTED = figure_type.FIGURE_FORT_MOUNTED;
 import FIGURE_FORT_LEGIONARY = figure_type.FIGURE_FORT_LEGIONARY;

@@ -3,7 +3,7 @@
 2,W2,building,building/barracks.ts,building/barracks.c + building/barracks.h,已对齐,RR-002,WorkBuddy,2026-12-16,"初审2处map_point出参未new(行为不等价)已修复;依赖ADR-004出参方案,定案变更需回改"
 3,W2,building,building/building.ts,building/building.c + building/building.h,需返工,RR-003,WorkBuddy,2026-12-16,算法逻辑等价;3类结构性不等价(all_buildings稀疏数组/memset无效/内嵌struct为null)运行时崩溃;待ADR-004/005定案后批量修
 4,W2,building,building/building_state.ts,building/building_state.c + building/building_state.h,已对齐,RR-004,WorkBuddy,2026-12-16,存档格式252个buffer调用C/TS逐条一致(机械比对0差异);依赖building.ts内嵌struct实例化(RR-003待批量修);格式噪音已清理
-5,W2,building,building/clone.ts,building/clone.c + building/clone.h,未开始,,,,
+5,W2,building,building/clone.ts,building/clone.c + building/clone.h,已对齐,RR-005,WorkBuddy,2026-12-16,12项逻辑分支一致;未使用import TERRAIN_GATEHOUSE登记不删;依赖building.ts subtype实例化(RR-003);格式噪音已清理
 6,W2,building,building/construction.ts,building/construction.c + building/construction.h,未开始,,,,
 7,W2,building,building/construction_building.ts,building/construction_building.c + building/construction_building.h,未开始,,,,
 8,W2,building,building/construction_clear.ts,building/construction_clear.c + building/construction_clear.h,未开始,,,,
