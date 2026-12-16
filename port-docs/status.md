@@ -11,8 +11,8 @@
 
 | 里程碑 | 状态 | 当前要点 |
 |---|---|---|
-| M0 游戏逻辑源码级对齐 | 进行中 | 台账 317 文件，已对齐 4、需返工 1（待批量修） |
-| M1 H5 + Canvas 主循环 | 未开始 | 可与 M0 并行 |
+| M0 游戏逻辑源码级对齐 | 进行中 | 台账 317 文件，已对齐 5、需返工 0；首个 ADR-009 批量修复已完成 |
+| M1 H5 + Canvas 主循环 | 阻塞 | 构建链路已搭（esbuild）；完整主循环被既有翻译缺陷阻塞，见「下一步」 |
 | M2 H5 完整玩法闭环 | 未开始 | — |
 | M3 微信小游戏移植 | 未开始 | — |
 | M4 发布准备 | 未开始 | — |
@@ -22,8 +22,8 @@
 | 项 | 数值 |
 |---|---|
 | 台账总数 | 317 |
-| 已对齐 / 需返工 | 4 / 1 |
-| 未开始 | 311（另 1 项不适用） |
+| 已对齐 / 需返工 | 5 / 0 |
+| 未开始 | 310（另 1 项不适用；id=6 审核中） |
 | 审核报告 | 5（RR-001～RR-005） |
 | 已定 / 待决议 | 9 / 1（待决议 ADR-008 素材合规） |
 
@@ -33,17 +33,17 @@
 
 > 滚动窗口，最多 5 条；新条目进来删最旧的，历史查 `git log`。
 
+- [RR-003](reports/RR-003.md) 复审改 `已对齐`：`building.ts` 按 ADR-009 完成 buffer-backed 改造；tsc 0 错误，隔离运行时验证全过。
+- 首个 ADR-009 批量修复落地：`ext/crt/struct.ts` 基础设施 + CRT memset/memcpy backing 支持 + undo 值拷贝；M1 构建链路（esbuild）已搭。
 - [ADR-009](decisions/ADR-009-buffer-backed-struct-union.md) 定案：struct/union 统一用 backing buffer + 类型化 get/set 表示，作为 ADR-004/005 的批量修复手法。
 - [RR-005](reports/RR-005.md)：`building/clone.ts` 通过——12 项逻辑分支一致；未使用 import 登记不删，格式噪音已清理。
 - [RR-004](reports/RR-004.md)：`building/building_state.ts` 通过——存档格式 252 个 buffer 调用机械比对 0 差异，字节级兼容。
-- [RR-003](reports/RR-003.md)：`building/building.ts` 发现 3 类结构性不等价（稀疏数组/memset 无效/内嵌 struct 为 null），判需返工；据此定案 ADR-004/005（只定规则、暂不修）。
-- [RR-002](reports/RR-002.md)：`building/barracks.ts` 2 处 `map_point` 出参未 `new`，已修复复审通过。
 
 ## 下一步
 
-1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 文件继续审核（id=6 `construction.ts` 审核进行中）。遇 ADR-004/005 已定义的结构性不等价，判 `需返工`、登记清单、**不改源码**，留批量修阶段按 ADR-009 处理。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)。
-2. 需返工清单积累到一定量后，立批量修复任务：按 ADR-009 的 buffer-backed 手法统一修 struct/union、改造 CRT 垫片、复审、回填台账。
-3. 与 M0 并行启动 M1 构建选型（不得引入依赖 `document`/`window` 的库）。
+1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 文件继续审核（id=6 `construction.ts` 审核进行中，报告草稿见 RR-006）。遇 ADR-004/009 已定义的结构性问题，按 ADR-009 手法就地修复并复审。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)。
+2. 推广 ADR-009 批量修复：后续 struct/union 文件按 building.ts 的范式改造（基础设施在 `ext/crt/struct.ts`）。
+3. M1 完整主循环的阻塞项（需决议）：翻译产物存在循环依赖导致的运行时错误（`new translation_string` 时类尚未定义）、`export type` 被当值导入；缺 C3 素材（ADR-008）与平台层实现。M1 构建链路（esbuild + type-only 剥离插件）已在 `m1/` 搭好，但 smoke 无法加载完整依赖图。
 
 ## 恢复上下文
 
