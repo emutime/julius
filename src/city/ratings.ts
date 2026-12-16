@@ -7,7 +7,7 @@ import { resource_type } from 'game/resource';
 import { game_time_year } from 'game/time';
 import { scenario_criteria_culture, scenario_criteria_culture_enabled, scenario_criteria_favor, scenario_criteria_favor_enabled, scenario_criteria_milestone_year, scenario_criteria_peace, scenario_criteria_peace_enabled, scenario_criteria_population, scenario_criteria_population_enabled, scenario_criteria_prosperity, scenario_criteria_prosperity_enabled } from 'scenario/criteria';
 import { scenario_is_open_play, scenario_is_tutorial_1, scenario_is_tutorial_2, scenario_property_start_year } from 'scenario/property';
-import { city_data_t } from './data_private';
+import { city_data } from './data_private';
 export const enum selected_rating {
     SELECTED_RATING_NONE = 0,
     SELECTED_RATING_CULTURE = 1,
@@ -27,10 +27,9 @@ import BUILDING_WELL = building_type.BUILDING_WELL;
 import SELECTED_RATING_CULTURE = selected_rating.SELECTED_RATING_CULTURE;
 import SELECTED_RATING_PROSPERITY = selected_rating.SELECTED_RATING_PROSPERITY;
 import SELECTED_RATING_PEACE = selected_rating.SELECTED_RATING_PEACE;
-import SELECTED_RATING_FAVOR = selected_rating.SELECTED_RATING_FAVOR;;
+import SELECTED_RATING_FAVOR = selected_rating.SELECTED_RATING_FAVOR;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 export function city_rating_culture() {
     return city_data.ratings.culture;
 }
@@ -60,11 +59,11 @@ export function city_rating_selected_explanation() {
         case SELECTED_RATING_FAVOR:
             return city_data.ratings.favor_explanation;
         default:
-            return 0
+            return 0;
     }
 }
 export function city_ratings_reduce_prosperity_after_bailout() {
-    city_data.ratings.prosperity -= 3
+    city_data.ratings.prosperity -= 3;
     if (city_data.ratings.prosperity < 0) {
         city_data.ratings.prosperity = 0;
     }
@@ -81,10 +80,10 @@ export function city_ratings_peace_building_destroyed(type: building_type) {
         case BUILDING_FORT_GROUND:
         case BUILDING_GATEHOUSE:
         case BUILDING_TOWER:
-            break
+            break;
         default:
-            city_data.ratings.peace_destroyed_buildings++
-            break
+            city_data.ratings.peace_destroyed_buildings++;
+            break;
     }
     if (city_data.ratings.peace_destroyed_buildings >= 12) {
         city_data.ratings.peace_destroyed_buildings = 12;
@@ -148,37 +147,37 @@ function update_prosperity_explanation() {
     let change: number = 0;
     let profit: number = 0;
     if (city_data.labor.unemployment_percentage < 5) {
-        change += 1
+        change += 1;
     } else if (city_data.labor.unemployment_percentage >= 15) {
-        change -= 1
+        change -= 1;
     }
     if (has_made_money()) {
-        change += 5
+        change += 5;
         profit = 1;
     } else {
-        change -= 1
+        change -= 1;
     }
     if (city_data.resource.food_types_eaten >= 2) {
-        change += 1
+        change += 1;
     }
     let avg_wage: number = Math.trunc(city_data.finance.wage_rate_paid_last_year / 12);
     if (avg_wage >= city_data.labor.wages_rome + 2) {
-        change += 1
+        change += 1;
     } else if (avg_wage < city_data.labor.wages_rome) {
-        change -= 1
+        change -= 1;
     }
     let pct_tents: number = calc_percentage(city_data.population.people_in_tents_shacks, city_data.population.population);
     if (pct_tents > 30) {
-        change -= 1
+        change -= 1;
     }
     if (calc_percentage(city_data.population.people_in_villas_palaces, city_data.population.population) > 10) {
-        change += 1
+        change += 1;
     }
     if (city_data.finance.tribute_not_paid_last_year) {
-        change -= 1
+        change -= 1;
     }
     if (city_data.entertainment.hippodrome_shows > 0) {
-        change += 1
+        change += 1;
     }
     let reason: number;
     if (city_data.ratings.prosperity <= 0 && game_time_year() == scenario_property_start_year()) {
@@ -293,7 +292,7 @@ function update_culture_rating() {
     } else {
         city_data.ratings.culture_points.theater = 0;
     }
-    city_data.ratings.culture += city_data.ratings.culture_points.theater
+    city_data.ratings.culture += city_data.ratings.culture_points.theater;
     let pct_religion: number = city_data.culture.religion_coverage;
     if (pct_religion >= 100) {
         city_data.ratings.culture_points.religion = 30;
@@ -308,7 +307,7 @@ function update_culture_rating() {
     } else {
         city_data.ratings.culture_points.religion = 0;
     }
-    city_data.ratings.culture += city_data.ratings.culture_points.religion
+    city_data.ratings.culture += city_data.ratings.culture_points.religion;
     let pct_school: number = city_culture_coverage_school();
     if (pct_school >= 100) {
         city_data.ratings.culture_points.school = 15;
@@ -323,7 +322,7 @@ function update_culture_rating() {
     } else {
         city_data.ratings.culture_points.school = 0;
     }
-    city_data.ratings.culture += city_data.ratings.culture_points.school
+    city_data.ratings.culture += city_data.ratings.culture_points.school;
     let pct_academy: number = city_culture_coverage_academy();
     if (pct_academy >= 100) {
         city_data.ratings.culture_points.academy = 10;
@@ -338,7 +337,7 @@ function update_culture_rating() {
     } else {
         city_data.ratings.culture_points.academy = 0;
     }
-    city_data.ratings.culture += city_data.ratings.culture_points.academy
+    city_data.ratings.culture += city_data.ratings.culture_points.academy;
     let pct_library: number = city_culture_coverage_library();
     if (pct_library >= 100) {
         city_data.ratings.culture_points.library = 20;
@@ -353,45 +352,45 @@ function update_culture_rating() {
     } else {
         city_data.ratings.culture_points.library = 0;
     }
-    city_data.ratings.culture += city_data.ratings.culture_points.library
+    city_data.ratings.culture += city_data.ratings.culture_points.library;
     city_data.ratings.culture = calc_bound(city_data.ratings.culture, 0, 100);
     update_culture_explanation();
 }
 function update_prosperity_rating() {
     let change: number = 0;
     if (city_data.labor.unemployment_percentage < 5) {
-        change += 1
+        change += 1;
     } else if (city_data.labor.unemployment_percentage >= 15) {
-        change -= 1
+        change -= 1;
     }
     if (has_made_money()) {
-        change += 5
+        change += 5;
     } else {
-        change -= 1
+        change -= 1;
     }
     city_data.ratings.prosperity_treasury_last_year = city_data.finance.treasury;
     if (city_data.resource.food_types_eaten >= 2) {
-        change += 1
+        change += 1;
     }
     let avg_wage: number = Math.trunc(city_data.finance.wage_rate_paid_last_year / 12);
     if (avg_wage >= city_data.labor.wages_rome + 2) {
-        change += 1
+        change += 1;
     } else if (avg_wage < city_data.labor.wages_rome) {
-        change -= 1
+        change -= 1;
     }
     if (calc_percentage(city_data.population.people_in_tents_shacks, city_data.population.population) > 30) {
-        change -= 1
+        change -= 1;
     }
     if (calc_percentage(city_data.population.people_in_villas_palaces, city_data.population.population) > 10) {
-        change += 1
+        change += 1;
     }
     if (city_data.finance.tribute_not_paid_last_year) {
-        change -= 1
+        change -= 1;
     }
     if (city_data.entertainment.hippodrome_shows > 0) {
-        change += 1
+        change += 1;
     }
-    city_data.ratings.prosperity += change
+    city_data.ratings.prosperity += change;
     if (city_data.ratings.prosperity > city_data.ratings.prosperity_max) {
         city_data.ratings.prosperity = city_data.ratings.prosperity_max;
     }
@@ -404,7 +403,7 @@ function calculate_max_prosperity() {
     for (let i: number = 1; i < MAX_BUILDINGS; i++) {
         let b: building = building_get(i);
         if (b.state && b.house_size) {
-            points += model_get_house(b.subtype.house_level).prosperity
+            points += model_get_house(b.subtype.house_level).prosperity;
             houses++;
         }
     }
@@ -417,23 +416,23 @@ function calculate_max_prosperity() {
 function update_peace_rating() {
     let change: number = 0;
     if (city_data.ratings.peace_years_of_peace < 2) {
-        change += 2
+        change += 2;
     } else {
-        change += 5
+        change += 5;
     }
     if (city_data.ratings.peace_num_criminals) {
-        change -= 1
+        change -= 1;
     }
     if (city_data.ratings.peace_num_rioters) {
-        change -= 5
+        change -= 5;
     }
     if (city_data.ratings.peace_destroyed_buildings) {
-        change -= city_data.ratings.peace_destroyed_buildings
+        change -= city_data.ratings.peace_destroyed_buildings;
     }
     if (city_data.ratings.peace_num_rioters || city_data.ratings.peace_destroyed_buildings) {
         city_data.ratings.peace_years_of_peace = 0;
     } else {
-        city_data.ratings.peace_years_of_peace += 1
+        city_data.ratings.peace_years_of_peace += 1;
     }
     city_data.ratings.peace_num_criminals = 0;
     city_data.ratings.peace_num_rioters = 0;
@@ -455,27 +454,27 @@ function update_favor_rating(is_yearly_update: number) {
         city_data.ratings.favor_milestone_penalty = 0;
         city_data.ratings.favor_ignored_request_penalty = 0;
         if (!scenario_is_tutorial_1() && !scenario_is_tutorial_2()) {
-            city_data.ratings.favor -= 2
+            city_data.ratings.favor -= 2;
         }
         if (city_data.finance.tribute_not_paid_last_year) {
             if (city_data.finance.tribute_not_paid_total_years <= 1) {
-                city_data.ratings.favor -= 3
+                city_data.ratings.favor -= 3;
             } else if (city_data.finance.tribute_not_paid_total_years <= 2) {
-                city_data.ratings.favor -= 5
+                city_data.ratings.favor -= 5;
             } else {
-                city_data.ratings.favor -= 8
+                city_data.ratings.favor -= 8;
             }
         }
         let salary_delta: number = city_data.emperor.salary_rank - city_data.emperor.player_rank;
         if (city_data.emperor.player_rank != 0) {
             if (salary_delta > 0) {
-                city_data.ratings.favor -= salary_delta
+                city_data.ratings.favor -= salary_delta;
                 city_data.ratings.favor_salary_penalty = salary_delta + 1;
             } else if (salary_delta < 0) {
-                city_data.ratings.favor += 1
+                city_data.ratings.favor += 1;
             }
         } else if (salary_delta > 0) {
-            city_data.ratings.favor -= salary_delta
+            city_data.ratings.favor -= salary_delta;
             city_data.ratings.favor_salary_penalty = salary_delta;
         }
         let milestone_pct: number;
@@ -516,9 +515,9 @@ function update_favor_rating(is_yearly_update: number) {
                 bonus = 0;
             }
             if (bonus) {
-                city_data.ratings.favor += 5
+                city_data.ratings.favor += 5;
             } else {
-                city_data.ratings.favor -= 2
+                city_data.ratings.favor -= 2;
                 city_data.ratings.favor_milestone_penalty = 2;
             }
         }
