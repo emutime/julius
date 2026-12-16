@@ -6,7 +6,7 @@ import { difficulty_adjust_money } from 'game/difficulty';
 import { resource_type } from 'game/resource';
 import { scenario_initial_funds } from 'scenario/property';
 import { memset } from '../../ext/crt';
-import { city_data_t } from './data_private';
+import { city_data } from './data_private';
 import FESTIVAL_SMALL = festival_size.FESTIVAL_SMALL;
 import GIFT_MODEST = gift.GIFT_MODEST;
 import GIFT_GENEROUS = gift.GIFT_GENEROUS;
@@ -14,7 +14,6 @@ import GIFT_LAVISH = gift.GIFT_LAVISH;
 import RESOURCE_MIN = resource_type.RESOURCE_MIN;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 export function city_data_init() {
     memset(city_data, 0);
     city_data.unused.faction_bytes[0] = 0;
