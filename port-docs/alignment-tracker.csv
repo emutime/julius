@@ -4,7 +4,7 @@
 3,W2,building,building/building.ts,building/building.c + building/building.h,已对齐,RR-003,WorkBuddy,2026-12-16,已按ADR-009改buffer-backed(127B packed/3个union共享offset/连续ArrayBuffer);tsc0错误;隔离运行时验证全过;见RR-003修订记录
 4,W2,building,building/building_state.ts,building/building_state.c + building/building_state.h,已对齐,RR-004,WorkBuddy,2026-12-16,存档格式252个buffer调用C/TS逐条一致(机械比对0差异);依赖building.ts内嵌struct实例化(RR-003待批量修);格式噪音已清理
 5,W2,building,building/clone.ts,building/clone.c + building/clone.h,已对齐,RR-005,WorkBuddy,2026-12-16,12项逻辑分支一致;未使用import TERRAIN_GATEHOUSE登记不删;依赖building.ts subtype实例化(RR-003);格式噪音已清理
-6,W2,building,building/construction.ts,building/construction.c + building/construction.h,审核中,,WorkBuddy,,
+6,W2,building,building/construction.ts,building/construction.c + building/construction.h,已对齐,RR-006,WorkBuddy,2026-12-16,已按ADR-009改buffer-backed(reservoir_info12B/data80B共享内嵌map_tile);tsc0错误;函数体token仅多2个构造;运行时验证20项全过;连带改造见RR-006修订
 7,W2,building,building/construction_building.ts,building/construction_building.c + building/construction_building.h,未开始,,,,
 8,W2,building,building/construction_clear.ts,building/construction_clear.c + building/construction_clear.h,未开始,,,,
 9,W2,building,building/construction_routed.ts,building/construction_routed.c + building/construction_routed.h,未开始,,,,
@@ -108,20 +108,20 @@
 107,W2,figure,figure/sound.ts,figure/sound.c + figure/sound.h,未开始,,,,
 108,W2,figure,figure/trader.ts,figure/trader.c + figure/trader.h,未开始,,,,
 109,W2,figure,figure/type.ts,figure/type.h,未开始,,,,
-110,W2,figuretype,figuretype/animal.ts,figuretype/animal.c + figuretype/animal.h,未开始,,,,
+110,W2,figuretype,figuretype/animal.ts,figuretype/animal.c + figuretype/animal.h,未开始,,,,"RR-006连带:53处{x,y}改new map_point;待正式审核"
 111,W2,figuretype,figuretype/cartpusher.ts,figuretype/cartpusher.c + figuretype/cartpusher.h,未开始,,,,
 112,W2,figuretype,figuretype/crime.ts,figuretype/crime.c + figuretype/crime.h,未开始,,,,
 113,W2,figuretype,figuretype/docker.ts,figuretype/docker.c + figuretype/docker.h,未开始,,,,
-114,W2,figuretype,figuretype/editor.ts,figuretype/editor.c + figuretype/editor.h,未开始,,,,
-115,W2,figuretype,figuretype/enemy.ts,figuretype/enemy.c + figuretype/enemy.h,未开始,,,,
+114,W2,figuretype,figuretype/editor.ts,figuretype/editor.c + figuretype/editor.h,未开始,,,,"RR-006连带:1处{x,y}改new map_point;待正式审核"
+115,W2,figuretype,figuretype/enemy.ts,figuretype/enemy.c + figuretype/enemy.h,未开始,,,,"RR-006连带:1处{x,y}改new map_point;待正式审核"
 116,W2,figuretype,figuretype/entertainer.ts,figuretype/entertainer.c + figuretype/entertainer.h,未开始,,,,
 117,W2,figuretype,figuretype/maintenance.ts,figuretype/maintenance.c + figuretype/maintenance.h,未开始,,,,
 118,W2,figuretype,figuretype/market.ts,figuretype/market.c + figuretype/market.h,未开始,,,,
 119,W2,figuretype,figuretype/migrant.ts,figuretype/migrant.c + figuretype/migrant.h,未开始,,,,
-120,W2,figuretype,figuretype/missile.ts,figuretype/missile.c + figuretype/missile.h,未开始,,,,
+120,W2,figuretype,figuretype/missile.ts,figuretype/missile.c + figuretype/missile.h,未开始,,,,"RR-006连带:16处{x,y}改new map_point;待正式审核"
 121,W2,figuretype,figuretype/native.ts,figuretype/native.c + figuretype/native.h,未开始,,,,
 122,W2,figuretype,figuretype/service.ts,figuretype/service.c + figuretype/service.h,未开始,,,,
-123,W2,figuretype,figuretype/soldier.ts,figuretype/soldier.c + figuretype/soldier.h,未开始,,,,
+123,W2,figuretype,figuretype/soldier.ts,figuretype/soldier.c + figuretype/soldier.h,未开始,,,,"RR-006连带:170处{x,y}改new map_point;待正式审核"
 124,W2,figuretype,figuretype/trader.ts,figuretype/trader.c + figuretype/trader.h,未开始,,,,
 125,W2,figuretype,figuretype/wall.ts,figuretype/wall.c + figuretype/wall.h,未开始,,,,
 126,W2,figuretype,figuretype/water.ts,figuretype/water.c + figuretype/water.h,未开始,,,,
@@ -157,7 +157,7 @@
 156,W2,map,map/image_context.ts,map/image_context.c + map/image_context.h,未开始,,,,
 157,W2,map,map/natives.ts,map/natives.c + map/natives.h,未开始,,,,
 158,W2,map,map/orientation.ts,map/orientation.c + map/orientation.h,未开始,,,,
-159,W2,map,map/point.ts,map/point.c + map/point.h,未开始,,,,
+159,W2,map,map/point.ts,map/point.c + map/point.h,未开始,,,,RR-006连带:map_point/map_tile改StructView(兼容构造+共享子区间);待正式审核
 160,W2,map,map/property.ts,map/property.c + map/property.h,未开始,,,,
 161,W2,map,map/random.ts,map/random.c + map/random.h,未开始,,,,
 162,W2,map,map/ring.ts,map/ring.c + map/ring.h,未开始,,,,
