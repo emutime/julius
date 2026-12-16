@@ -1,4 +1,3 @@
-
 import { building_construction_clear_type } from 'building/construction';
 import { city_figures_total_invading_enemies } from 'city/figures';
 import { city_finance_update_salary } from 'city/finance';
@@ -10,7 +9,8 @@ import { scenario_is_open_play } from 'scenario/property';
 import { sound_music_stop } from 'sound/music';
 import { window_mission_end_show_fired, window_mission_end_show_won } from 'window/mission_end';
 import { window_victory_dialog_show } from 'window/victory_dialog';
-import { city_data_t } from './data_private';
+import { StructView } from '../../ext/crt';
+import { city_data } from './data_private';
 
 export const enum victory_state {
     VICTORY_STATE_LOST = -1,
@@ -23,14 +23,23 @@ import VICTORY_STATE_NONE = victory_state.VICTORY_STATE_NONE;
 import VICTORY_STATE_WON = victory_state.VICTORY_STATE_WON;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 import MESSAGE_FIRED = city_message_type.MESSAGE_FIRED;
-export class unnamed16_8 {
-    public state: number = 0;
-    public force_win: number = 0;
+export class unnamed16_8 extends StructView {
+    declare public state: number;
+    declare public force_win: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.state = args[0]);
-        args.length >= 2 && (this.force_win = args[1]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(8);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 8);
+        this.defineScalars({
+            state: { offset: 0, kind: 'i32' },
+            force_win: { offset: 4, kind: 'i32' },
+        });
+        if (!shared) {
+            if (args.length >= 1 && typeof args[0] === 'number') this.state = args[0];
+            if (args.length >= 2 && typeof args[1] === 'number') this.force_win = args[1];
+        }
     }
 }
 let data: unnamed16_8 = new unnamed16_8();
@@ -147,7 +156,7 @@ export function city_victory_update_months_to_govern() {
 }
 export function city_victory_continue_governing(months: number) {
     city_data.mission.has_won = 1;
-    city_data.mission.continue_months_left += months
+    city_data.mission.continue_months_left += months;
     city_data.mission.continue_months_chosen = months;
     city_data.emperor.salary_rank = 0;
     city_data.emperor.salary_amount = 0;
