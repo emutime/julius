@@ -1,8 +1,9 @@
-export const MAX_CATS = 10;
+const MAX_CATS: number = 10;
 import { building, building_get, MAX_BUILDINGS } from 'building/building';
+import { StructView } from '../../ext/crt';
 import { model_get_building } from 'building/model';
 import { building_state, building_type } from 'building/type';
-import { city_data_t } from 'city/data_private';
+import { city_data } from './data_private';
 import { city_message_post_with_message_delay, city_message_type, message_category } from 'city/message';
 import { city_population_people_of_working_age } from 'city/population';
 import { calc_adjust_with_percentage, calc_bound, calc_percentage } from 'core/calc';
@@ -10,18 +11,31 @@ import { random_byte_alt } from 'core/random';
 import { resource_type } from 'game/resource';
 import { game_time_year } from 'game/time';
 import { scenario_property_start_year } from 'scenario/property';
-export class labor_category_data {
-    public workers_needed: number = 0;
-    public workers_allocated: number = 0;
-    public buildings: number = 0;
-    public priority: number = 0;
-    public total_houses_covered: number = 0;
+// ADR-009: labor_category_data 20B packed StructView
+export class labor_category_data extends StructView {
+    declare public workers_needed: number;
+    declare public workers_allocated: number;
+    declare public buildings: number;
+    declare public priority: number;
+    declare public total_houses_covered: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.workers_needed = args[0]);
-        args.length >= 2 && (this.workers_allocated = args[1]);
-        args.length >= 3 && (this.buildings = args[2]);
-        args.length >= 4 && (this.priority = args[3]);
-        args.length >= 5 && (this.total_houses_covered = args[4]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(20);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 20);
+        this.defineScalars({
+            workers_needed: { offset: 0, kind: 'i32' },
+            workers_allocated: { offset: 4, kind: 'i32' },
+            buildings: { offset: 8, kind: 'i32' },
+            priority: { offset: 12, kind: 'i32' },
+            total_houses_covered: { offset: 16, kind: 'i32' },
+        });
+        const start: number = shared ? 2 : 0;
+        if (args.length >= start + 1) { this.workers_needed = args[start]; }
+        if (args.length >= start + 2) { this.workers_allocated = args[start + 1]; }
+        if (args.length >= start + 3) { this.buildings = args[start + 2]; }
+        if (args.length >= start + 4) { this.priority = args[start + 3]; }
+        if (args.length >= start + 5) { this.total_houses_covered = args[start + 4]; }
     }
 }
 import BUILDING_HIPPODROME = building_type.BUILDING_HIPPODROME;
@@ -30,10 +44,9 @@ import BUILDING_POTTERY_WORKSHOP = building_type.BUILDING_POTTERY_WORKSHOP;
 import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 import MESSAGE_CAT_WORKERS_NEEDED = message_category.MESSAGE_CAT_WORKERS_NEEDED;
 import MESSAGE_WORKERS_NEEDED = city_message_type.MESSAGE_WORKERS_NEEDED;
-export const enum labor_category {
+const enum labor_category {
     LABOR_CATEGORY_INDUSTRY_COMMERCE = 0,
     LABOR_CATEGORY_FOOD_PRODUCTION = 1,
     LABOR_CATEGORY_ENGINEERING = 2,
@@ -45,15 +58,15 @@ export const enum labor_category {
     LABOR_CATEGORY_GOVERNANCE_RELIGION = 8,
 }
 
-import LABOR_CATEGORY_INDUSTRY_COMMERCE = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
-import LABOR_CATEGORY_FOOD_PRODUCTION = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
-import LABOR_CATEGORY_ENGINEERING = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
-import LABOR_CATEGORY_WATER = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
-import LABOR_CATEGORY_PREFECTURES = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
-import LABOR_CATEGORY_MILITARY = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
-import LABOR_CATEGORY_ENTERTAINMENT = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
-import LABOR_CATEGORY_HEALTH_EDUCATION = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
-import LABOR_CATEGORY_GOVERNANCE_RELIGION = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE
+import LABOR_CATEGORY_INDUSTRY_COMMERCE = labor_category.LABOR_CATEGORY_INDUSTRY_COMMERCE;
+import LABOR_CATEGORY_FOOD_PRODUCTION = labor_category.LABOR_CATEGORY_FOOD_PRODUCTION;
+import LABOR_CATEGORY_ENGINEERING = labor_category.LABOR_CATEGORY_ENGINEERING;
+import LABOR_CATEGORY_WATER = labor_category.LABOR_CATEGORY_WATER;
+import LABOR_CATEGORY_PREFECTURES = labor_category.LABOR_CATEGORY_PREFECTURES;
+import LABOR_CATEGORY_MILITARY = labor_category.LABOR_CATEGORY_MILITARY;
+import LABOR_CATEGORY_ENTERTAINMENT = labor_category.LABOR_CATEGORY_ENTERTAINMENT;
+import LABOR_CATEGORY_HEALTH_EDUCATION = labor_category.LABOR_CATEGORY_HEALTH_EDUCATION;
+import LABOR_CATEGORY_GOVERNANCE_RELIGION = labor_category.LABOR_CATEGORY_GOVERNANCE_RELIGION;
 
 let CATEGORY_FOR_BUILDING_TYPE: number[] = [
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, // 0
@@ -70,24 +83,34 @@ let CATEGORY_FOR_BUILDING_TYPE: number[] = [
     0, 0, 0, 0, 0, -1, -1, -1, -1, -1, // 110
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 // 120
 ];
-export class unnamed43_8 {
-    public category: labor_category = null;
-    public workers: number = 0;
+// ADR-009: C 匿名 struct DEFAULT_PRIORITY 元素（8B packed）
+class unnamed43_8 extends StructView {
+    declare public category: labor_category;
+    declare public workers: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.category = args[0]);
-        args.length >= 2 && (this.workers = args[1]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(8);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 8);
+        this.defineScalars({
+            category: { offset: 0, kind: 'i32' },
+            workers: { offset: 4, kind: 'i32' },
+        });
+        const start: number = shared ? 2 : 0;
+        if (args.length >= start + 1) { this.category = args[start]; }
+        if (args.length >= start + 2) { this.workers = args[start + 1]; }
     }
 }
 let DEFAULT_PRIORITY: unnamed43_8[] = [
-    { category: LABOR_CATEGORY_ENGINEERING, workers: 3 },
-    { category: LABOR_CATEGORY_WATER, workers: 1 },
-    { category: LABOR_CATEGORY_PREFECTURES, workers: 3 },
-    { category: LABOR_CATEGORY_MILITARY, workers: 2 },
-    { category: LABOR_CATEGORY_FOOD_PRODUCTION, workers: 4 },
-    { category: LABOR_CATEGORY_INDUSTRY_COMMERCE, workers: 2 },
-    { category: LABOR_CATEGORY_ENTERTAINMENT, workers: 1 },
-    { category: LABOR_CATEGORY_HEALTH_EDUCATION, workers: 1 },
-    { category: LABOR_CATEGORY_GOVERNANCE_RELIGION, workers: 1 }
+    new unnamed43_8(LABOR_CATEGORY_ENGINEERING, 3),
+    new unnamed43_8(LABOR_CATEGORY_WATER, 1),
+    new unnamed43_8(LABOR_CATEGORY_PREFECTURES, 3),
+    new unnamed43_8(LABOR_CATEGORY_MILITARY, 2),
+    new unnamed43_8(LABOR_CATEGORY_FOOD_PRODUCTION, 4),
+    new unnamed43_8(LABOR_CATEGORY_INDUSTRY_COMMERCE, 2),
+    new unnamed43_8(LABOR_CATEGORY_ENTERTAINMENT, 1),
+    new unnamed43_8(LABOR_CATEGORY_HEALTH_EDUCATION, 1),
+    new unnamed43_8(LABOR_CATEGORY_GOVERNANCE_RELIGION, 1)
 ];
 export function city_labor_unemployment_percentage() {
     return city_data.labor.unemployment_percentage;
@@ -108,7 +131,7 @@ export function city_labor_wages() {
     return city_data.labor.wages;
 }
 export function city_labor_change_wages(amount: number) {
-    city_data.labor.wages += amount
+    city_data.labor.wages += amount;
     city_data.labor.wages = calc_bound(city_data.labor.wages, 0, 100);
 }
 export function city_labor_wages_rome() {
@@ -118,7 +141,7 @@ export function city_labor_raise_wages_rome() {
     if (city_data.labor.wages_rome >= 45) {
         return 0;
     }
-    city_data.labor.wages_rome += 1 + (random_byte_alt() & 3)
+    city_data.labor.wages_rome += 1 + (random_byte_alt() & 3);
     if (city_data.labor.wages_rome > 45) {
         city_data.labor.wages_rome = 45;
     }
@@ -128,7 +151,7 @@ export function city_labor_lower_wages_rome() {
     if (city_data.labor.wages_rome <= 5) {
         return 0;
     }
-    city_data.labor.wages_rome -= 1 + (random_byte_alt() & 3)
+    city_data.labor.wages_rome -= 1 + (random_byte_alt() & 3);
     return 1;
 }
 export function city_labor_category(category: number) {
@@ -181,15 +204,15 @@ function calculate_workers_needed_per_category() {
     for (let i: number = 1; i < MAX_BUILDINGS; i++) {
         let b: building = building_get(i);
         if (b.state != BUILDING_STATE_IN_USE) {
-            continue
+            continue;
         }
         let category: number = CATEGORY_FOR_BUILDING_TYPE[b.type];
         b.labor_category = category;
         if (!should_have_workers(b, category, 1)) {
-            continue
+            continue;
         }
-        city_data.labor.categories[category].workers_needed += model_get_building(b.type).laborers
-        city_data.labor.categories[category].total_houses_covered += b.houses_covered
+        city_data.labor.categories[category].workers_needed += model_get_building(b.type).laborers;
+        city_data.labor.categories[category].total_houses_covered += b.houses_covered;
         city_data.labor.categories[category].buildings++;
     }
 }
@@ -197,7 +220,7 @@ function allocate_workers_to_categories() {
     let workers_needed: number = 0;
     for (let i: number = 0; i < MAX_CATS; i++) {
         city_data.labor.categories[i].workers_allocated = 0;
-        workers_needed += city_data.labor.categories[i].workers_needed
+        workers_needed += city_data.labor.categories[i].workers_needed;
     }
     city_data.labor.workers_needed = 0;
     if (workers_needed <= city_data.labor.workers_available) {
@@ -215,8 +238,8 @@ function allocate_workers_to_categories() {
                         to_allocate = available;
                     }
                     city_data.labor.categories[c].workers_allocated = to_allocate;
-                    available -= to_allocate
-                    break
+                    available -= to_allocate;
+                    break;
                 }
             }
         }
@@ -247,11 +270,11 @@ function allocate_workers_to_categories() {
                     }
                 }
             }
-        } while (available > 0)
+        } while (available > 0);
         city_data.labor.workers_employed = city_data.labor.workers_available;
         for (let i: number = 0; i < 9; i++) {
             city_data.labor.workers_needed +=
-                city_data.labor.categories[i].workers_needed - city_data.labor.categories[i].workers_allocated
+                city_data.labor.categories[i].workers_needed - city_data.labor.categories[i].workers_allocated;
         }
     }
     city_data.labor.workers_unemployed = city_data.labor.workers_available - city_data.labor.workers_employed;
@@ -266,7 +289,7 @@ function check_employment() {
     } else if (city_data.labor.unemployment_percentage < city_data.labor.unemployment_percentage_for_senate + 5) {
         city_data.labor.unemployment_percentage_for_senate = city_data.labor.unemployment_percentage;
     } else {
-        city_data.labor.unemployment_percentage_for_senate += 5
+        city_data.labor.unemployment_percentage_for_senate += 5;
     }
     if (city_data.labor.unemployment_percentage_for_senate > 100) {
         city_data.labor.unemployment_percentage_for_senate = 100;
@@ -282,7 +305,7 @@ function set_building_worker_weight() {
     for (let i: number = 1; i < MAX_BUILDINGS; i++) {
         let b: building = building_get(i);
         if (b.state != BUILDING_STATE_IN_USE) {
-            continue
+            continue;
         }
         let cat: number = CATEGORY_FOR_BUILDING_TYPE[b.type];
         if (cat == LABOR_CATEGORY_WATER) {
@@ -297,8 +320,9 @@ function set_building_worker_weight() {
         }
     }
 }
+// C static int start_building_id = 1 在函数调用间保持
+let start_building_id: number = 1;
 function allocate_workers_to_water() {
-    let start_building_id: number = 1;
     let water_cat: labor_category_data = city_data.labor.categories[LABOR_CATEGORY_WATER];
     let percentage_not_filled: number = 100 - calc_percentage(water_cat.workers_allocated, water_cat.workers_needed);
     let buildings_to_skip: number = calc_adjust_with_percentage(water_cat.buildings, percentage_not_filled);
@@ -316,7 +340,7 @@ function allocate_workers_to_water() {
         }
         let b: building = building_get(building_id);
         if (b.state != BUILDING_STATE_IN_USE || CATEGORY_FOR_BUILDING_TYPE[b.type] != LABOR_CATEGORY_WATER) {
-            continue
+            continue;
         }
         b.num_workers = 0;
         if (b.percentage_houses_covered > 0) {
@@ -350,15 +374,15 @@ function allocate_workers_to_non_water_buildings() {
     for (let i: number = 1; i < MAX_BUILDINGS; i++) {
         let b: building = building_get(i);
         if (b.state != BUILDING_STATE_IN_USE) {
-            continue
+            continue;
         }
         let cat: number = CATEGORY_FOR_BUILDING_TYPE[b.type];
         if (cat == LABOR_CATEGORY_WATER || cat < 0) {
-            continue
+            continue;
         }
         b.num_workers = 0;
         if (!should_have_workers(b, cat, 0)) {
-            continue
+            continue;
         }
         if (b.percentage_houses_covered > 0) {
             let required_workers: number = model_get_building(b.type).laborers;
@@ -370,7 +394,7 @@ function allocate_workers_to_non_water_buildings() {
                     num_workers = required_workers;
                 }
                 b.num_workers = num_workers;
-                category_workers_allocated[cat] += num_workers
+                category_workers_allocated[cat] += num_workers;
             } else {
                 b.num_workers = required_workers;
             }
@@ -390,25 +414,25 @@ function allocate_workers_to_non_water_buildings() {
     for (let i: number = 1; i < MAX_BUILDINGS; i++) {
         let b: building = building_get(i);
         if (b.state != BUILDING_STATE_IN_USE) {
-            continue
+            continue;
         }
         let cat: number = CATEGORY_FOR_BUILDING_TYPE[b.type];
         if (cat < 0 || cat == LABOR_CATEGORY_WATER || cat == LABOR_CATEGORY_MILITARY) {
-            continue
+            continue;
         }
         if (!should_have_workers(b, cat, 0)) {
-            continue
+            continue;
         }
         if (b.percentage_houses_covered > 0 && category_workers_needed[cat]) {
             let required_workers: number = model_get_building(b.type).laborers;
             if (b.num_workers < required_workers) {
                 let needed: number = required_workers - b.num_workers;
                 if (needed > category_workers_needed[cat]) {
-                    b.num_workers += category_workers_needed[cat]
+                    b.num_workers += category_workers_needed[cat];
                     category_workers_needed[cat] = 0;
                 } else {
-                    b.num_workers += needed
-                    category_workers_needed[cat] -= needed
+                    b.num_workers += needed;
+                    category_workers_needed[cat] -= needed;
                 }
             }
         }
@@ -456,11 +480,11 @@ export function city_labor_set_priority(category: number, new_priority: number) 
     city_data.labor.categories[category].priority = new_priority;
     for (let i: number = 0; i < 9; i++) {
         if (i == category) {
-            continue
+            continue;
         }
         let current_priority: number = city_data.labor.categories[i].priority;
         if (from_prio <= current_priority && current_priority <= to_prio) {
-            city_data.labor.categories[i].priority += shift
+            city_data.labor.categories[i].priority += shift;
         }
     }
     city_labor_allocate_workers();
