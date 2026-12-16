@@ -38,7 +38,7 @@
 37,W2,city,city/entertainment.ts,city/entertainment.c + city/entertainment.h,已对齐,RR-037,WorkBuddy,2026-12-16,行为等价通过(10函数控制流42/42/调用16/16/数字26/26)；city_data改共享导入data_private；清理;;与continue/break缺分号格式噪音；2个未使用import登记不删；隔离验证24项全过
 38,W2,city,city/festival.ts,city/festival.c + city/festival.h,已对齐,RR-038,WorkBuddy,2026-12-16,行为等价通过(15函数控制流47/47/调用28 vs 32多4 Math.trunc/数字38 vs 35少3个1→true)；city_data改共享导入data_private；清理首行空行与9处break分号；ADR-010复核4处整数除法；2个未使用import登记不删；隔离验证25项全过
 39,W2,city,city/figures.ts,city/figures.c + city/figures.h,已对齐,RR-039,WorkBuddy,2026-12-16,行为等价通过(16函数控制流10/10/调用2/2/数字11/11)；city_data改共享导入data_private；2处int真值↔boolean登记；2个未使用import登记不删；隔离验证18项全过
-40,W2,city,city/finance.ts,city/finance.c + city/finance.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
+40,W2,city,city/finance.ts,city/finance.c + city/finance.h,已对齐,RR-040,WorkBuddy,2026-12-16,行为等价通过(30函数控制流47/47/调用55 vs 66多11 Math.trunc/数字76/76)；city_data改共享导入data_private；finance_overview/income/expenses按ADR-009改56B/16B/32B packed StructView；MAX_HOUSE_LEVELS改模块内const；ADR-010复核11处整数除法；清理空行/;;/缺分号；2个未使用import登记不删；隔离验证74项全过
 41,W2,city,city/gods.ts,city/gods.c + city/gods.h,未开始,,,,
 42,W2,city,city/health.ts,city/health.c + city/health.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 43,W2,city,city/houses.ts,city/houses.c + city/houses.h,未开始,,,,
