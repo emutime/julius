@@ -30,7 +30,7 @@
 29,W2,building,building/type.ts,building/type.h,已对齐,RR-029,WorkBuddy,2026-12-16,纯枚举头文件无函数；3枚举143项值与顺序逐项一致(building_type116/house_level20/building_state7)；清理首行空行；tsc通过
 30,W2,building,building/warehouse.ts,building/warehouse.c + building/warehouse.h,已对齐,RR-030,WorkBuddy,2026-12-16,行为等价通过(16函数控制流173/173/调用202→204仅+Array+fill/数字143/143含0→null与fill(0)抵消)；修复granary_resources未初始化数组；清理L25双分号；隔离验证56项全过
 31,W2,city,city/buildings.ts,city/buildings.c + city/buildings.h,已对齐,RR-031,WorkBuddy,2026-12-16,行为等价通过(31函数控制流20/20/调用9/9/数字26/26)；修复city_data本地重复new改为共享导入data_private；清理首行空行；2个未使用import登记不删；3处比较返回boolean登记；隔离验证33项全过
-32,W2,city,city/constants.ts,city/constants.h,未开始,,,,
+32,W2,city,city/constants.ts,city/constants.h,已对齐,RR-032,WorkBuddy,2026-12-16,纯枚举头文件无函数；6枚举37项值与顺序逐项一致(advisor13/low_mood6/no_immigration6/festival4/god5/trade_status3)；清理首行空行；tsc通过
 33,W2,city,city/culture.ts,city/culture.c + city/culture.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 34,W2,city,city/data.ts,city/data.c + city/data.h,未开始,,,,
 35,W2,city,city/data_private.ts,city/data_private.c + city/data_private.h,未开始,,,,
