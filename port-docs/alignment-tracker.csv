@@ -48,7 +48,7 @@
 47,W2,city,city/migration.ts,city/migration.c + city/migration.h,已对齐,RR-047,WorkBuddy,2026-12-16,行为等价通过(11函数控制流52/52/调用35/35/数字53 vs 52(-1 true))；city_data改共享导入data_private；清理首行空行与缺失分号；无整数除法；2个未使用import登记不删；隔离验证28项全过
 48,W2,city,city/military.ts,city/military.c + city/military.h,已对齐,RR-048,WorkBuddy,2026-12-16,行为等价通过(31函数控制流61/61/调用60/60/数字87 vs 80(-7 1->true))；city_data改共享导入data_private；补2处缺失分号；无整数除法；2个未使用import登记不删；隔离验证53项全过
 49,W2,city,city/mission.ts,city/mission.c + city/mission.h,已对齐,RR-049,WorkBuddy,2026-12-16,行为等价通过(7函数控制流9/9/调用2/2/数字8/8)；city_data改共享导入data_private；删首行空行与孤立分号；无整数除法；2个未使用import登记不删；隔离验证14项全过
-50,W2,city,city/population.ts,city/population.c + city/population.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
+50,W2,city,city/population.ts,city/population.c + city/population.h,已对齐,RR-050,WorkBuddy,2026-12-17,行为等价通过(37函数控制流50/50/调用67/69+2trunc/数字80/80)；修复出生死亡表fill初始化缺陷；city_data改共享导入data_private；2处整数除法Math.trunc；2个未使用import登记；隔离验证42项全过
 51,W2,city,city/ratings.ts,city/ratings.c + city/ratings.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 52,W2,city,city/resource.ts,city/resource.c + city/resource.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 53,W2,city,city/sentiment.ts,city/sentiment.c + city/sentiment.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
