@@ -46,7 +46,7 @@
 45,W2,city,city/map.ts,city/map.c + city/map.h,已对齐,RR-045,WorkBuddy,2026-12-16,行为等价通过(12函数控制流16/16/调用11/11/数字12/12)；city_data改共享导入data_private；清理首行空行与break分号；3个未使用import登记不删；getter共享map_tile视图与根DataView偏移(11568/11580/11592/11604、network@11616+8i)验证通过；隔离验证21项全过
 46,W2,city,city/message.ts,city/message.c + city/message.h,已对齐,RR-046,WorkBuddy,2026-12-16,行为等价通过(34函数控制流152/152/调用154 vs 155(+1 Math.trunc)/数字123 vs 120(-3 true与省略decomposed=0))；3个struct按ADR-009改28B/36B/28324B packed StructView并修复null初始化；修复mark_population_shown恒返回1；收窄MAX_MESSAGES/MAX_QUEUE/MAX_MESSAGE_CATEGORIES与unnamed18_8导出；补4处缺失分号；无未使用import；隔离验证116项全过
 47,W2,city,city/migration.ts,city/migration.c + city/migration.h,已对齐,RR-047,WorkBuddy,2026-12-16,行为等价通过(11函数控制流52/52/调用35/35/数字53 vs 52(-1 true))；city_data改共享导入data_private；清理首行空行与缺失分号；无整数除法；2个未使用import登记不删；隔离验证28项全过
-48,W2,city,city/military.ts,city/military.c + city/military.h,未开始,,,,
+48,W2,city,city/military.ts,city/military.c + city/military.h,已对齐,RR-048,WorkBuddy,2026-12-16,行为等价通过(31函数控制流61/61/调用60/60/数字87 vs 80(-7 1->true))；city_data改共享导入data_private；补2处缺失分号；无整数除法；2个未使用import登记不删；隔离验证53项全过
 49,W2,city,city/mission.ts,city/mission.c + city/mission.h,未开始,,,,
 50,W2,city,city/population.ts,city/population.c + city/population.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 51,W2,city,city/ratings.ts,city/ratings.c + city/ratings.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
