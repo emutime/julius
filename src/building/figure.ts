@@ -1,4 +1,3 @@
-
 import { building_barracks_create_soldier, building_barracks_create_tower_sentry, building_barracks_decay_tower_sentry_request, building_barracks_request_tower_sentry } from 'building/barracks';
 import { building, building_get, building_get_highest_id, building_next } from 'building/building';
 import { building_granary_determine_worker_task, granary_task } from 'building/granary';
@@ -71,7 +70,7 @@ import BUILDING_MILITARY_ACADEMY = building_type.BUILDING_MILITARY_ACADEMY;
 import BUILDING_BARRACKS = building_type.BUILDING_BARRACKS;
 import BUILDING_WHEAT_FARM = building_type.BUILDING_WHEAT_FARM;
 import BUILDING_POTTERY_WORKSHOP = building_type.BUILDING_POTTERY_WORKSHOP;
-import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;;
+import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 import GRANARY_TASK_NONE = granary_task.GRANARY_TASK_NONE;
 import WAREHOUSE_TASK_NONE = warehouse_task.WAREHOUSE_TASK_NONE;
 import WAREHOUSE_TASK_GETTING = warehouse_task.WAREHOUSE_TASK_GETTING;
@@ -212,7 +211,7 @@ function create_roaming_figure(b: building, x: number, y: number, type: figure_t
     figure_movement_init_roaming(f);
 }
 function spawn_patrician(b: building, spawned: number) {
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         b.figure_spawn_delay++;
         if (b.figure_spawn_delay > 40 && !spawned) {
@@ -235,7 +234,7 @@ function spawn_figure_warehouse(b: building) {
             space.show_on_problem_overlay = b.show_on_problem_overlay;
         }
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road) ||
         map_has_road_access(b.x, b.y, 3, road)) {
         spawn_labor_seeker(b, road.x, road.y, 100);
@@ -243,7 +242,7 @@ function spawn_figure_warehouse(b: building) {
             return;
         }
         let resource: number;
-        let resource_ref: Ref<number>;
+        let resource_ref: Ref<number> = new Ref(0);
         let task: number = building_warehouse_determine_worker_task(b, resource_ref);
         resource = resource_ref.v;
         if (task != WAREHOUSE_TASK_NONE) {
@@ -262,7 +261,7 @@ function spawn_figure_warehouse(b: building) {
 }
 function spawn_figure_granary(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access_granary(b.x, b.y, road)) {
         spawn_labor_seeker(b, road.x, road.y, 100);
         if (has_figure_of_type(b, FIGURE_WAREHOUSEMAN)) {
@@ -280,7 +279,7 @@ function spawn_figure_granary(b: building) {
 }
 function spawn_figure_tower(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         if (b.num_workers <= 0) {
@@ -303,7 +302,7 @@ function spawn_figure_engineers_post(b: building) {
     if (has_figure_of_type(b, FIGURE_ENGINEER)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 100);
         let pct_workers: number = worker_percentage(b);
@@ -336,7 +335,7 @@ function spawn_figure_prefecture(b: building) {
     if (has_figure_of_type(b, FIGURE_PREFECT)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 100);
         let pct_workers: number = worker_percentage(b);
@@ -366,7 +365,7 @@ function spawn_figure_prefecture(b: building) {
 }
 function spawn_figure_actor_colony(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -385,7 +384,7 @@ function spawn_figure_actor_colony(b: building) {
 }
 function spawn_figure_gladiator_school(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -404,7 +403,7 @@ function spawn_figure_gladiator_school(b: building) {
 }
 function spawn_figure_lion_house(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let pct_workers: number = worker_percentage(b);
@@ -434,7 +433,7 @@ function spawn_figure_lion_house(b: building) {
 }
 function spawn_figure_chariot_maker(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let pct_workers: number = worker_percentage(b);
@@ -467,7 +466,7 @@ function spawn_figure_amphitheater(b: building) {
     if (has_figure_of_types(b, FIGURE_ACTOR, FIGURE_GLADIATOR)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         if (b.houses_covered <= 50 ||
             (b.data.entertainment.days1 <= 0 && b.data.entertainment.days2 <= 0)) {
@@ -509,7 +508,7 @@ function spawn_figure_theater(b: building) {
     if (has_figure_of_type(b, FIGURE_ACTOR)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         if (b.houses_covered <= 50 || b.data.entertainment.days1 <= 0) {
             generate_labor_seeker(b, road.x, road.y);
@@ -544,7 +543,7 @@ function spawn_figure_hippodrome(b: building) {
     if (has_figure_of_type(b, FIGURE_CHARIOTEER)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access_hippodrome(b.x, b.y, road)) {
         if (b.houses_covered <= 50 || b.data.entertainment.days1 <= 0) {
             generate_labor_seeker(b, road.x, road.y);
@@ -597,7 +596,7 @@ function spawn_figure_colosseum(b: building) {
     if (has_figure_of_types(b, FIGURE_GLADIATOR, FIGURE_LION_TAMER)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         if (b.houses_covered <= 50 ||
             (b.data.entertainment.days1 <= 0 && b.data.entertainment.days2 <= 0)) {
@@ -654,7 +653,7 @@ function set_market_graphic(b: building) {
 function spawn_figure_market(b: building) {
     set_market_graphic(b);
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let pct_workers: number = worker_percentage(b);
@@ -745,7 +744,7 @@ function spawn_figure_bathhouse(b: building) {
     if (has_figure_of_type(b, FIGURE_BATHHOUSE_WORKER)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road) && b.has_water_access) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -764,7 +763,7 @@ function spawn_figure_school(b: building) {
     if (has_figure_of_type(b, FIGURE_SCHOOL_CHILD)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -799,7 +798,7 @@ function spawn_figure_library(b: building) {
     if (has_figure_of_type(b, FIGURE_LIBRARIAN)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -818,7 +817,7 @@ function spawn_figure_academy(b: building) {
     if (has_figure_of_type(b, FIGURE_TEACHER)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -837,7 +836,7 @@ function spawn_figure_barber(b: building) {
     if (has_figure_of_type(b, FIGURE_BARBER)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -856,7 +855,7 @@ function spawn_figure_doctor(b: building) {
     if (has_figure_of_type(b, FIGURE_DOCTOR)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -875,7 +874,7 @@ function spawn_figure_hospital(b: building) {
     if (has_figure_of_type(b, FIGURE_SURGEON)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let spawn_delay: number = default_spawn_delay(b);
@@ -894,7 +893,7 @@ function spawn_figure_temple(b: building) {
     if (has_figure_of_type(b, FIGURE_PRIEST)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let pct_workers: number = worker_percentage(b);
@@ -941,7 +940,7 @@ function spawn_figure_senate_forum(b: building) {
     if (has_figure_of_type(b, FIGURE_TAX_COLLECTOR)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let pct_workers: number = worker_percentage(b);
@@ -973,7 +972,7 @@ function spawn_figure_mission_post(b: building) {
     if (has_figure_of_type(b, FIGURE_MISSIONARY)) {
         return;
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         if (city_population() > 0) {
             city_buildings_set_mission_post_operational();
@@ -987,7 +986,7 @@ function spawn_figure_mission_post(b: building) {
 }
 function spawn_figure_industry(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         if (has_figure_of_type(b, FIGURE_CART_PUSHER)) {
@@ -1012,7 +1011,7 @@ function spawn_figure_wharf(b: building) {
             b.data.industry.fishing_boat_id = 0;
         }
     }
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         if (has_figure_of_type(b, FIGURE_CART_PUSHER)) {
@@ -1033,7 +1032,7 @@ function spawn_figure_wharf(b: building) {
 }
 function spawn_figure_shipyard(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         if (has_figure_of_type(b, FIGURE_FISHING_BOAT)) {
@@ -1053,7 +1052,7 @@ function spawn_figure_shipyard(b: building) {
         }
         if (b.data.industry.progress >= 160) {
             b.data.industry.progress = 0;
-            let boat: map_point;
+            let boat: map_point = new map_point(0, 0);
             if (map_water_can_spawn_fishing_boat(b.x, b.y, b.size, boat)) {
                 let f: figure = figure_create(FIGURE_FISHING_BOAT, boat.x, boat.y, DIR_0_TOP);
                 f.action_state = FIGURE_ACTION_190_FISHING_BOAT_CREATED;
@@ -1065,7 +1064,7 @@ function spawn_figure_shipyard(b: building) {
 }
 function spawn_figure_dock(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 50);
         let pct_workers: number = worker_percentage(b);
@@ -1147,7 +1146,7 @@ function spawn_figure_native_meeting(b: building) {
 }
 function spawn_figure_barracks(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 100);
         let pct_workers: number = worker_percentage(b);
@@ -1177,7 +1176,7 @@ function spawn_figure_barracks(b: building) {
 }
 function spawn_figure_military_academy(b: building) {
     check_labor_problem(b);
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(b.x, b.y, b.size, road)) {
         spawn_labor_seeker(b, road.x, road.y, 100);
     }
