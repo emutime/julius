@@ -22,7 +22,7 @@ import BUILDING_GRANARY = building_type.BUILDING_GRANARY;
 import BUILDING_WAREHOUSE = building_type.BUILDING_WAREHOUSE;
 import BUILDING_WAREHOUSE_SPACE = building_type.BUILDING_WAREHOUSE_SPACE;
 import BUILDING_BARRACKS = building_type.BUILDING_BARRACKS;
-import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;;
+import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 export const enum warehouse {
     WAREHOUSE_ROOM = 0,
     WAREHOUSE_FULL = 1,
@@ -488,7 +488,7 @@ export function building_warehouse_determine_worker_task(warehouse: building, re
             }
         }
     }
-    let granary_resources: number[];
+    let granary_resources: number[] = new Array(RESOURCE_MAX_FOOD).fill(0);
     if (determine_granary_get_foods(granary_resources)) {
         space = warehouse;
         for (let i: number = 0; i < 8; i++) {
