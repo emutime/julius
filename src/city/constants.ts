@@ -1,4 +1,3 @@
-
 export const enum advisor_type {
     ADVISOR_NONE = 0,
     ADVISOR_LABOR = 1,
