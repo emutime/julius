@@ -62,7 +62,7 @@
 61,W1,core,core/calc.ts,core/calc.c + core/calc.h,已对齐,RR-061,WorkBuddy,2026-12-17,行为等价通过(9函数控制流175/175/调用67/69 Math.trunc2/数字55/55)；复核ADR-010两处Math.trunc负值截断；删首行空行与孤立分号；隔离验证98项全过
 62,W1,core,core/config.ts,core/config.c + core/config.h,已对齐,RR-062,WorkBuddy,2026-12-17,行为等价通过(9函数控制流22/22/调用33/34字符串方法换算/数字21/21)；修复string_values与default_string_values稀疏数组未初始化为64B槽；config_load字符串改strncpy并修atoi为parseInt基数10与NaN归零；隔离验证54项全过
 63,W1,core,core/dir.ts,core/dir.c + core/dir.h,已对齐,RR-063,WorkBuddy,2026-12-17,行为等价通过(12函数控制流38/40/调用56/59/数字36/28)；dir_listing与unnamed13_8按ADR-009改StructView修复listing空引用；修复大小写校正写回丢失与二级查找路径；move_left改字符串实现并调用；expand_dir_listing简化；隔离验证53项全过
-64,W1,core,core/direction.ts,core/direction.h,未开始,,,,
+64,W1,core,core/direction.ts,core/direction.h,已对齐,RR-064,WorkBuddy,2026-12-17,枚举对齐(13项名称与数值与direction.h逐项一致)；删首行空行；const enum编译期内联并验证esbuild运行期取值；隔离验证13项全过
 65,W1,core,core/encoding.ts,core/encoding.c + core/encoding.h,未开始,,,,
 66,W1,core,core/file.ts,core/file.c + core/file.h,未开始,,,,
 67,W1,core,core/hotkey_config.ts,core/hotkey_config.c + core/hotkey_config.h,未开始,,,,
