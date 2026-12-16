@@ -10,7 +10,7 @@ import { map_routing_calculate_distances_water_boat } from 'map/routing';
 import { map_terrain_is_adjacent_to_open_water } from 'map/terrain';
 import { scenario_map_river_entry } from 'scenario/map';
 import BUILDING_DOCK = building_type.BUILDING_DOCK;
-import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;;
+import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 import FIGURE_ACTION_132_DOCKER_IDLING = figure_action.FIGURE_ACTION_132_DOCKER_IDLING;
 import FIGURE_ACTION_133_DOCKER_IMPORT_QUEUE = figure_action.FIGURE_ACTION_133_DOCKER_IMPORT_QUEUE;
 export function building_dock_count_idle_dockers(dock: building) {
