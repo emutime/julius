@@ -1,4 +1,3 @@
-
 import { building_is_fort } from 'building/building';
 import { building_count_active, building_count_industry_active } from 'building/count';
 import { model_get_building } from 'building/model';
@@ -46,7 +45,6 @@ import BUILDING_OIL_WORKSHOP = building_type.BUILDING_OIL_WORKSHOP;
 import BUILDING_WEAPONS_WORKSHOP = building_type.BUILDING_WEAPONS_WORKSHOP;
 import BUILDING_FURNITURE_WORKSHOP = building_type.BUILDING_FURNITURE_WORKSHOP;
 import BUILDING_POTTERY_WORKSHOP = building_type.BUILDING_POTTERY_WORKSHOP;
-;
 import RESOURCE_OLIVES = resource_type.RESOURCE_OLIVES;
 import RESOURCE_VINES = resource_type.RESOURCE_VINES;
 import RESOURCE_WINE = resource_type.RESOURCE_WINE;
