@@ -8,7 +8,8 @@ import { city_population_academy_age, city_population_calculate_educational_age,
 import { buffer, buffer_read_i32, buffer_write_i32 } from 'core/buffer';
 import { calc_percentage } from 'core/calc';
 import { resource_type } from 'game/resource';
-import { city_data_t } from './data_private';
+import { city_data } from './data_private';
+import { StructView } from '../../ext/crt';
 import GOD_CERES = god_type.GOD_CERES;
 import GOD_NEPTUNE = god_type.GOD_NEPTUNE;
 import GOD_MERCURY = god_type.GOD_MERCURY;
@@ -36,29 +37,57 @@ import BUILDING_ORACLE = building_type.BUILDING_ORACLE;
 import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
-export class unnamed12_8 {
-    public theater: number = 0;
-    public amphitheater: number = 0;
-    public colosseum: number = 0;
-    public hippodrome: number = 0;
-    public hospital: number = 0;
-    public school: number = 0;
-    public academy: number = 0;
-    public library: number = 0;
-    public religion: number[] = new Array(5).fill(0);
-    public oracle: number = 0;
+// ADR-009: C static struct { int theater; int amphitheater; int colosseum; int hippodrome; int hospital;
+//   int school; int academy; int library; int religion[5]; int oracle; } coverage; = 14 * 4 = 56B packed。
+const COVERAGE_SIZE: number = 56;
+export class unnamed12_8 extends StructView {
+    declare public theater: number;
+    declare public amphitheater: number;
+    declare public colosseum: number;
+    declare public hippodrome: number;
+    declare public hospital: number;
+    declare public school: number;
+    declare public academy: number;
+    declare public library: number;
+    declare public religion: number[];
+    declare public oracle: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.theater = args[0]);
-        args.length >= 2 && (this.amphitheater = args[1]);
-        args.length >= 3 && (this.colosseum = args[2]);
-        args.length >= 4 && (this.hippodrome = args[3]);
-        args.length >= 5 && (this.hospital = args[4]);
-        args.length >= 6 && (this.school = args[5]);
-        args.length >= 7 && (this.academy = args[6]);
-        args.length >= 8 && (this.library = args[7]);
-        args.length >= 9 && (this.religion = args[8]);
-        args.length >= 10 && (this.oracle = args[9]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(COVERAGE_SIZE);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, COVERAGE_SIZE);
+        this.defineScalars({
+            theater: { offset: 0, kind: 'i32' },
+            amphitheater: { offset: 4, kind: 'i32' },
+            colosseum: { offset: 8, kind: 'i32' },
+            hippodrome: { offset: 12, kind: 'i32' },
+            hospital: { offset: 16, kind: 'i32' },
+            school: { offset: 20, kind: 'i32' },
+            academy: { offset: 24, kind: 'i32' },
+            library: { offset: 28, kind: 'i32' },
+            oracle: { offset: 52, kind: 'i32' },
+        });
+        this.defineArrays({
+            religion: { offset: 32, kind: 'i32', length: 5 },
+        });
+        const start: number = shared ? 2 : 0;
+        if (args.length >= start + 1) { this.theater = args[start]; }
+        if (args.length >= start + 2) { this.amphitheater = args[start + 1]; }
+        if (args.length >= start + 3) { this.colosseum = args[start + 2]; }
+        if (args.length >= start + 4) { this.hippodrome = args[start + 3]; }
+        if (args.length >= start + 5) { this.hospital = args[start + 4]; }
+        if (args.length >= start + 6) { this.school = args[start + 5]; }
+        if (args.length >= start + 7) { this.academy = args[start + 6]; }
+        if (args.length >= start + 8) { this.library = args[start + 7]; }
+        if (args.length >= start + 9) {
+            const religion: number[] = args[start + 8];
+            if (religion) {
+                for (let i: number = 0; i < 5; i++) {
+                    this.religion[i] = religion[i] ?? 0;
+                }
+            }
+        }
+        if (args.length >= start + 10) { this.oracle = args[start + 9]; }
     }
 }
 let coverage: unnamed12_8 = new unnamed12_8();
