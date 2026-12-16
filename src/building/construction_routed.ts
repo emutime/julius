@@ -1,4 +1,3 @@
-
 import { model_get_building } from 'building/model';
 import { building_type } from 'building/type';
 import { calc_general_direction } from 'core/calc';
