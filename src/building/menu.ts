@@ -1,4 +1,3 @@
-
 import { building_type } from 'building/type';
 import { city_buildings_triumphal_arch_available } from 'city/buildings';
 import { config_get, config_key } from 'core/config';
@@ -117,7 +116,7 @@ import BUILDING_FURNITURE_WORKSHOP = building_type.BUILDING_FURNITURE_WORKSHOP;
 import BUILDING_POTTERY_WORKSHOP = building_type.BUILDING_POTTERY_WORKSHOP;
 import BUILD_MENU_SMALL_TEMPLES = build_menu_group.BUILD_MENU_SMALL_TEMPLES;
 import BUILD_MENU_LARGE_TEMPLES = build_menu_group.BUILD_MENU_LARGE_TEMPLES;
-import BUILD_MENU_MAX = build_menu_group.BUILD_MENU_MAX;;
+import BUILD_MENU_MAX = build_menu_group.BUILD_MENU_MAX;
 import CONFIG_UI_ALLOW_CYCLING_TEMPLES = config_key.CONFIG_UI_ALLOW_CYCLING_TEMPLES;
 import RESOURCE_WHEAT = resource_type.RESOURCE_WHEAT;
 import RESOURCE_VEGETABLES = resource_type.RESOURCE_VEGETABLES;
@@ -143,48 +142,48 @@ import TUT2_BUILD_UP_TO_250 = tutorial_build_buttons.TUT2_BUILD_UP_TO_250;
 import TUT2_BUILD_UP_TO_450 = tutorial_build_buttons.TUT2_BUILD_UP_TO_450;
 import TUT2_BUILD_AFTER_450 = tutorial_build_buttons.TUT2_BUILD_AFTER_450;
 let MENU_BUILDING_TYPE: building_type[][] = [
-    [BUILDING_HOUSE_VACANT_LOT, 0],
-    [BUILDING_CLEAR_LAND, 0],
-    [BUILDING_ROAD, 0],
-    [BUILDING_DRAGGABLE_RESERVOIR, BUILDING_AQUEDUCT, BUILDING_FOUNTAIN, BUILDING_WELL, 0],
-    [BUILDING_BARBER, BUILDING_BATHHOUSE, BUILDING_DOCTOR, BUILDING_HOSPITAL, 0],
-    [BUILDING_MENU_SMALL_TEMPLES, BUILDING_MENU_LARGE_TEMPLES, BUILDING_ORACLE, 0],
-    [BUILDING_SCHOOL, BUILDING_ACADEMY, BUILDING_LIBRARY, BUILDING_MISSION_POST, 0],
-    [BUILDING_THEATER, BUILDING_AMPHITHEATER, BUILDING_COLOSSEUM, BUILDING_HIPPODROME, BUILDING_GLADIATOR_SCHOOL, BUILDING_LION_HOUSE, BUILDING_ACTOR_COLONY, BUILDING_CHARIOT_MAKER, 0],
+    [BUILDING_HOUSE_VACANT_LOT, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_CLEAR_LAND, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_ROAD, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_DRAGGABLE_RESERVOIR, BUILDING_AQUEDUCT, BUILDING_FOUNTAIN, BUILDING_WELL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_BARBER, BUILDING_BATHHOUSE, BUILDING_DOCTOR, BUILDING_HOSPITAL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_MENU_SMALL_TEMPLES, BUILDING_MENU_LARGE_TEMPLES, BUILDING_ORACLE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_SCHOOL, BUILDING_ACADEMY, BUILDING_LIBRARY, BUILDING_MISSION_POST, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_THEATER, BUILDING_AMPHITHEATER, BUILDING_COLOSSEUM, BUILDING_HIPPODROME, BUILDING_GLADIATOR_SCHOOL, BUILDING_LION_HOUSE, BUILDING_ACTOR_COLONY, BUILDING_CHARIOT_MAKER, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [
         BUILDING_FORUM, BUILDING_SENATE,
         BUILDING_GOVERNORS_HOUSE, BUILDING_GOVERNORS_VILLA, BUILDING_GOVERNORS_PALACE,
-        BUILDING_SMALL_STATUE, BUILDING_MEDIUM_STATUE, BUILDING_LARGE_STATUE, BUILDING_TRIUMPHAL_ARCH, 0],
+        BUILDING_SMALL_STATUE, BUILDING_MEDIUM_STATUE, BUILDING_LARGE_STATUE, BUILDING_TRIUMPHAL_ARCH, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [
         BUILDING_GARDENS, BUILDING_PLAZA, BUILDING_ENGINEERS_POST, BUILDING_LOW_BRIDGE, BUILDING_SHIP_BRIDGE,
-        BUILDING_SHIPYARD, BUILDING_DOCK, BUILDING_WHARF, 0],
+        BUILDING_SHIPYARD, BUILDING_DOCK, BUILDING_WHARF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [
         BUILDING_WALL, BUILDING_TOWER, BUILDING_GATEHOUSE, BUILDING_PREFECTURE,
-        BUILDING_FORT, BUILDING_MILITARY_ACADEMY, BUILDING_BARRACKS, 0],
+        BUILDING_FORT, BUILDING_MILITARY_ACADEMY, BUILDING_BARRACKS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [
         BUILDING_MENU_FARMS, BUILDING_MENU_RAW_MATERIALS, BUILDING_MENU_WORKSHOPS,
-        BUILDING_MARKET, BUILDING_GRANARY, BUILDING_WAREHOUSE, 0],
+        BUILDING_MARKET, BUILDING_GRANARY, BUILDING_WAREHOUSE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [
         BUILDING_WHEAT_FARM, BUILDING_VEGETABLE_FARM, BUILDING_FRUIT_FARM,
-        BUILDING_OLIVE_FARM, BUILDING_VINES_FARM, BUILDING_PIG_FARM, 0],
-    [BUILDING_CLAY_PIT, BUILDING_MARBLE_QUARRY, BUILDING_IRON_MINE, BUILDING_TIMBER_YARD, 0],
+        BUILDING_OLIVE_FARM, BUILDING_VINES_FARM, BUILDING_PIG_FARM, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_CLAY_PIT, BUILDING_MARBLE_QUARRY, BUILDING_IRON_MINE, BUILDING_TIMBER_YARD, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [
         BUILDING_WINE_WORKSHOP, BUILDING_OIL_WORKSHOP, BUILDING_WEAPONS_WORKSHOP,
-        BUILDING_FURNITURE_WORKSHOP, BUILDING_POTTERY_WORKSHOP, 0],
+        BUILDING_FURNITURE_WORKSHOP, BUILDING_POTTERY_WORKSHOP, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [
         BUILDING_MENU_SMALL_TEMPLES, BUILDING_SMALL_TEMPLE_CERES, BUILDING_SMALL_TEMPLE_NEPTUNE,
-        BUILDING_SMALL_TEMPLE_MERCURY, BUILDING_SMALL_TEMPLE_MARS, BUILDING_SMALL_TEMPLE_VENUS, 0],
+        BUILDING_SMALL_TEMPLE_MERCURY, BUILDING_SMALL_TEMPLE_MARS, BUILDING_SMALL_TEMPLE_VENUS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [
         BUILDING_MENU_LARGE_TEMPLES, BUILDING_LARGE_TEMPLE_CERES, BUILDING_LARGE_TEMPLE_NEPTUNE,
-        BUILDING_LARGE_TEMPLE_MERCURY, BUILDING_LARGE_TEMPLE_MARS, BUILDING_LARGE_TEMPLE_VENUS, 0],
-    [BUILDING_FORT_LEGIONARIES, BUILDING_FORT_JAVELIN, BUILDING_FORT_MOUNTED, 0],
+        BUILDING_LARGE_TEMPLE_MERCURY, BUILDING_LARGE_TEMPLE_MARS, BUILDING_LARGE_TEMPLE_VENUS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [BUILDING_FORT_LEGIONARIES, BUILDING_FORT_JAVELIN, BUILDING_FORT_MOUNTED, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 ];
-let menu_enabled: number[] = new Array(BUILD_MENU_MAX);
+let menu_enabled: Ref<number>[][] = new Array(BUILD_MENU_MAX).fill(0).map(() => new Array(BUILD_MENU_ITEM_MAX).fill(0).map(() => new Ref(0)));
 let changed: number = 1;
 export function building_menu_enable_all() {
     for (let sub: number = 0; sub < BUILD_MENU_MAX; sub++) {
         for (let item: number = 0; item < BUILD_MENU_ITEM_MAX; item++) {
-            menu_enabled[sub][item] = 1;
+            menu_enabled[sub][item].v = 1;
         }
     }
 }
@@ -200,7 +199,7 @@ function enable_clear(enabled: Ref<number>, menu_building_type: building_type) {
 }
 function enable_cycling_temples_if_allowed(type: building_type) {
     let sub: number = (type == BUILDING_MENU_SMALL_TEMPLES) ? BUILD_MENU_SMALL_TEMPLES : BUILD_MENU_LARGE_TEMPLES;
-    menu_enabled[sub][0] = config_get(CONFIG_UI_ALLOW_CYCLING_TEMPLES);
+    menu_enabled[sub][0].v = config_get(CONFIG_UI_ALLOW_CYCLING_TEMPLES);
 }
 function enable_if_allowed(enabled: Ref<number>, menu_building_type: building_type, type: building_type) {
     if (menu_building_type == type && scenario_building_allowed(type)) {
@@ -357,7 +356,7 @@ export function building_menu_update() {
     for (let sub: number = 0; sub < BUILD_MENU_MAX; sub++) {
         for (let item: number = 0; item < BUILD_MENU_ITEM_MAX; item++) {
             let building_type: number = MENU_BUILDING_TYPE[sub][item];
-            let menu_item_ref: Ref<number> = new Ref(menu_enabled[sub][item]);
+            let menu_item_ref: Ref<number> = menu_enabled[sub][item];
             if (sub < 12) {
                 menu_item_ref.v = 0;
             } else {
@@ -390,7 +389,6 @@ export function building_menu_update() {
                     break
             }
             disable_resources(menu_item_ref, building_type);
-            menu_enabled[sub][item] = menu_item_ref.v;
         }
     }
     changed = 1;
@@ -398,7 +396,7 @@ export function building_menu_update() {
 export function building_menu_count_items(submenu: number) {
     let count: number = 0;
     for (let item: number = 0; item < BUILD_MENU_ITEM_MAX; item++) {
-        if (menu_enabled[submenu][item] && MENU_BUILDING_TYPE[submenu][item] > 0) {
+        if (menu_enabled[submenu][item].v && MENU_BUILDING_TYPE[submenu][item] > 0) {
             count++;
         }
     }
@@ -409,7 +407,7 @@ export function building_menu_next_index(submenu: number, current_index: number)
         if (MENU_BUILDING_TYPE[submenu][i] <= 0) {
             return 0;
         }
-        if (menu_enabled[submenu][i]) {
+        if (menu_enabled[submenu][i].v) {
             return i;
         }
     }
@@ -432,7 +430,7 @@ export function building_menu_is_enabled(type: building_type) {
     for (let sub: number = 0; sub < BUILD_MENU_MAX; sub++) {
         for (let item: number = 0; item < BUILD_MENU_ITEM_MAX && MENU_BUILDING_TYPE[sub][item]; item++) {
             if (MENU_BUILDING_TYPE[sub][item] == type) {
-                return menu_enabled[sub][item];
+                return menu_enabled[sub][item].v;
             }
         }
     }
