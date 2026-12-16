@@ -5,10 +5,11 @@ import { city_resource_is_stockpiled } from 'city/resource';
 import { calc_maximum_distance } from 'core/calc';
 import { inventory_type, resource_type } from 'game/resource';
 import { scenario_property_rome_supplies_wheat } from 'scenario/property';
+import { StructView } from '../../ext/crt';
 import BUILDING_MARKET = building_type.BUILDING_MARKET;
 import BUILDING_GRANARY = building_type.BUILDING_GRANARY;
 import BUILDING_WAREHOUSE = building_type.BUILDING_WAREHOUSE;
-import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;;
+import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 import RESOURCE_WHEAT = resource_type.RESOURCE_WHEAT;
 import RESOURCE_VEGETABLES = resource_type.RESOURCE_VEGETABLES;
 import RESOURCE_FRUIT = resource_type.RESOURCE_FRUIT;
@@ -31,14 +32,24 @@ import INVENTORY_MAX_FOOD = inventory_type.INVENTORY_MAX_FOOD;
 import INVENTORY_MIN_GOOD = inventory_type.INVENTORY_MIN_GOOD;
 import INVENTORY_MAX_GOOD = inventory_type.INVENTORY_MAX_GOOD;
 import INVENTORY_MAX = inventory_type.INVENTORY_MAX;
-export class resource_data {
-    public building_id: number = 0;
-    public distance: number = 0;
-    public num_buildings: number = 0;
+export class resource_data extends StructView {
+    declare public building_id: number;
+    declare public distance: number;
+    declare public num_buildings: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.building_id = args[0]);
-        args.length >= 2 && (this.distance = args[1]);
-        args.length >= 3 && (this.num_buildings = args[2]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(12);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 12);
+        this.defineScalars({
+            building_id: { offset: 0, kind: 'i32' },
+            distance: { offset: 4, kind: 'i32' },
+            num_buildings: { offset: 8, kind: 'i32' },
+        });
+        const start: number = shared ? 2 : 0;
+        if (args.length >= start + 1) { this.building_id = args[start]; }
+        if (args.length >= start + 2) { this.distance = args[start + 1]; }
+        if (args.length >= start + 3) { this.num_buildings = args[start + 2]; }
     }
 }
 export function building_market_get_max_food_stock(market: building) {
@@ -84,7 +95,7 @@ function update_good_resource(data: resource_data, resource: resource_type, b: b
     }
 }
 export function building_market_get_storage_destination(market: building) {
-    let resources: resource_data[];
+    let resources: resource_data[] = new Array(INVENTORY_MAX).fill(null).map(() => new resource_data());
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
         resources[i].building_id = 0;
         resources[i].num_buildings = 0;
