@@ -275,7 +275,7 @@ export function graphics_shade_rect(x: number, y: number, width: number, height:
             let r: number = (pixel & 0xff0000) >> 16;
             let g: number = (pixel & 0xff00) >> 8;
             let b: number = (pixel & 0xff);
-            let grey: number = (r + g + b) / 3 >> darkness;
+            let grey: number = Math.trunc((r + g + b) / 3) >> darkness;
             let new_pixel: color_t = (grey << 16 | grey << 8 | grey);
             pixel = new_pixel;
         }

@@ -344,8 +344,8 @@ export function map_terrain_init_outside_map() {
 	let map_width: Ref<number> = new Ref<number>(0);
 	let map_height: Ref<number> = new Ref<number>(0);
 	map_grid_size(map_width, map_height);
-	let y_start: number = (GRID_SIZE - map_height.v) / 2;
-	let x_start: number = (GRID_SIZE - map_width.v) / 2;
+	let y_start: number = Math.trunc((GRID_SIZE - map_height.v) / 2);
+	let x_start: number = Math.trunc((GRID_SIZE - map_width.v) / 2);
     for (let y: number = 0; y < GRID_SIZE; y++) {
 		let y_outside_map: boolean = y < y_start || y >= y_start + map_height.v;
         for (let x: number = 0; x < GRID_SIZE; x++) {

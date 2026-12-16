@@ -207,9 +207,9 @@ function draw_background() {
     draw_title(206, 7);
     let health_rate: number = city_health();
     if (health_rate >= 40) {
-        lang_text_draw(56, health_rate / 10 + 27, X_OFFSET, 206, FONT_NORMAL_GREEN);
+        lang_text_draw(56, Math.trunc(health_rate / 10) + 27, X_OFFSET, 206, FONT_NORMAL_GREEN);
     } else {
-        lang_text_draw(56, health_rate / 10 + 27, X_OFFSET, 206, FONT_NORMAL_RED);
+        lang_text_draw(56, Math.trunc(health_rate / 10) + 27, X_OFFSET, 206, FONT_NORMAL_RED);
     }
     let demands: house_demands = city_houses_demands();
     draw_title(226, 8);
@@ -247,7 +247,7 @@ function draw_background() {
     } else if (sentiment >= 100) {
         lang_text_draw(61, 61, X_OFFSET, 286, FONT_NORMAL_GREEN);
     } else {
-        lang_text_draw(61, sentiment / 10 + 51, X_OFFSET, 286, FONT_NORMAL_GREEN);
+        lang_text_draw(61, Math.trunc(sentiment / 10) + 51, X_OFFSET, 286, FONT_NORMAL_GREEN);
     }
     return ADVISOR_HEIGHT;
 }

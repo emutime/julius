@@ -161,7 +161,7 @@ function update_prosperity_explanation() {
     if (city_data.resource.food_types_eaten >= 2) {
         change += 1
     }
-    let avg_wage: number = city_data.finance.wage_rate_paid_last_year / 12;
+    let avg_wage: number = Math.trunc(city_data.finance.wage_rate_paid_last_year / 12);
     if (avg_wage >= city_data.labor.wages_rome + 2) {
         change += 1
     } else if (avg_wage < city_data.labor.wages_rome) {
@@ -373,7 +373,7 @@ function update_prosperity_rating() {
     if (city_data.resource.food_types_eaten >= 2) {
         change += 1
     }
-    let avg_wage: number = city_data.finance.wage_rate_paid_last_year / 12;
+    let avg_wage: number = Math.trunc(city_data.finance.wage_rate_paid_last_year / 12);
     if (avg_wage >= city_data.labor.wages_rome + 2) {
         change += 1
     } else if (avg_wage < city_data.labor.wages_rome) {
@@ -409,7 +409,7 @@ function calculate_max_prosperity() {
         }
     }
     if (houses > 0) {
-        city_data.ratings.prosperity_max = points / houses;
+        city_data.ratings.prosperity_max = Math.trunc(points / houses);
     } else {
         city_data.ratings.prosperity_max = 0;
     }

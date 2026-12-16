@@ -7,11 +7,11 @@ import GROUP_BORDERED_BUTTON = group_terrain.GROUP_BORDERED_BUTTON;
 export function button_none(param1: number, param2: number) {
 }
 export function button_border_draw(x: number, y: number, width_pixels: number, height_pixels: number, has_focus: boolean | number) {
-    let width_blocks: number = width_pixels / BLOCK_SIZE;
+    let width_blocks: number = Math.trunc(width_pixels / BLOCK_SIZE);
     if (width_pixels % BLOCK_SIZE) {
         width_blocks++;
     }
-    let height_blocks: number = height_pixels / BLOCK_SIZE;
+    let height_blocks: number = Math.trunc(height_pixels / BLOCK_SIZE);
     if (height_pixels % BLOCK_SIZE) {
         height_blocks++;
     }

@@ -133,10 +133,10 @@ export function city_festival_update() {
     }
 }
 export function city_festival_calculate_costs() {
-    city_data.festival.small_cost = city_data.population.population / 20 + 10;
-    city_data.festival.large_cost = city_data.population.population / 10 + 20;
-    city_data.festival.grand_cost = city_data.population.population / 5 + 40;
-    city_data.festival.grand_wine = city_data.population.population / 500 + 1;
+    city_data.festival.small_cost = Math.trunc(city_data.population.population / 20) + 10;
+    city_data.festival.large_cost = Math.trunc(city_data.population.population / 10) + 20;
+    city_data.festival.grand_cost = Math.trunc(city_data.population.population / 5) + 40;
+    city_data.festival.grand_wine = Math.trunc(city_data.population.population / 500) + 1;
     city_data.festival.not_enough_wine = 0;
     if (city_data.resource.stored_in_warehouses[RESOURCE_WINE] < city_data.festival.grand_wine) {
         city_data.festival.not_enough_wine = 1;

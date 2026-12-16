@@ -12,7 +12,7 @@ export function scenario_map_size() {
 export function scenario_map_init_entry_exit() {
     if (scenario.entry_point.x == -1 || scenario.entry_point.y == -1) {
         scenario.entry_point.x = scenario.map.width - 1;
-        scenario.entry_point.y = scenario.map.height / 2;
+        scenario.entry_point.y = Math.trunc(scenario.map.height / 2);
     }
     if (scenario.exit_point.x == -1 || scenario.exit_point.y == -1) {
         scenario.exit_point.x = scenario.entry_point.x;

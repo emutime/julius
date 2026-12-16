@@ -43,16 +43,16 @@ function show_figure_hospital(f: figure) {
     return f.type == FIGURE_SURGEON;
 }
 function get_column_height_barber(b: building) {
-    return b.house_size && b.data.house.barber ? b.data.house.barber / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.barber ? Math.trunc(b.data.house.barber / 10) : NO_COLUMN;
 }
 function get_column_height_bathhouse(b: building) {
-    return b.house_size && b.data.house.bathhouse ? b.data.house.bathhouse / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.bathhouse ? Math.trunc(b.data.house.bathhouse / 10) : NO_COLUMN;
 }
 function get_column_height_clinic(b: building) {
-    return b.house_size && b.data.house.clinic ? b.data.house.clinic / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.clinic ? Math.trunc(b.data.house.clinic / 10) : NO_COLUMN;
 }
 function get_column_height_hospital(b: building) {
-    return b.house_size && b.data.house.hospital ? b.data.house.hospital / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.hospital ? Math.trunc(b.data.house.hospital / 10) : NO_COLUMN;
 }
 function get_tooltip_barber(c: tooltip_context, b: building) {
     if (b.data.house.barber <= 0) {

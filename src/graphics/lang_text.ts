@@ -69,7 +69,7 @@ export function lang_text_draw_month_year_max_width(month: number, year: number,
     let negative_padding: number = 0;
     let total_width: number = month_width + ad_bc_width + 35 + 2 * space_width;
     if (total_width > box_width) {
-        negative_padding = (box_width - total_width) / 2;
+        negative_padding = Math.trunc((box_width - total_width) / 2);
         if (negative_padding < -2 * (space_width - 2)) {
             negative_padding = -2 * (space_width - 2);
         }

@@ -84,8 +84,8 @@ export class unnamed17_8 {
 let data: unnamed17_8 = new unnamed17_8();
 let view_to_grid_offset_lookup: number[] = new Array(VIEW_X_MAX);
 function check_camera_boundaries() {
-    let x_min: number = (VIEW_X_MAX - map_grid_width()) / 2;
-    let y_min: number = (VIEW_Y_MAX - 2 * map_grid_height()) / 2;
+    let x_min: number = Math.trunc((VIEW_X_MAX - map_grid_width()) / 2);
+    let y_min: number = Math.trunc((VIEW_Y_MAX - 2 * map_grid_height()) / 2);
     if (data.camera.tile.x < x_min - 1) {
         data.camera.tile.x = x_min - 1;
         data.camera.pixel.x = 0;
@@ -160,9 +160,9 @@ function calculate_lookup() {
         for (let x: number = 0; x < GRID_SIZE; x++) {
             let grid_offset: number = x + GRID_SIZE * y;
             if (map_image_at(grid_offset) < 6) {
-                view_to_grid_offset_lookup[x_view / 2][y_view] = -1;
+                view_to_grid_offset_lookup[Math.trunc(x_view / 2)][y_view] = -1;
             } else {
-                view_to_grid_offset_lookup[x_view / 2][y_view] = grid_offset;
+                view_to_grid_offset_lookup[Math.trunc(x_view / 2)][y_view] = grid_offset;
             }
             x_view += x_view_step
             y_view += y_view_step
@@ -221,7 +221,7 @@ function adjust_for_orientation(x: number, y: number, orientation: number, x_out
             y_out.v = y;
             break
         case DIR_2_RIGHT:
-            x_out.v = y / 2;
+            x_out.v = Math.trunc(y / 2);
             y_out.v = (VIEW_X_MAX - x) * 2;
             break
         case DIR_4_BOTTOM:
@@ -229,14 +229,14 @@ function adjust_for_orientation(x: number, y: number, orientation: number, x_out
             y_out.v = VIEW_Y_MAX - y;
             break
         case DIR_6_LEFT:
-            x_out.v = (VIEW_Y_MAX - y) / 2;
+            x_out.v = Math.trunc((VIEW_Y_MAX - y) / 2);
             y_out.v = x * 2;
             break
     }
 }
 export function city_view_get_camera_absolute(x_abs: Ref<number>, y_abs: Ref<number>) {
-    let x_offset: number = data.viewport.width_tiles / 2;
-    let y_offset: number = data.viewport.height_tiles / 2;
+    let x_offset: number = Math.trunc(data.viewport.width_tiles / 2);
+    let y_offset: number = Math.trunc(data.viewport.height_tiles / 2);
     let x_center: number = data.camera.tile.x + x_offset;
     let y_center: number = data.camera.tile.y + y_offset;
     let x_center_abs: Ref<number> = new Ref<number>(0);
@@ -252,8 +252,8 @@ export function city_view_set_camera(x: number, y: number) {
     check_camera_boundaries();
 }
 export function city_view_set_camera_absolute(x_abs: number, y_abs: number) {
-    let x_offset: number = data.viewport.width_tiles / 2;
-    let y_offset: number = data.viewport.height_tiles / 2;
+    let x_offset: number = Math.trunc(data.viewport.width_tiles / 2);
+    let y_offset: number = Math.trunc(data.viewport.height_tiles / 2);
     let x_center_abs: number = x_abs + x_offset;
     let y_center_abs: number = y_abs + y_offset;
     let x_center: Ref<number> = new Ref<number>(0);
@@ -264,8 +264,8 @@ export function city_view_set_camera_absolute(x_abs: number, y_abs: number) {
 export function city_view_set_camera_from_pixel_position(x: number, y: number) {
     x = x < 0 ? 0 : x;
     y = y < 0 ? 0 : y;
-    data.camera.tile.x = x / TILE_WIDTH_PIXELS;
-    data.camera.tile.y = y / HALF_TILE_HEIGHT_PIXELS;
+    data.camera.tile.x = Math.trunc(x / TILE_WIDTH_PIXELS);
+    data.camera.tile.y = Math.trunc(y / HALF_TILE_HEIGHT_PIXELS);
     data.camera.pixel.x = x % TILE_WIDTH_PIXELS;
     data.camera.pixel.y = y % TILE_HEIGHT_PIXELS;
     check_camera_boundaries();
@@ -301,14 +301,14 @@ export function city_view_pixels_to_view_tile(x_pixels: number, y_pixels: number
     }
     x_pixels += data.camera.pixel.x
     y_pixels += data.camera.pixel.y
-    let odd: number = ((x_pixels - data.viewport.x) / HALF_TILE_WIDTH_PIXELS +
-        (y_pixels - data.viewport.y) / HALF_TILE_HEIGHT_PIXELS) & 1;
-    let x_is_odd: number = ((x_pixels - data.viewport.x) / HALF_TILE_WIDTH_PIXELS) & 1;
-    let y_is_odd: number = ((y_pixels - data.viewport.y) / HALF_TILE_HEIGHT_PIXELS) & 1;
-    let x_mod: number = ((x_pixels - data.viewport.x) % HALF_TILE_WIDTH_PIXELS) / 2;
+    let odd: number = (Math.trunc((x_pixels - data.viewport.x) / HALF_TILE_WIDTH_PIXELS) +
+        Math.trunc((y_pixels - data.viewport.y) / HALF_TILE_HEIGHT_PIXELS)) & 1;
+    let x_is_odd: number = (Math.trunc((x_pixels - data.viewport.x) / HALF_TILE_WIDTH_PIXELS)) & 1;
+    let y_is_odd: number = (Math.trunc((y_pixels - data.viewport.y) / HALF_TILE_HEIGHT_PIXELS)) & 1;
+    let x_mod: number = Math.trunc(((x_pixels - data.viewport.x) % HALF_TILE_WIDTH_PIXELS) / 2);
     let y_mod: number = (y_pixels - data.viewport.y) % HALF_TILE_HEIGHT_PIXELS;
-    let x_view_offset: number = (x_pixels - data.viewport.x) / TILE_WIDTH_PIXELS;
-    let y_view_offset: number = (y_pixels - data.viewport.y) / HALF_TILE_HEIGHT_PIXELS;
+    let x_view_offset: number = Math.trunc((x_pixels - data.viewport.x) / TILE_WIDTH_PIXELS);
+    let y_view_offset: number = Math.trunc((y_pixels - data.viewport.y) / HALF_TILE_HEIGHT_PIXELS);
     if (odd) {
         if (x_mod + y_mod >= HALF_TILE_HEIGHT_PIXELS - 1) {
             y_view_offset++;
@@ -349,14 +349,14 @@ export function city_view_go_to_grid_offset(grid_offset: number) {
     city_view_grid_offset_to_xy_view(grid_offset, x_ref, y_ref);
     x = x_ref.v;
     y = y_ref.v;
-    data.camera.tile.x = x - data.viewport.width_tiles / 2;
-    data.camera.tile.y = y - data.viewport.height_tiles / 2;
+    data.camera.tile.x = x - Math.trunc(data.viewport.width_tiles / 2);
+    data.camera.tile.y = y - Math.trunc(data.viewport.height_tiles / 2);
     data.camera.tile.y &= ~1
     check_camera_boundaries();
 }
 function get_center_grid_offset() {
-    let x_center: number = data.camera.tile.x + data.viewport.width_tiles / 2;
-    let y_center: number = data.camera.tile.y + data.viewport.height_tiles / 2;
+    let x_center: number = data.camera.tile.x + Math.trunc(data.viewport.width_tiles / 2);
+    let y_center: number = data.camera.tile.y + Math.trunc(data.viewport.height_tiles / 2);
     return view_to_grid_offset_lookup[x_center][y_center];
 }
 export function city_view_rotate_left() {
@@ -374,8 +374,8 @@ export function city_view_rotate_left() {
         city_view_grid_offset_to_xy_view(center_grid_offset, x_ref, y_ref);
         x = x_ref.v;
         y = y_ref.v;
-        data.camera.tile.x = x - data.viewport.width_tiles / 2;
-        data.camera.tile.y = y - data.viewport.height_tiles / 2;
+        data.camera.tile.x = x - Math.trunc(data.viewport.width_tiles / 2);
+        data.camera.tile.y = y - Math.trunc(data.viewport.height_tiles / 2);
     }
     check_camera_boundaries();
 }
@@ -390,8 +390,8 @@ export function city_view_rotate_right() {
         let x: Ref<number> = new Ref<number>(0);
         let y: Ref<number> = new Ref<number>(0);
         city_view_grid_offset_to_xy_view(center_grid_offset, x, y);
-        data.camera.tile.x = x.v - data.viewport.width_tiles / 2;
-        data.camera.tile.y = y.v - data.viewport.height_tiles / 2;
+        data.camera.tile.x = x.v - Math.trunc(data.viewport.width_tiles / 2);
+        data.camera.tile.y = y.v - Math.trunc(data.viewport.height_tiles / 2);
     }
     check_camera_boundaries();
 }
@@ -400,8 +400,8 @@ function set_viewport(x_offset: number, y_offset: number, width: number, height:
     data.viewport.y = y_offset;
     data.viewport.width_pixels = width - 2;
     data.viewport.height_pixels = height;
-    data.viewport.width_tiles = width / TILE_WIDTH_PIXELS;
-    data.viewport.height_tiles = height / HALF_TILE_HEIGHT_PIXELS;
+    data.viewport.width_tiles = Math.trunc(width / TILE_WIDTH_PIXELS);
+    data.viewport.height_tiles = Math.trunc(height / HALF_TILE_HEIGHT_PIXELS);
 }
 function set_viewport_with_sidebar() {
     set_viewport(0, TOP_MENU_HEIGHT, data.screen_width - 160, data.screen_height - TOP_MENU_HEIGHT);
@@ -455,7 +455,7 @@ export function city_view_load_state(orientation: buffer, camera: buffer) {
     data.orientation = buffer_read_i32(orientation);
     city_view_load_scenario_state(camera);
     if (data.orientation >= 0 && data.orientation <= 6) {
-        data.orientation = 2 * (data.orientation / 2);
+        data.orientation = 2 * (Math.trunc(data.orientation / 2));
     } else {
         data.orientation = 0;
     }
@@ -611,8 +611,8 @@ export function city_view_foreach_tile_in_range(grid_offset: number, size: numbe
     x = (x - data.camera.tile.x) * TILE_WIDTH_PIXELS
         - (y & 1) * HALF_TILE_WIDTH_PIXELS - data.camera.pixel.x + data.viewport.x;
     y = (y - data.camera.tile.y - 1) * HALF_TILE_HEIGHT_PIXELS - data.camera.pixel.y + data.viewport.y;
-    let orientation_x: number = X_DIRECTION_FOR_ORIENTATION[data.orientation / 2];
-    let orientation_y: number = Y_DIRECTION_FOR_ORIENTATION[data.orientation / 2];
+    let orientation_x: number = X_DIRECTION_FOR_ORIENTATION[Math.trunc(data.orientation / 2)];
+    let orientation_y: number = Y_DIRECTION_FOR_ORIENTATION[Math.trunc(data.orientation / 2)];
     let pixel_rotation: number = orientation_x * orientation_y;
     let rotation_delta: number = pixel_rotation == -1 ? (2 - size) : 1;
     grid_offset += map_grid_delta(rotation_delta * orientation_x, rotation_delta * orientation_y)

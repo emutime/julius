@@ -31,7 +31,7 @@ export function warning_draw() {
         city_warning_clear_all();
         return;
     }
-    let center: number = (screen_width() - 180) / 2;
+    let center: number = Math.trunc((screen_width() - 180) / 2);
     for (let i: number = 0; i < 5; i++) {
         let text: string | ArrayLike<number> | null = city_warning_get(i);
         if (!text) {
@@ -42,12 +42,12 @@ export function warning_draw() {
             top_offset += 70
         }
         let box_width: number = determine_width(text);
-        label_draw(center - box_width / 2 + 1, top_offset, box_width / BLOCK_SIZE + 1, 1);
+        label_draw(center - Math.trunc(box_width / 2) + 1, top_offset, Math.trunc(box_width / BLOCK_SIZE) + 1, 1);
         if (box_width < 460) {
-            image_draw(image_group(GROUP_CONTEXT_ICONS) + 15, center - box_width / 2 + 2, top_offset + 2);
-            image_draw(image_group(GROUP_CONTEXT_ICONS) + 15, center + box_width / 2 - 30, top_offset + 2);
+            image_draw(image_group(GROUP_CONTEXT_ICONS) + 15, center - Math.trunc(box_width / 2) + 2, top_offset + 2);
+            image_draw(image_group(GROUP_CONTEXT_ICONS) + 15, center + Math.trunc(box_width / 2) - 30, top_offset + 2);
         }
-        text_draw_centered(text, center - box_width / 2 + 1, top_offset + 4, box_width, FONT_NORMAL_WHITE, 0);
+        text_draw_centered(text, center - Math.trunc(box_width / 2) + 1, top_offset + 4, box_width, FONT_NORMAL_WHITE, 0);
     }
     city_warning_clear_outdated();
 }

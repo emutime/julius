@@ -300,10 +300,10 @@ function split_size2(house: building, new_type: building_type) {
     let inventory_per_tile: number[];
     let inventory_remainder: number[];
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
-        inventory_per_tile[i] = house.data.house.inventory[i] / 4;
+        inventory_per_tile[i] = Math.trunc(house.data.house.inventory[i] / 4);
         inventory_remainder[i] = house.data.house.inventory[i] % 4;
     }
-    let population_per_tile: number = house.house_population / 4;
+    let population_per_tile: number = Math.trunc(house.house_population / 4);
     let population_remainder: number = house.house_population % 4;
     map_building_tiles_remove(house.id, house.x, house.y);
     house.type = new_type;
@@ -326,10 +326,10 @@ function split_size3(house: building) {
     let inventory_per_tile: number[];
     let inventory_remainder: number[];
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
-        inventory_per_tile[i] = house.data.house.inventory[i] / 9;
+        inventory_per_tile[i] = Math.trunc(house.data.house.inventory[i] / 9);
         inventory_remainder[i] = house.data.house.inventory[i] % 9;
     }
-    let population_per_tile: number = house.house_population / 9;
+    let population_per_tile: number = Math.trunc(house.house_population / 9);
     let population_remainder: number = house.house_population % 9;
     map_building_tiles_remove(house.id, house.x, house.y);
     house.type = BUILDING_HOUSE_MEDIUM_INSULA;
@@ -427,10 +427,10 @@ export function building_house_devolve_from_large_villa(house: building) {
     let inventory_per_tile: number[];
     let inventory_remainder: number[];
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
-        inventory_per_tile[i] = house.data.house.inventory[i] / 6;
+        inventory_per_tile[i] = Math.trunc(house.data.house.inventory[i] / 6);
         inventory_remainder[i] = house.data.house.inventory[i] % 6;
     }
-    let population_per_tile: number = house.house_population / 6;
+    let population_per_tile: number = Math.trunc(house.house_population / 6);
     let population_remainder: number = house.house_population % 6;
     map_building_tiles_remove(house.id, house.x, house.y);
     house.type = BUILDING_HOUSE_MEDIUM_VILLA;
@@ -461,10 +461,10 @@ export function building_house_devolve_from_large_palace(house: building) {
     let inventory_per_tile: number[];
     let inventory_remainder: number[];
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
-        inventory_per_tile[i] = house.data.house.inventory[i] / 8;
+        inventory_per_tile[i] = Math.trunc(house.data.house.inventory[i] / 8);
         inventory_remainder[i] = house.data.house.inventory[i] % 8;
     }
-    let population_per_tile: number = house.house_population / 8;
+    let population_per_tile: number = Math.trunc(house.house_population / 8);
     let population_remainder: number = house.house_population % 8;
     map_building_tiles_remove(house.id, house.x, house.y);
     house.type = BUILDING_HOUSE_MEDIUM_PALACE;

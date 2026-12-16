@@ -155,7 +155,7 @@ export function string_from_int(dst: ArrayLike<number> & { [index: number]: numb
     dst[dst_offset + num_digits] = 0;
     while (--num_digits >= 0) {
         dst[dst_offset + num_digits] = Math.floor(value % 10 + '0'.charCodeAt(0));
-        value = Math.floor(value / 10);
+        value = Math.trunc(value / 10);
     }
     return total_chars;
 }

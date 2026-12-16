@@ -306,7 +306,7 @@ function allocate_workers_to_water() {
     if (buildings_to_skip == water_cat.buildings) {
         workers_per_building = 1;
     } else {
-        workers_per_building = water_cat.workers_allocated / (water_cat.buildings - buildings_to_skip);
+        workers_per_building = Math.trunc(water_cat.workers_allocated / (water_cat.buildings - buildings_to_skip));
     }
     let building_id: number = start_building_id;
     start_building_id = 0;
@@ -363,9 +363,9 @@ function allocate_workers_to_non_water_buildings() {
         if (b.percentage_houses_covered > 0) {
             let required_workers: number = model_get_building(b.type).laborers;
             if (category_workers_needed[cat]) {
-                let num_workers: number = calc_adjust_with_percentage(
+                let num_workers: number = Math.trunc(calc_adjust_with_percentage(
                     city_data.labor.categories[cat].workers_allocated,
-                    b.percentage_houses_covered) / 100;
+                    b.percentage_houses_covered) / 100);
                 if (num_workers > required_workers) {
                     num_workers = required_workers;
                 }

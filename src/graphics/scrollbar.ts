@@ -102,7 +102,7 @@ export function scrollbar_draw(scrollbar: scrollbar_type) {
             offset = scrollbar.scrollbar_dot_drag_offset;
         }
         image_draw(image_group(group_terrain.GROUP_PANEL_BUTTON) + 39,
-            scrollbar.x + (SCROLL_BUTTON_WIDTH - SCROLL_DOT_SIZE) / 2,
+            scrollbar.x + Math.trunc((SCROLL_BUTTON_WIDTH - SCROLL_DOT_SIZE) / 2),
             scrollbar.y + offset + SCROLL_BUTTON_HEIGHT + scrollbar.dot_padding);
     }
 }
@@ -120,10 +120,10 @@ function handle_touch(scrollbar: scrollbar_type, t: touch) {
     }
     if (t.has_moved && scrollbar.touch_drag_state != touch_drag.TOUCH_DRAG_NONE) {
         scrollbar.touch_drag_state = touch_drag.TOUCH_DRAG_IN_PROGRESS;
-        let element_height: number = (scrollbar.height - 8 * scrollbar.has_y_margin) / scrollbar.elements_in_view;
+        let element_height: number = Math.trunc((scrollbar.height - 8 * scrollbar.has_y_margin) / scrollbar.elements_in_view);
         let current_y: number = t.current_point.y - ((t.current_point.y - (scrollbar.y + 8 * scrollbar.has_y_margin)) % element_height);
         let start_y: number = t.start_point.y - ((t.start_point.y - (scrollbar.y + 8 * scrollbar.has_y_margin)) % element_height);
-        let touch_scrolled: number = (current_y - start_y) / element_height;
+        let touch_scrolled: number = Math.trunc((current_y - start_y) / element_height);
         scrollbar.scroll_position = calc_bound(scrollbar.position_on_touch - touch_scrolled, 0, scrollbar.max_scroll_position);
         active = true;
     }
@@ -147,7 +147,7 @@ function handle_scrollbar_dot(scrollbar: scrollbar_type, m: mouse) {
         m.y > scrollbar.y + scrollbar.height - SCROLL_BUTTON_HEIGHT - scrollbar.dot_padding) {
         return 0;
     }
-    let dot_offset: number = m.y - scrollbar.y - SCROLL_DOT_SIZE / 2 - SCROLL_BUTTON_HEIGHT;
+    let dot_offset: number = m.y - scrollbar.y - Math.trunc(SCROLL_DOT_SIZE / 2) - SCROLL_BUTTON_HEIGHT;
     if (dot_offset < 0) {
         dot_offset = 0;
     }

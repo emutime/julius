@@ -67,7 +67,7 @@ function draw_background() {
     image_draw(image_group(GROUP_ADVISOR_ICONS) + 6, 10, 10);
     lang_text_draw(56, 0, 60, 12, FONT_LARGE_BLACK);
     if (city_population() >= 200) {
-        lang_text_draw_multiline(56, city_health() / 10 + 16, 60, 46, 512, FONT_NORMAL_BLACK);
+        lang_text_draw_multiline(56, Math.trunc(city_health() / 10) + 16, 60, 46, 512, FONT_NORMAL_BLACK);
     } else {
         lang_text_draw_multiline(56, 15, 60, 46, 512, FONT_NORMAL_BLACK);
     }
@@ -96,7 +96,7 @@ function draw_background() {
     if (pct_hospital == 0) {
         lang_text_draw_centered(57, 10, 440, 172, 160, FONT_NORMAL_GREEN);
     } else if (pct_hospital < 100) {
-        lang_text_draw_centered(57, pct_hospital / 10 + 11, 440, 172, 160, FONT_NORMAL_GREEN);
+        lang_text_draw_centered(57, Math.trunc(pct_hospital / 10) + 11, 440, 172, 160, FONT_NORMAL_GREEN);
     } else {
         lang_text_draw_centered(57, 21, 440, 172, 160, FONT_NORMAL_GREEN);
     }

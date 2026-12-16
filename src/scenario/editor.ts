@@ -86,7 +86,7 @@ export function scenario_editor_create(map_size: number) {
     scenario.map.width = MAP_SIZES[map_size].width;
     scenario.map.height = MAP_SIZES[map_size].height;
     scenario.map.grid_border_size = GRID_SIZE - scenario.map.width;
-    scenario.map.grid_start = Math.floor((GRID_SIZE - scenario.map.height) / 2) * GRID_SIZE + Math.floor((GRID_SIZE - scenario.map.width) / 2);
+    scenario.map.grid_start = Math.trunc((GRID_SIZE - scenario.map.height) / 2) * GRID_SIZE + Math.trunc((GRID_SIZE - scenario.map.width) / 2);
 
     string_copy(lang_get_string(44, 37), scenario.brief_description as any, MAX_BRIEF_DESCRIPTION);
     string_copy(lang_get_string(44, 38), scenario.briefing as any, MAX_BRIEFING);

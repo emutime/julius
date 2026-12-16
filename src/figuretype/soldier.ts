@@ -88,24 +88,24 @@ export function figure_military_standard_action(f: figure) {
     f.cross_country_x = 15 * f.x + 7;
     f.cross_country_y = 15 * f.y + 7;
     map_figure_add(f);
-    f.image_id = image_group(GROUP_FIGURE_FORT_STANDARD_POLE) + 20 - m.morale / 5;
+    f.image_id = image_group(GROUP_FIGURE_FORT_STANDARD_POLE) + 20 - Math.trunc(m.morale / 5);
     if (m.figure_type == FIGURE_FORT_LEGIONARY) {
         if (m.is_halted) {
             f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + 8;
         } else {
-            f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + f.image_offset / 2;
+            f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + Math.trunc(f.image_offset / 2);
         }
     } else if (m.figure_type == FIGURE_FORT_MOUNTED) {
         if (m.is_halted) {
             f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + 26;
         } else {
-            f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + 18 + f.image_offset / 2;
+            f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + 18 + Math.trunc(f.image_offset / 2);
         }
     } else {
         if (m.is_halted) {
             f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + 17;
         } else {
-            f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + 9 + f.image_offset / 2;
+            f.cart_image_id = image_group(GROUP_FIGURE_FORT_FLAGS) + 9 + Math.trunc(f.image_offset / 2);
         }
     }
 }
@@ -169,7 +169,7 @@ function update_image_javelin(f: figure, dir: number) {
         if (f.attack_image_offset < 12) {
             f.image_id = image_id + 96 + dir;
         } else {
-            f.image_id = image_id + 96 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = image_id + 96 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = image_id + 144 + figure_image_corpse_offset(f);
@@ -186,7 +186,7 @@ function update_image_mounted(f: figure, dir: number) {
         if (f.attack_image_offset < 12) {
             f.image_id = image_id + 96 + dir;
         } else {
-            f.image_id = image_id + 96 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = image_id + 96 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = image_id + 144 + figure_image_corpse_offset(f);
@@ -200,7 +200,7 @@ function update_image_legionary(f: figure, m: formation, dir: number) {
         if (f.attack_image_offset < 12) {
             f.image_id = image_id + 96 + dir;
         } else {
-            f.image_id = image_id + 96 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = image_id + 96 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = image_id + 152 + figure_image_corpse_offset(f);

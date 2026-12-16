@@ -98,8 +98,8 @@ export function empire_load_editor(empire_id: number, viewport_width: number, vi
     data.viewport_width = viewport_width;
     data.viewport_height = viewport_height;
     if (our_city) {
-        data.scroll_x = our_city.x - data.viewport_width / 2;
-        data.scroll_y = our_city.y - data.viewport_height / 2;
+        data.scroll_x = our_city.x - Math.trunc(data.viewport_width / 2);
+        data.scroll_y = our_city.y - Math.trunc(data.viewport_height / 2);
     } else {
         data.scroll_x = data.initial_scroll_x;
         data.scroll_y = data.initial_scroll_y;

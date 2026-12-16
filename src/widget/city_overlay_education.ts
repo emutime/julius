@@ -45,13 +45,13 @@ function get_column_height_education(b: building) {
     return b.house_size && b.data.house.education ? b.data.house.education * 3 - 1 : NO_COLUMN;
 }
 function get_column_height_school(b: building) {
-    return b.house_size && b.data.house.school ? b.data.house.school / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.school ? Math.trunc(b.data.house.school / 10) : NO_COLUMN;
 }
 function get_column_height_library(b: building) {
-    return b.house_size && b.data.house.library ? b.data.house.library / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.library ? Math.trunc(b.data.house.library / 10) : NO_COLUMN;
 }
 function get_column_height_academy(b: building) {
-    return b.house_size && b.data.house.academy ? b.data.house.academy / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.academy ? Math.trunc(b.data.house.academy / 10) : NO_COLUMN;
 }
 function get_tooltip_education(c: tooltip_context, b: building) {
     switch (b.data.house.education) {

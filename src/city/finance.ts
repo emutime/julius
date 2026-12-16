@@ -137,7 +137,7 @@ export function city_finance_calculate_totals() {
     this_year.expenses.tribute = 0;
 }
 export function city_finance_estimate_wages() {
-    let monthly_wages: number = city_data.labor.wages * city_data.labor.workers_employed / 10 / 12;
+    let monthly_wages: number = Math.trunc(Math.trunc(city_data.labor.wages * city_data.labor.workers_employed / 10) / 12);
     city_data.finance.this_year.expenses.wages = city_data.finance.wages_so_far;
     city_data.finance.estimated_wages = (12 - game_time_month()) * monthly_wages + city_data.finance.wages_so_far;
 }
@@ -158,10 +158,10 @@ export function city_finance_estimate_taxes() {
         }
     }
     let monthly_patricians: number = calc_adjust_with_percentage(
-        city_data.taxes.monthly.collected_patricians / 2,
+        Math.trunc(city_data.taxes.monthly.collected_patricians / 2),
         city_data.finance.tax_percentage);
     let monthly_plebs: number = calc_adjust_with_percentage(
-        city_data.taxes.monthly.collected_plebs / 2,
+        Math.trunc(city_data.taxes.monthly.collected_plebs / 2),
         city_data.finance.tax_percentage);
     let estimated_rest_of_year: number = (12 - game_time_month()) * (monthly_patricians + monthly_plebs);
     city_data.finance.this_year.income.taxes =
@@ -211,19 +211,19 @@ function collect_monthly_taxes() {
         }
     }
     let collected_patricians: number = calc_adjust_with_percentage(
-        city_data.taxes.monthly.collected_patricians / 2,
+        Math.trunc(city_data.taxes.monthly.collected_patricians / 2),
         city_data.finance.tax_percentage);
     let collected_plebs: number = calc_adjust_with_percentage(
-        city_data.taxes.monthly.collected_plebs / 2,
+        Math.trunc(city_data.taxes.monthly.collected_plebs / 2),
         city_data.finance.tax_percentage);
     let collected_total: number = collected_patricians + collected_plebs;
     city_data.taxes.yearly.collected_patricians += collected_patricians
     city_data.taxes.yearly.collected_plebs += collected_plebs
     city_data.taxes.yearly.uncollected_patricians += calc_adjust_with_percentage(
-        city_data.taxes.monthly.uncollected_patricians / 2,
+        Math.trunc(city_data.taxes.monthly.uncollected_patricians / 2),
         city_data.finance.tax_percentage)
     city_data.taxes.yearly.uncollected_plebs += calc_adjust_with_percentage(
-        city_data.taxes.monthly.uncollected_plebs / 2,
+        Math.trunc(city_data.taxes.monthly.uncollected_plebs / 2),
         city_data.finance.tax_percentage)
     city_data.finance.treasury += collected_total
     let total_patricians: number = city_data.taxes.taxed_patricians + city_data.taxes.untaxed_patricians;
@@ -235,14 +235,14 @@ function collect_monthly_taxes() {
         total_patricians + total_plebs);
 }
 function pay_monthly_wages() {
-    let wages: number = city_data.labor.wages * city_data.labor.workers_employed / 10 / 12;
+    let wages: number = Math.trunc(Math.trunc(city_data.labor.wages * city_data.labor.workers_employed / 10) / 12);
     city_data.finance.treasury -= wages
     city_data.finance.wages_so_far += wages
     city_data.finance.wage_rate_paid_this_year += city_data.labor.wages
 }
 function pay_monthly_interest() {
     if (city_data.finance.treasury < 0) {
-        let interest: number = calc_adjust_with_percentage(-city_data.finance.treasury, 10) / 12;
+        let interest: number = Math.trunc(calc_adjust_with_percentage(-city_data.finance.treasury, 10) / 12);
         city_data.finance.treasury -= interest
         city_data.finance.interest_so_far += interest
     }

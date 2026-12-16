@@ -397,12 +397,12 @@ export function figure_prefect_action(f: figure) {
             break
         case FIGURE_ACTION_75_PREFECT_AT_FIRE:
             f.image_id = image_group(GROUP_FIGURE_PREFECT_WITH_BUCKET) +
-                dir + 96 + 8 * (f.image_offset / 2);
+                dir + 96 + 8 * (Math.trunc(f.image_offset / 2));
             break
         case FIGURE_ACTION_150_ATTACK:
             if (f.attack_image_offset >= 12) {
                 f.image_id = image_group(GROUP_FIGURE_PREFECT) +
-                    104 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+                    104 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
             } else {
                 f.image_id = image_group(GROUP_FIGURE_PREFECT) + 104 + dir;
             }

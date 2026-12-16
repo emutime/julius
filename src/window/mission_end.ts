@@ -75,7 +75,7 @@ function draw_won() {
         lang_text_get_width(148, 5, FONT_NORMAL_BLACK)
     );
     let left_offset: number = 68;
-    let right_offset: number = left_offset + 10 + 512 * left_width / (left_width + right_width);
+    let right_offset: number = left_offset + 10 + Math.trunc(512 * left_width / (left_width + right_width));
     let width: number = lang_text_draw(148, 0, left_offset, 308, FONT_NORMAL_BLACK);
     text_draw_number(city_rating_culture(), '@', " ", left_offset + width, 308, FONT_NORMAL_BLACK);
     width = lang_text_draw(148, 1, right_offset, 308, FONT_NORMAL_BLACK);

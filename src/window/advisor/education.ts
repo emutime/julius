@@ -109,7 +109,7 @@ function draw_background() {
     if (pct_school == 0) {
         lang_text_draw_centered(57, 10, 420, 105, 200, FONT_NORMAL_WHITE);
     } else if (pct_school < 100) {
-        lang_text_draw_centered(57, pct_school / 10 + 11, 420, 105, 200, FONT_NORMAL_WHITE);
+        lang_text_draw_centered(57, Math.trunc(pct_school / 10) + 11, 420, 105, 200, FONT_NORMAL_WHITE);
     } else {
         lang_text_draw_centered(57, 21, 420, 105, 200, FONT_NORMAL_WHITE);
     }
@@ -121,7 +121,7 @@ function draw_background() {
     if (pct_academy == 0) {
         lang_text_draw_centered(57, 10, 420, 125, 200, FONT_NORMAL_WHITE);
     } else if (pct_academy < 100) {
-        lang_text_draw_centered(57, pct_academy / 10 + 11, 420, 125, 200, FONT_NORMAL_WHITE);
+        lang_text_draw_centered(57, Math.trunc(pct_academy / 10) + 11, 420, 125, 200, FONT_NORMAL_WHITE);
     } else {
         lang_text_draw_centered(57, 21, 420, 125, 200, FONT_NORMAL_WHITE);
     }
@@ -133,7 +133,7 @@ function draw_background() {
     if (pct_library == 0) {
         lang_text_draw_centered(57, 10, 420, 145, 200, FONT_NORMAL_WHITE);
     } else if (pct_library < 100) {
-        lang_text_draw_centered(57, pct_library / 10 + 11, 420, 145, 200, FONT_NORMAL_WHITE);
+        lang_text_draw_centered(57, Math.trunc(pct_library / 10) + 11, 420, 145, 200, FONT_NORMAL_WHITE);
     } else {
         lang_text_draw_centered(57, 21, 420, 145, 200, FONT_NORMAL_WHITE);
     }

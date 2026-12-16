@@ -147,7 +147,7 @@ export function building_granary_remove_for_getting_deliveryman(src: building, d
     }
     building_granary_remove_resource(src, max_resource, max_amount);
     resource.v = max_resource;
-    return max_amount / UNITS_PER_LOAD;
+    return Math.trunc(max_amount / UNITS_PER_LOAD);
 }
 export function building_granary_determine_worker_task(granary: building) {
     let pct_workers: number = calc_percentage(granary.num_workers, model_get_building(granary.type).laborers);
@@ -422,7 +422,7 @@ export function building_granary_warehouse_curse(big: number) {
             for (let r: number = RESOURCE_MIN_FOOD; r < RESOURCE_MAX_FOOD; r++) {
                 total_stored += get_amount(b, r)
             }
-            total_stored /= UNITS_PER_LOAD
+            total_stored = Math.trunc(total_stored / UNITS_PER_LOAD)
         } else {
             continue
         }

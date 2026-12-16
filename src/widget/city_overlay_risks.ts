@@ -120,10 +120,10 @@ function show_figure_native(f: figure) {
     return f.type == FIGURE_INDIGENOUS_NATIVE || f.type == FIGURE_MISSIONARY;
 }
 function get_column_height_fire(b: building) {
-    return b.fire_risk > 0 ? b.fire_risk / 10 : NO_COLUMN;
+    return b.fire_risk > 0 ? Math.trunc(b.fire_risk / 10) : NO_COLUMN;
 }
 function get_column_height_damage(b: building) {
-    return b.damage_risk > 0 ? b.damage_risk / 20 : NO_COLUMN;
+    return b.damage_risk > 0 ? Math.trunc(b.damage_risk / 20) : NO_COLUMN;
 }
 function get_column_height_crime(b: building) {
     if (b.house_size) {

@@ -84,19 +84,19 @@ function show_figure_hippodrome(f: figure) {
     return f.type == FIGURE_CHARIOTEER;
 }
 function get_column_height_entertainment(b: building) {
-    return b.house_size && b.data.house.entertainment ? b.data.house.entertainment / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.entertainment ? Math.trunc(b.data.house.entertainment / 10) : NO_COLUMN;
 }
 function get_column_height_theater(b: building) {
-    return b.house_size && b.data.house.theater ? b.data.house.theater / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.theater ? Math.trunc(b.data.house.theater / 10) : NO_COLUMN;
 }
 function get_column_height_amphitheater(b: building) {
-    return b.house_size && b.data.house.amphitheater_actor ? b.data.house.amphitheater_actor / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.amphitheater_actor ? Math.trunc(b.data.house.amphitheater_actor / 10) : NO_COLUMN;
 }
 function get_column_height_colosseum(b: building) {
-    return b.house_size && b.data.house.colosseum_gladiator ? b.data.house.colosseum_gladiator / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.colosseum_gladiator ? Math.trunc(b.data.house.colosseum_gladiator / 10) : NO_COLUMN;
 }
 function get_column_height_hippodrome(b: building) {
-    return b.house_size && b.data.house.hippodrome ? b.data.house.hippodrome / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.hippodrome ? Math.trunc(b.data.house.hippodrome / 10) : NO_COLUMN;
 }
 function get_tooltip_entertainment(c: tooltip_context, b: building) {
     if (b.data.house.entertainment <= 0) {

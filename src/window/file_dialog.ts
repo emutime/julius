@@ -120,7 +120,7 @@ function find_first_file_with_prefix(prefix: number[]) {
     let left: number = 0;
     let right: number = data.file_list.num_files;
     while (left < right) {
-        let middle: number = Math.floor((left + right) / 2);
+        let middle: number = Math.trunc((left + right) / 2);
         if (platform_file_manager_compare_filename_prefix(data.file_list.files[middle], prefix, len) >= 0) {
             right = middle;
         } else {

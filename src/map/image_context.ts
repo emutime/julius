@@ -360,7 +360,7 @@ function get_image(group: number, tiles: number[]) {
                 context[i].current_item_offset = 0;
             }
             result.is_valid = 1;
-            result.group_offset = context[i].offset_for_orientation[city_view_orientation() / 2];
+            result.group_offset = context[i].offset_for_orientation[Math.trunc(city_view_orientation() / 2)];
             result.item_offset = context[i].current_item_offset;
             result.aqueduct_offset = context[i].aqueduct_offset;
             break
@@ -413,7 +413,7 @@ function set_tiles_road(grid_offset: number, tiles: number[]) {
         if (map_terrain_is(offset, TERRAIN_GATEHOUSE)) {
             let b: building = building_get(map_building_at(offset));
             if (b.type == BUILDING_GATEHOUSE &&
-                b.subtype.orientation == 1 + ((i / 2) & 1)) {
+                b.subtype.orientation == 1 + ((Math.trunc(i / 2)) & 1)) {
                 tiles[i] = 1;
             }
         } else if (map_terrain_is(offset, TERRAIN_ACCESS_RAMP)) {

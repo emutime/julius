@@ -59,7 +59,7 @@ export function house_service_decay_houses_covered() {
     }
 }
 export function house_service_calculate_culture_aggregates() {
-    let base_entertainment: number = city_culture_coverage_average_entertainment() / 5;
+    let base_entertainment: number = Math.trunc(city_culture_coverage_average_entertainment() / 5);
     for (let i: number = 1; i < MAX_BUILDINGS; i++) {
         let b: building = building_get(i);
         if (b.state != BUILDING_STATE_IN_USE || !b.house_size) {

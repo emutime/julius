@@ -103,7 +103,7 @@ function init_text(x: number, y: number, items: string[], num_items: number, cal
     data.callback = callback;
 }
 function items_in_first_list() {
-    return data.num_items / 2 + data.num_items % 2;
+    return Math.trunc(data.num_items / 2) + data.num_items % 2;
 }
 function draw_item(item_id: number, x: number, y: number, selected: boolean) {
     let color: color_t = selected ? COLOR_FONT_BLUE : COLOR_BLACK;
@@ -116,7 +116,7 @@ function draw_item(item_id: number, x: number, y: number, selected: boolean) {
 function draw_foreground() {
     if (data.num_items > MAX_ITEMS_PER_LIST) {
         let max_first: number = items_in_first_list();
-        outer_panel_draw(data.x, data.y, 26, (20 * max_first + 24) / BLOCK_SIZE);
+        outer_panel_draw(data.x, data.y, 26, Math.trunc((20 * max_first + 24) / BLOCK_SIZE));
         for (let i: number = 0; i < max_first; i++) {
             draw_item(i, 5, 11 + 20 * i, i + 1 == data.focus_button_id);
         }
@@ -124,7 +124,7 @@ function draw_foreground() {
             draw_item(i + max_first, 205, 11 + 20 * i, MAX_ITEMS_PER_LIST + i + 1 == data.focus_button_id);
         }
     } else {
-        outer_panel_draw(data.x, data.y, 13, (20 * data.num_items + 24) / BLOCK_SIZE);
+        outer_panel_draw(data.x, data.y, 13, Math.trunc((20 * data.num_items + 24) / BLOCK_SIZE));
         for (let i: number = 0; i < data.num_items; i++) {
             draw_item(i, 5, 11 + 20 * i, i + 1 == data.focus_button_id);
         }

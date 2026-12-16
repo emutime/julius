@@ -309,7 +309,7 @@ export function sound_city_decay_views() {
         for (let d: number = 0; d < 5; d++) {
             channels[i].direction_views[d] = 0;
         }
-        channels[i].total_views /= 2
+        channels[i].total_views = Math.trunc(channels[i].total_views / 2)
     }
 }
 function play_channel(channel: number, direction: number) {

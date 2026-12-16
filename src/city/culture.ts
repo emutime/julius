@@ -75,7 +75,7 @@ export function city_culture_coverage_hippodrome() {
     return coverage.hippodrome;
 }
 export function city_culture_coverage_average_entertainment() {
-    return (coverage.hippodrome + coverage.colosseum + coverage.amphitheater + coverage.theater) / 4;
+    return Math.trunc((coverage.hippodrome + coverage.colosseum + coverage.amphitheater + coverage.theater) / 4);
 }
 export function city_culture_coverage_religion(god: god_type) {
     return coverage.religion[god];
@@ -147,7 +147,7 @@ export function city_culture_update_coverage() {
         coverage.religion[GOD_MERCURY] +
         coverage.religion[GOD_MARS] +
         coverage.religion[GOD_VENUS];
-    city_data.culture.religion_coverage /= 5
+    city_data.culture.religion_coverage = Math.trunc(city_data.culture.religion_coverage / 5)
     city_population_calculate_educational_age();
     coverage.school = top(calc_percentage(
         75 * building_count_active(BUILDING_SCHOOL), city_population_school_age()));
@@ -175,10 +175,10 @@ export function city_culture_calculate() {
         }
     }
     if (num_houses) {
-        city_data.culture.average_entertainment /= num_houses
-        city_data.culture.average_religion /= num_houses
-        city_data.culture.average_education /= num_houses
-        city_data.culture.average_health /= num_houses
+        city_data.culture.average_entertainment = Math.trunc(city_data.culture.average_entertainment / num_houses)
+        city_data.culture.average_religion = Math.trunc(city_data.culture.average_religion / num_houses)
+        city_data.culture.average_education = Math.trunc(city_data.culture.average_education / num_houses)
+        city_data.culture.average_health = Math.trunc(city_data.culture.average_health / num_houses)
     }
     city_entertainment_calculate_shows();
     city_festival_calculate_costs();

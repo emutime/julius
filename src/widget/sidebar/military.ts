@@ -288,7 +288,7 @@ function draw_military_info_text(x_offset: number, y_offset: number) {
     update_legion_info(legion, m);
     let formation_image: number = image_group(GROUP_FIGURE_FORT_STANDARD_ICONS) + m.legion_id;
     image_draw(formation_image,
-        x_offset + (CONTENT_WIDTH - image_get(formation_image).width) / 2, y_offset + 12);
+        x_offset + Math.trunc((CONTENT_WIDTH - image_get(formation_image).width) / 2), y_offset + 12);
     lang_text_draw_centered(138, m.legion_id, x_offset, y_offset + 40, CONTENT_WIDTH, FONT_NORMAL_WHITE);
     let width: number = text_draw_number(m.num_figures, '@', " ", x_offset, y_offset + 60, FONT_NORMAL_WHITE);
     lang_text_draw(138, 46 - m.figure_type, x_offset + width, y_offset + 60, FONT_NORMAL_WHITE);
@@ -309,9 +309,9 @@ function draw_military_info_text(x_offset: number, y_offset: number) {
         clear_legion_info(legion);
         return;
     }
-    let ellipsized_width: number = CONTENT_WIDTH + CONTENT_PADDING / 2;
+    let ellipsized_width: number = CONTENT_WIDTH + Math.trunc(CONTENT_PADDING / 2);
     lang_text_draw_ellipsized(138, 36, x_offset, y_offset + 80, ellipsized_width, FONT_NORMAL_WHITE);
-    lang_text_draw_ellipsized(138, 37 + m.morale / 5, x_offset + 4, y_offset + 98,
+    lang_text_draw_ellipsized(138, 37 + Math.trunc(m.morale / 5), x_offset + 4, y_offset + 98,
         ellipsized_width, m.morale < 13 ? FONT_NORMAL_RED : FONT_NORMAL_GREEN);
     lang_text_draw_ellipsized(138, 24, x_offset, y_offset + 120, ellipsized_width, FONT_NORMAL_WHITE);
     lang_text_draw_ellipsized(138, get_health_text_id(legion.health), x_offset + 4, y_offset + 138,
@@ -335,8 +335,8 @@ function draw_military_panel_background(x_offset: number) {
     graphics_draw_vertical_line(x_offset + SIDEBAR_EXPANDED_WIDTH - 1,
         Y_OFFSET_PANEL_START, Y_OFFSET_PANEL_START + MILITARY_PANEL_BLOCKS * BLOCK_SIZE, COLOR_SIDEBAR);
     inner_panel_draw(x_offset + 1, Y_OFFSET_PANEL_START + 10,
-        SIDEBAR_EXPANDED_WIDTH / BLOCK_SIZE, MILITARY_PANEL_BLOCKS);
-    inner_panel_draw(x_offset + 1, Y_OFFSET_PANEL_START, SIDEBAR_EXPANDED_WIDTH / BLOCK_SIZE, 1);
+        Math.trunc(SIDEBAR_EXPANDED_WIDTH / BLOCK_SIZE), MILITARY_PANEL_BLOCKS);
+    inner_panel_draw(x_offset + 1, Y_OFFSET_PANEL_START, Math.trunc(SIDEBAR_EXPANDED_WIDTH / BLOCK_SIZE), 1);
     draw_military_info_text(x_offset + CONTENT_PADDING, Y_OFFSET_PANEL_START);
     draw_military_info_buttons(x_offset, Y_OFFSET_PANEL_START);
 }

@@ -248,13 +248,13 @@ function determine_formations(num_soldiers: number, soldiers_per_formation: numb
             soldiers_per_formation[0] = num_soldiers;
             return 1;
         } else if (num_soldiers <= 32) {
-            soldiers_per_formation[1] = num_soldiers / 2;
-            soldiers_per_formation[0] = num_soldiers - num_soldiers / 2;
+            soldiers_per_formation[1] = Math.trunc(num_soldiers / 2);
+            soldiers_per_formation[0] = num_soldiers - Math.trunc(num_soldiers / 2);
             return 2;
         } else {
-            soldiers_per_formation[2] = num_soldiers / 3;
-            soldiers_per_formation[1] = num_soldiers / 3;
-            soldiers_per_formation[0] = num_soldiers - 2 * (num_soldiers / 3);
+            soldiers_per_formation[2] = Math.trunc(num_soldiers / 3);
+            soldiers_per_formation[1] = Math.trunc(num_soldiers / 3);
+            soldiers_per_formation[0] = num_soldiers - 2 * (Math.trunc(num_soldiers / 3));
             return 3;
         }
     }

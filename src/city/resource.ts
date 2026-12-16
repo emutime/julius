@@ -258,7 +258,7 @@ function calculate_available_food() {
         calc_adjust_with_percentage(city_data.population.population, 50);
     if (city_data.resource.food_needed_per_month > 0) {
         city_data.resource.food_supply_months =
-            city_data.resource.granary_total_stored / city_data.resource.food_needed_per_month;
+            Math.trunc(city_data.resource.granary_total_stored / city_data.resource.food_needed_per_month);
     } else {
         city_data.resource.food_supply_months =
             city_data.resource.granary_total_stored > 0 ? 1 : 0;
@@ -313,7 +313,7 @@ export function city_resource_consume_food() {
             let num_types: number = model_get_house(b.subtype.house_level).food_types;
             let amount_per_type: number = calc_adjust_with_percentage(b.house_population, 50);
             if (num_types > 1) {
-                amount_per_type /= num_types
+                amount_per_type = Math.trunc(amount_per_type / num_types)
             }
             b.data.house.num_foods = 0;
             if (scenario_property_rome_supplies_wheat()) {

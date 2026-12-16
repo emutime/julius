@@ -151,7 +151,7 @@ function update_image(f: figure) {
     }
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.type == FIGURE_GLADIATOR) {
-            f.image_id = image_id + 104 + dir + 8 * (f.image_offset / 2);
+            f.image_id = image_id + 104 + dir + 8 * (Math.trunc(f.image_offset / 2));
         } else {
             f.image_id = image_id + dir;
         }

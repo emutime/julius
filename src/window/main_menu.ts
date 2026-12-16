@@ -49,7 +49,7 @@ function draw_version_string() {
     const version_string = "Julius v" + system_version();
     let text_y: number = screen_height() - 30;
     let text_width: number = text_get_width(version_string, FONT_SMALL_PLAIN);
-    if (text_y <= 500 && (screen_width() - 640) / 2 < text_width + 18) {
+    if (text_y <= 500 && Math.trunc((screen_width() - 640) / 2) < text_width + 18) {
         graphics_draw_rect(10, text_y, text_width + 14, 20, COLOR_BLACK);
         graphics_fill_rect(11, text_y + 1, text_width + 12, 18, COLOR_WHITE);
         text_draw(version_string, 18, text_y + 6, FONT_SMALL_PLAIN, COLOR_BLACK);
@@ -69,7 +69,7 @@ function draw_background() {
 function draw_foreground() {
     graphics_in_dialog();
     for (let i: number = 0; i < MAX_BUTTONS; i++) {
-        large_label_draw(buttons[i].x, buttons[i].y, buttons[i].width / BLOCK_SIZE, focus_button_id == i + 1 ? 1 : 0);
+        large_label_draw(buttons[i].x, buttons[i].y, Math.trunc(buttons[i].width / BLOCK_SIZE), focus_button_id == i + 1 ? 1 : 0);
     }
     lang_text_draw_centered(30, 1, 192, 107, 256, FONT_NORMAL_GREEN);
     lang_text_draw_centered(30, 2, 192, 147, 256, FONT_NORMAL_GREEN);

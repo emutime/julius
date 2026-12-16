@@ -79,7 +79,7 @@ export class unnamed19_8 {
 }
 let data: unnamed19_8 = new unnamed19_8();
 function start_delayed(t: touch) {
-    return t.has_started && !t.has_moved && !t.has_ended && ((time_get_millis() - t.start_time) < (CLICK_TIME / 2));
+    return t.has_started && !t.has_moved && !t.has_ended && ((time_get_millis() - t.start_time) < (Math.trunc(CLICK_TIME / 2)));
 }
 export function touch_get_earliest() {
     let timestamp: time_millis = -1;

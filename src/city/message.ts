@@ -592,7 +592,7 @@ function has_problem_area(msg: city_message, lang_msg_type: lang_message_type) {
             return 1;
         }
         return (msg.month + 1) % 12 == game_time_month() &&
-            msg.year + (msg.month + 1) / 12 == game_time_year();
+            msg.year + Math.trunc((msg.month + 1) / 12) == game_time_year();
     }
     return 0;
 }

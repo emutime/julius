@@ -522,10 +522,10 @@ function update_enemy_movement(m: formation, roman_distance: number) {
     } else if (regroup) {
         let layout: number = army.layout;
         let x_offset: Ref<number> = new Ref(
-            LAYOUT_ORIENTATION_OFFSETS[layout][m.orientation / 2][2 * m.enemy_legion_index] + army.home_x
+            LAYOUT_ORIENTATION_OFFSETS[layout][Math.trunc(m.orientation / 2)][2 * m.enemy_legion_index] + army.home_x
         );
         let y_offset: Ref<number> = new Ref(
-            LAYOUT_ORIENTATION_OFFSETS[layout][m.orientation / 2][2 * m.enemy_legion_index + 1] + army.home_y
+            LAYOUT_ORIENTATION_OFFSETS[layout][Math.trunc(m.orientation / 2)][2 * m.enemy_legion_index + 1] + army.home_y
         );
         map_grid_bound(x_offset, y_offset);
         let x_tile = new Ref(0);
@@ -536,10 +536,10 @@ function update_enemy_movement(m: formation, roman_distance: number) {
     } else if (advance) {
         let layout: number = army.layout;
         let x_offset: Ref<number> = new Ref(
-            LAYOUT_ORIENTATION_OFFSETS[layout][m.orientation / 2][2 * m.enemy_legion_index] + army.destination_x
+            LAYOUT_ORIENTATION_OFFSETS[layout][Math.trunc(m.orientation / 2)][2 * m.enemy_legion_index] + army.destination_x
         );
         let y_offset: Ref<number> = new Ref(
-            LAYOUT_ORIENTATION_OFFSETS[layout][m.orientation / 2][2 * m.enemy_legion_index + 1] + army.destination_y
+            LAYOUT_ORIENTATION_OFFSETS[layout][Math.trunc(m.orientation / 2)][2 * m.enemy_legion_index + 1] + army.destination_y
         );
         map_grid_bound(x_offset, y_offset);
         let x_tile = new Ref(0);

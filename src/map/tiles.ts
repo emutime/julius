@@ -1117,7 +1117,7 @@ export function map_tiles_add_entry_exit_flags() {
         let grid_offset_flag: number = city_map_set_entry_flag(x_tile.v, y_tile.v);
         map_terrain_add(grid_offset_flag, TERRAIN_ROCK);
         let orientation: number = (city_view_orientation() + entry_orientation) % 8;
-        map_image_set(grid_offset_flag, image_group(GROUP_TERRAIN_ENTRY_EXIT_FLAGS) + orientation / 2);
+        map_image_set(grid_offset_flag, image_group(GROUP_TERRAIN_ENTRY_EXIT_FLAGS) + Math.trunc(orientation / 2));
     }
     if (exit_orientation >= 0) {
         let grid_offset: number = map_grid_offset(exit_point.x, exit_point.y);
@@ -1132,7 +1132,7 @@ export function map_tiles_add_entry_exit_flags() {
         let grid_offset_flag: number = city_map_set_exit_flag(x_tile.v, y_tile.v);
         map_terrain_add(grid_offset_flag, TERRAIN_ROCK);
         let orientation: number = (city_view_orientation() + exit_orientation) % 8;
-        map_image_set(grid_offset_flag, image_group(GROUP_TERRAIN_ENTRY_EXIT_FLAGS) + 4 + orientation / 2);
+        map_image_set(grid_offset_flag, image_group(GROUP_TERRAIN_ENTRY_EXIT_FLAGS) + 4 + Math.trunc(orientation / 2));
     }
 }
 function remove_entry_exit_flag(tile: map_tile) {

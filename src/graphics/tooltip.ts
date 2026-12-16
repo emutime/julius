@@ -212,7 +212,7 @@ function draw_button_tooltip(c: tooltip_context) {
             y = c.mouse_y - 52;
             break
         case WINDOW_LABOR_PRIORITY:
-            x = c.mouse_x - width / 2 - 10;
+            x = c.mouse_x - Math.trunc(width / 2) - 10;
             if (c.mouse_y < screen_dialog_offset_y() + 200) {
                 y = c.mouse_y + 40;
             } else {

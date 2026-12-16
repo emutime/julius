@@ -75,14 +75,14 @@ export function map_grid_offset_to_x(grid_offset: number) {
     return (grid_offset - map_data.start_offset) % GRID_SIZE;
 }
 export function map_grid_offset_to_y(grid_offset: number) {
-    return (grid_offset - map_data.start_offset) / GRID_SIZE;
+    return Math.trunc((grid_offset - map_data.start_offset) / GRID_SIZE);
 }
 export function map_grid_delta(x: number, y: number) {
     return y * GRID_SIZE + x;
 }
 export function map_grid_add_delta(grid_offset: number, x: number, y: number) {
     let raw_x: number = grid_offset % GRID_SIZE;
-    let raw_y: number = grid_offset / GRID_SIZE;
+    let raw_y: number = Math.trunc(grid_offset / GRID_SIZE);
     if (raw_x + x < 0 || raw_x + x >= GRID_SIZE ||
         raw_y + y < 0 || raw_y + y >= GRID_SIZE) {
         return -1;

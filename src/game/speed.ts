@@ -49,12 +49,12 @@ export function game_speed_get_elapsed_ticks() {
                 if (speed < 10) {
                     return 0;
                 } else if (speed <= 100) {
-                    millis_per_tick = MILLIS_PER_TICK_PER_SPEED[speed / 10];
+                    millis_per_tick = MILLIS_PER_TICK_PER_SPEED[Math.trunc(speed / 10)];
                 } else {
                     if (speed > 500) {
                         speed = 500;
                     }
-                    millis_per_tick = MILLIS_PER_HYPER_SPEED[speed / 100];
+                    millis_per_tick = MILLIS_PER_HYPER_SPEED[Math.trunc(speed / 100)];
                 }
                 break
             }
@@ -75,7 +75,7 @@ export function game_speed_get_elapsed_ticks() {
         data.last_update = now;
         return 1;
     }
-    let ticks: number = diff / millis_per_tick;
+    let ticks: number = Math.trunc(diff / millis_per_tick);
     if (!ticks) {
         return 0;
     } else if (ticks <= MAX_TICKS_PER_FRAME) {

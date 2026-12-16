@@ -599,7 +599,7 @@ function decode_audio_track(s: smacker, track: number, data: number, length: num
             audio_data[channels - c - 1] = read_byte(bs) << 8 | read_byte(bs);
         }
         index = channels;
-        while (index < uncompressed_length / 2) {
+        while (index < Math.trunc(uncompressed_length / 2)) {
             for (let c = 0; c < channels; c++) {
                 // Do not join the following two lines as it results in an optimization bug for MSVC. See PR #215
                 let value: number = lookup_tree8(bs, trees[c * 2]);

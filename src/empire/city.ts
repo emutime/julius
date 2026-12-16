@@ -238,9 +238,9 @@ function generate_trader(city_id: number, city: empire_city) {
     }
     if (num_resources > 1) {
         if (max_traders % num_resources) {
-            max_traders = max_traders / num_resources + 1;
+            max_traders = Math.trunc(max_traders / num_resources) + 1;
         } else {
-            max_traders = max_traders / num_resources;
+            max_traders = Math.trunc(max_traders / num_resources);
         }
     }
     if (max_traders <= 0) {

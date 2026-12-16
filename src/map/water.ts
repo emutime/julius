@@ -171,7 +171,7 @@ export function map_water_determine_orientation_size2(x: number, y: number, adju
                 orientation_absolute.v = dir;
             }
             if (orientation_relative) {
-                orientation_relative.v = (4 + dir - city_view_orientation() / 2) % 4;
+                orientation_relative.v = (4 + dir - Math.trunc(city_view_orientation() / 2)) % 4;
             }
             return blocked_tiles;
         }
@@ -253,7 +253,7 @@ export function map_water_determine_orientation_size3(x: number, y: number, adju
                 orientation_absolute.v = dir;
             }
             if (orientation_relative) {
-                orientation_relative.v = (4 + dir - city_view_orientation() / 2) % 4;
+                orientation_relative.v = (4 + dir - Math.trunc(city_view_orientation() / 2)) % 4;
             }
             return blocked_tiles;
         }

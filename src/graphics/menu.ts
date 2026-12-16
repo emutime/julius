@@ -50,7 +50,7 @@ export function menu_bar_draw(items: menu_bar_item[], num_items: number, max_wid
     for (let i: number = 0; i < num_items; i++) {
         total_text_width += lang_text_get_width(items[i].text_group, 0, FONT_NORMAL_GREEN)
     }
-    let spacing_width: number = (max_width - total_text_width - TOP_MENU_BASE_X_OFFSET) / (num_items - 1);
+    let spacing_width: number = Math.trunc((max_width - total_text_width - TOP_MENU_BASE_X_OFFSET) / (num_items - 1));
     spacing_width = calc_bound(spacing_width, 0, 32);
     let x_offset: number = TOP_MENU_BASE_X_OFFSET;
     for (let i: number = 0; i < num_items; i++) {
@@ -90,9 +90,9 @@ function calculate_menu_dimensions(menu: menu_bar_item): void {
         }
         height_pixels += MENU_ITEM_HEIGHT
     }
-    let blocks: number = (max_width + 8) / BLOCK_SIZE + 1;
+    let blocks: number = Math.trunc((max_width + 8) / BLOCK_SIZE) + 1;
     menu.calculated_width_blocks = blocks < 10 ? 10 : blocks;
-    menu.calculated_height_blocks = height_pixels / BLOCK_SIZE;
+    menu.calculated_height_blocks = Math.trunc(height_pixels / BLOCK_SIZE);
 }
 export function menu_draw(menu: menu_bar_item, focus_item_id: number): void {
     if (menu.calculated_width_blocks == 0 || menu.calculated_height_blocks == 0) {
@@ -150,7 +150,7 @@ export function menu_update_text(menu: menu_bar_item, index: number, text_number
     if (menu.calculated_width_blocks > 0) {
         let item_width: number = lang_text_get_width(
             menu.items[index].text_group, text_number, FONT_NORMAL_BLACK);
-        let blocks: number = (item_width + 8) / BLOCK_SIZE + 1;
+        let blocks: number = Math.trunc((item_width + 8) / BLOCK_SIZE) + 1;
         if (blocks > menu.calculated_width_blocks) {
             menu.calculated_width_blocks = blocks;
         }

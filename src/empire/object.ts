@@ -293,7 +293,7 @@ export function empire_object_get_closest(x: number, y: number) {
         if (obj_y - 8 > y || obj_y + obj.height + 8 <= y) {
             continue
         }
-        let dist: number = calc_maximum_distance(x, y, obj_x + obj.width / 2, obj_y + obj.height / 2);
+        let dist: number = calc_maximum_distance(x, y, obj_x + Math.trunc(obj.width / 2), obj_y + Math.trunc(obj.height / 2));
         if (dist < min_dist) {
             min_dist = dist;
             min_obj_id = i + 1;

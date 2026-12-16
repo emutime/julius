@@ -254,7 +254,7 @@ export function scroll_in_progress() {
     return data.is_scrolling || data.drag.active;
 }
 function get_scroll_speed_factor() {
-    return calc_bound((100 - setting_scroll_speed()) / 10, 0, 10);
+    return calc_bound(Math.trunc((100 - setting_scroll_speed()) / 10), 0, 10);
 }
 export function scroll_is_smooth() {
     return config_get(CONFIG_UI_SMOOTH_SCROLLING) || data.drag.active || data.speed.decaying;
@@ -453,7 +453,7 @@ function get_alignment_delta(direction: speed_direction, camera_max_offset: numb
     switch (direction) {
         case SPEED_DIRECTION_STOPPED:
             calc_direction =
-                (camera_offset >= camera_max_offset / 2) ? SPEED_DIRECTION_POSITIVE : SPEED_DIRECTION_NEGATIVE;
+                (camera_offset >= Math.trunc(camera_max_offset / 2)) ? SPEED_DIRECTION_POSITIVE : SPEED_DIRECTION_NEGATIVE;
             break;
         case SPEED_DIRECTION_NEGATIVE:
             calc_direction =
@@ -461,7 +461,7 @@ function get_alignment_delta(direction: speed_direction, camera_max_offset: numb
             break;
         default:
             calc_direction =
-                (camera_offset >= camera_max_offset / 3) ? SPEED_DIRECTION_POSITIVE : SPEED_DIRECTION_NEGATIVE;
+                (camera_offset >= Math.trunc(camera_max_offset / 3)) ? SPEED_DIRECTION_POSITIVE : SPEED_DIRECTION_NEGATIVE;
             break;
     }
     return (calc_direction == SPEED_DIRECTION_POSITIVE) ?
@@ -497,13 +497,13 @@ function set_scroll_speed_from_input(m: mouse, type: scroll_type) {
             align_y = get_alignment_delta(dir_y, TILE_Y_PIXELS, camera_y.v);
         }
         speed_set_target(data.speed.x, (step + align_x) * dir_x * do_scroll, SPEED_CHANGE_IMMEDIATE, 0);
-        speed_set_target(data.speed.y, ((step / y_fraction) + align_y) * dir_y * do_scroll,
+        speed_set_target(data.speed.y, ((Math.trunc(step / y_fraction)) + align_y) * dir_y * do_scroll,
             SPEED_CHANGE_IMMEDIATE, 0);
         return 1;
     }
     let max_speed: number = SCROLL_STEP[type][get_scroll_speed_factor()];
     let max_speed_x: number = max_speed * dir_x;
-    let max_speed_y: number = (max_speed / y_fraction) * dir_y;
+    let max_speed_y: number = (Math.trunc(max_speed / y_fraction)) * dir_y;
     if (!data.constant_input) {
         if (speed_get_current_direction(data.speed.x) * dir_x < 0) {
             speed_invert(data.speed.x);

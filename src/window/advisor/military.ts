@@ -171,7 +171,7 @@ function draw_background() {
                 lang_text_draw(138, 35, 100 + width, 100 + 44 * i, FONT_NORMAL_GREEN);
                 break
         }
-        lang_text_draw_centered(138, 37 + m.morale / 5, 240, 91 + 44 * i, 150, FONT_NORMAL_GREEN);
+        lang_text_draw_centered(138, 37 + Math.trunc(m.morale / 5), 240, 91 + 44 * i, 150, FONT_NORMAL_GREEN);
         let image_id: number = image_group(GROUP_FORT_ICONS);
         button_border_draw(400, 83 + 44 * i, 30, 30, 0);
         image_draw(image_id, 403, 86 + 44 * i);

@@ -137,7 +137,7 @@ export function figure_ballista_action(f: figure) {
     let dir: number = figure_image_direction(f);
     if (f.action_state == FIGURE_ACTION_181_BALLISTA_FIRING) {
         f.image_id = image_group(GROUP_FIGURE_BALLISTA) + dir +
-            8 * BALLISTA_FIRING_OFFSETS[f.wait_ticks_missile / 4];
+            8 * BALLISTA_FIRING_OFFSETS[Math.trunc(f.wait_ticks_missile / 4)];
     } else {
         f.image_id = image_group(GROUP_FIGURE_BALLISTA) + dir;
     }
@@ -328,7 +328,7 @@ export function figure_tower_sentry_action(f: figure) {
             136 + figure_image_corpse_offset(f);
     } else if (f.action_state == FIGURE_ACTION_172_TOWER_SENTRY_FIRING) {
         f.image_id = image_group(GROUP_FIGURE_TOWER_SENTRY) +
-            dir + 96 + 8 * TOWER_SENTRY_FIRING_OFFSETS[f.wait_ticks_missile / 2];
+            dir + 96 + 8 * TOWER_SENTRY_FIRING_OFFSETS[Math.trunc(f.wait_ticks_missile / 2)];
     } else {
         f.image_id = image_group(GROUP_FIGURE_TOWER_SENTRY) +
             dir + 8 * f.image_offset;

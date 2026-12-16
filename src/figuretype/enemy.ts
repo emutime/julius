@@ -282,7 +282,7 @@ export function figure_enemy43_spear_action(f: figure) {
     }
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.attack_image_offset >= 12) {
-            f.image_id = 745 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = 745 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         } else {
             f.image_id = 745 + dir;
         }
@@ -291,7 +291,7 @@ export function figure_enemy43_spear_action(f: figure) {
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = 793 + figure_image_corpse_offset(f);
     } else if (f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = 745 + dir + 8 * (f.image_offset / 2);
+        f.image_id = 745 + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else {
         f.image_id = 601 + dir + 8 * f.image_offset;
     }
@@ -314,14 +314,14 @@ export function figure_enemy44_sword_action(f: figure) {
     }
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.attack_image_offset >= 12) {
-            f.image_id = 545 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = 545 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         } else {
             f.image_id = 545 + dir;
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = 593 + figure_image_corpse_offset(f);
     } else if (f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = 545 + dir + 8 * (f.image_offset / 2);
+        f.image_id = 545 + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else {
         f.image_id = 449 + dir + 8 * f.image_offset;
     }
@@ -344,14 +344,14 @@ export function figure_enemy45_sword_action(f: figure) {
     }
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.attack_image_offset >= 12) {
-            f.image_id = 545 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = 545 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         } else {
             f.image_id = 545 + dir;
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = 593 + figure_image_corpse_offset(f);
     } else if (f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = 545 + dir + 8 * (f.image_offset / 2);
+        f.image_id = 545 + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else {
         f.image_id = 449 + dir + 8 * f.image_offset;
     }
@@ -399,7 +399,7 @@ export function figure_enemy_chariot_action(f: figure) {
     let dir: number = get_direction(f);
     f.is_enemy_image = 1;
     if (f.direction == DIR_FIGURE_ATTACK || f.action_state == FIGURE_ACTION_150_ATTACK) {
-        f.image_id = 697 + dir + 8 * (f.image_offset / 2);
+        f.image_id = 697 + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = 745 + figure_image_corpse_offset(f);
     } else {
@@ -434,14 +434,14 @@ export function figure_enemy49_fast_sword_action(f: figure) {
     }
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.attack_image_offset >= 12) {
-            f.image_id = attack_id + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = attack_id + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         } else {
             f.image_id = attack_id + dir;
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = corpse_id + figure_image_corpse_offset(f);
     } else if (f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = attack_id + dir + 8 * (f.image_offset / 2);
+        f.image_id = attack_id + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else {
         f.image_id = normal_id + dir + 8 * f.image_offset;
     }
@@ -459,14 +459,14 @@ export function figure_enemy50_sword_action(f: figure) {
     }
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.attack_image_offset >= 12) {
-            f.image_id = 545 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = 545 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         } else {
             f.image_id = 545 + dir;
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = 593 + figure_image_corpse_offset(f);
     } else if (f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = 545 + dir + 8 * (f.image_offset / 2);
+        f.image_id = 545 + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else {
         f.image_id = 449 + dir + 8 * f.image_offset;
     }
@@ -484,7 +484,7 @@ export function figure_enemy51_spear_action(f: figure) {
     }
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.attack_image_offset >= 12) {
-            f.image_id = 593 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = 593 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         } else {
             f.image_id = 593 + dir;
         }
@@ -493,7 +493,7 @@ export function figure_enemy51_spear_action(f: figure) {
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = 641 + figure_image_corpse_offset(f);
     } else if (f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = 593 + dir + 8 * (f.image_offset / 2);
+        f.image_id = 593 + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else {
         f.image_id = 449 + dir + 8 * f.image_offset;
     }
@@ -531,14 +531,14 @@ export function figure_enemy53_axe_action(f: figure) {
     }
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.attack_image_offset >= 12) {
-            f.image_id = 697 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = 697 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         } else {
             f.image_id = 697 + dir;
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = 745 + figure_image_corpse_offset(f);
     } else if (f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = 697 + dir + 8 * (f.image_offset / 2);
+        f.image_id = 697 + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else {
         f.image_id = 601 + dir + 8 * f.image_offset;
     }
@@ -602,7 +602,7 @@ export function figure_enemy_gladiator_action(f: figure) {
     }
     dir = figure_image_normalize_direction(dir);
     if (f.action_state == FIGURE_ACTION_150_ATTACK || f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = image_group(GROUP_FIGURE_GLADIATOR) + dir + 104 + 8 * (f.image_offset / 2);
+        f.image_id = image_group(GROUP_FIGURE_GLADIATOR) + dir + 104 + 8 * (Math.trunc(f.image_offset / 2));
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = image_group(GROUP_FIGURE_GLADIATOR) + 96 + figure_image_corpse_offset(f);
     } else {
@@ -619,13 +619,13 @@ export function figure_enemy_caesar_legionary_action(f: figure) {
     let dir: number = get_direction(f);
     if (f.direction == DIR_FIGURE_ATTACK) {
         f.image_id = image_group(GROUP_FIGURE_CAESAR_LEGIONARY) + dir +
-            8 * ((f.attack_image_offset - 12) / 2);
+            8 * (Math.trunc((f.attack_image_offset - 12) / 2));
     }
     switch (f.action_state) {
         case FIGURE_ACTION_150_ATTACK:
             if (f.attack_image_offset >= 12) {
                 f.image_id = image_group(GROUP_FIGURE_CAESAR_LEGIONARY) + dir +
-                    8 * ((f.attack_image_offset - 12) / 2);
+                    8 * (Math.trunc((f.attack_image_offset - 12) / 2));
             } else {
                 f.image_id = image_group(GROUP_FIGURE_CAESAR_LEGIONARY) + dir;
             }

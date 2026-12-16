@@ -93,8 +93,8 @@ function take_food_from_granary(f: figure, market_id: number, granary_id: number
     } else {
         num_loads = 0;
     }
-    if (num_loads > max_units / 100) {
-        num_loads = max_units / 100;
+    if (num_loads > Math.trunc(max_units / 100)) {
+        num_loads = Math.trunc(max_units / 100);
     }
     if (num_loads <= 0) {
         return 0;

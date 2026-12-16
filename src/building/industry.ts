@@ -54,7 +54,7 @@ export function building_industry_update_production() {
                 b.data.industry.blessing_days_left--;
             }
             if (b.type == BUILDING_MARBLE_QUARRY) {
-                b.data.industry.progress += b.num_workers / 2
+                b.data.industry.progress += Math.trunc(b.num_workers / 2)
             } else {
                 b.data.industry.progress += b.num_workers
             }

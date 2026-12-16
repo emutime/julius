@@ -243,7 +243,7 @@ function get_word_width(str: string, strIndex: number, font: font_t, out_num_cha
 }
 export function text_draw_centered(str: string | ArrayLike<number>, x: number, y: number, box_width: number, font: font_t, color: color_t) {
     const text = to_text(str);
-    let offset: number = (box_width - text_get_width(text, font)) / 2;
+    let offset: number = Math.trunc((box_width - text_get_width(text, font)) / 2);
     if (offset < 0) {
         offset = 0;
     }

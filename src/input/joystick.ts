@@ -536,7 +536,7 @@ function translate_input_for_element(input: mapped_input, translated_element: jo
     } else if (translated_element == JOYSTICK_ELEMENT_TRACKBALL) {
         switch (input.element) {
             case JOYSTICK_ELEMENT_AXIS:
-                input.value /= TRACKBALL_TO_AXIS_RATIO
+                input.value = Math.trunc(input.value / TRACKBALL_TO_AXIS_RATIO)
                 break
             default:
                 input.value *= TRACKBALL_TO_AXIS_RATIO
@@ -698,10 +698,10 @@ function translate_window_scrolling() {
     let max_scroll_time: number = 50;
     if (scroll_up.value) {
         current_scroll = SCROLL_UP;
-        max_scroll_time = max_scroll_time * AXIS_MAX_VALUE / scroll_up.value;
+        max_scroll_time = Math.trunc(max_scroll_time * AXIS_MAX_VALUE / scroll_up.value);
     } else if (scroll_down.value) {
         current_scroll = SCROLL_DOWN;
-        max_scroll_time = max_scroll_time * AXIS_MAX_VALUE / scroll_down.value;
+        max_scroll_time = Math.trunc(max_scroll_time * AXIS_MAX_VALUE / scroll_down.value);
     }
     if (current_scroll != SCROLL_NONE) {
         let current_time: time_millis = time_get_millis();

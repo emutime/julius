@@ -11,12 +11,12 @@ import DIR_7_TOP_LEFT = direction_type.DIR_7_TOP_LEFT;
 import DIR_8_NONE = direction_type.DIR_8_NONE;
 ;
 export function calc_adjust_with_percentage(value: number, percentage: number) {
-    return percentage * value / 100;
+    return Math.trunc(percentage * value / 100);
 }
 export function calc_percentage(value: number, total: number) {
     if (total) {
         let value_times_100: number = 100 * value;
-        return value_times_100 / total;
+        return Math.trunc(value_times_100 / total);
     } else {
         return 0;
     }

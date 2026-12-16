@@ -145,10 +145,10 @@ export function figure_seagulls_action(f: figure) {
     }
     if (f.id & 1) {
         figure_image_increase_offset(f, 54);
-        f.image_id = image_group(GROUP_FIGURE_SEAGULLS) + f.image_offset / 3;
+        f.image_id = image_group(GROUP_FIGURE_SEAGULLS) + Math.trunc(f.image_offset / 3);
     } else {
         figure_image_increase_offset(f, 72);
-        f.image_id = image_group(GROUP_FIGURE_SEAGULLS) + 18 + f.image_offset / 3;
+        f.image_id = image_group(GROUP_FIGURE_SEAGULLS) + 18 + Math.trunc(f.image_offset / 3);
     }
 }
 function herd_get_destination(index: number, m: formation, x: Ref<number>, y: Ref<number>) {
@@ -283,7 +283,7 @@ export function figure_wolf_action(f: figure) {
         f.image_id = image_group(GROUP_FIGURE_WOLF) + 96 + figure_image_corpse_offset(f);
     } else if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         f.image_id = image_group(GROUP_FIGURE_WOLF) + 104 +
-            dir + 8 * (f.attack_image_offset / 4);
+            dir + 8 * (Math.trunc(f.attack_image_offset / 4));
     } else if (f.action_state == FIGURE_ACTION_196_HERD_ANIMAL_AT_REST) {
         f.image_id = image_group(GROUP_FIGURE_WOLF) + 152 + dir;
     } else {

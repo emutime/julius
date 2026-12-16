@@ -88,9 +88,9 @@ function draw_god_row(god: god_type, y_offset: number, small_temple: building_ty
     text_draw_number_centered(building_count_total(small_temple), 230, y_offset, 50, FONT_NORMAL_WHITE);
     text_draw_number_centered(building_count_total(large_temple), 290, y_offset, 50, FONT_NORMAL_WHITE);
     text_draw_number_centered(city_god_months_since_festival(god), 360, y_offset, 50, FONT_NORMAL_WHITE);
-    let width: number = lang_text_draw(59, 32 + city_god_happiness(god) / 10, 460, y_offset, FONT_NORMAL_WHITE);
+    let width: number = lang_text_draw(59, 32 + Math.trunc(city_god_happiness(god) / 10), 460, y_offset, FONT_NORMAL_WHITE);
     let bolts: number = city_god_wrath_bolts(god);
-    for (let i: number = 0; i < bolts / 10; i++) {
+    for (let i: number = 0; i < Math.trunc(bolts / 10); i++) {
         image_draw(image_group(GROUP_GOD_BOLT), 10 * i + width + 460, y_offset - 4);
     }
 }

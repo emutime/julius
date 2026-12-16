@@ -155,7 +155,7 @@ function is_multi_tile_terrain(grid_offset: number) {
 function has_adjacent_deletion(grid_offset: number) {
     let size: number = map_property_multi_tile_size(grid_offset);
     let total_adjacent_offsets: number = size * 2 + 1;
-    let adjacent_offset: number[] = ADJACENT_OFFSETS[size - 2][city_view_orientation() / 2];
+    let adjacent_offset: number[] = ADJACENT_OFFSETS[size - 2][Math.trunc(city_view_orientation() / 2)];
     for (let i: number = 0; i < total_adjacent_offsets; ++i) {
         if (map_property_is_deleted(grid_offset + adjacent_offset[i]) ||
             draw_building_as_deleted(building_get(map_building_at(grid_offset + adjacent_offset[i])))) {
@@ -300,10 +300,10 @@ function draw_workshop_raw_material_storage(b: building, x: number, y: number, c
 function draw_senate_rating_flags(b: building, x: number, y: number, color_mask: color_t) {
     if (b.type == BUILDING_SENATE) {
         let image_id: number = image_group(GROUP_BUILDING_SENATE);
-        image_draw_masked(image_id + 1, x + 138, y + 44 - city_rating_culture() / 2, color_mask);
-        image_draw_masked(image_id + 2, x + 168, y + 36 - city_rating_prosperity() / 2, color_mask);
-        image_draw_masked(image_id + 3, x + 198, y + 27 - city_rating_peace() / 2, color_mask);
-        image_draw_masked(image_id + 4, x + 228, y + 19 - city_rating_favor() / 2, color_mask);
+        image_draw_masked(image_id + 1, x + 138, y + 44 - Math.trunc(city_rating_culture() / 2), color_mask);
+        image_draw_masked(image_id + 2, x + 168, y + 36 - Math.trunc(city_rating_prosperity() / 2), color_mask);
+        image_draw_masked(image_id + 3, x + 198, y + 27 - Math.trunc(city_rating_peace() / 2), color_mask);
+        image_draw_masked(image_id + 4, x + 228, y + 19 - Math.trunc(city_rating_favor() / 2), color_mask);
         image_id = image_group(GROUP_FIGURE_HOMELESS);
         let unemployment_pct: number = city_labor_unemployment_percentage_for_senate();
         if (unemployment_pct > 0) {

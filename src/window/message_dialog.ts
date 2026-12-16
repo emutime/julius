@@ -353,7 +353,7 @@ function draw_content(msg: lang_message) {
     }
     rich_text_set_fonts(FONT_NORMAL_WHITE, FONT_NORMAL_RED, 5);
     let header_offset: number = msg.type == TYPE_MANUAL ? 48 : 32;
-    data.text_height_blocks = msg.height_blocks - 1 - (header_offset + data.y_text - data.y) / BLOCK_SIZE;
+    data.text_height_blocks = msg.height_blocks - 1 - Math.trunc((header_offset + data.y_text - data.y) / BLOCK_SIZE);
     data.text_width_blocks = rich_text_init(msg.content.text,
         data.x_text, data.y_text, msg.width_blocks - 4, data.text_height_blocks, 1);
     inner_panel_draw(data.x_text, data.y_text, data.text_width_blocks, data.text_height_blocks);
@@ -420,7 +420,7 @@ function draw_background_video() {
         width += lang_text_draw(63, 5, data.x + 70 + width, y_base + 4, FONT_NORMAL_WHITE)
         text_draw(scenario_player_name(), data.x + 70 + width, y_base + 4, FONT_NORMAL_WHITE, 0);
     }
-    data.text_height_blocks = msg.height_blocks - 1 - (32 + data.y_text - data.y) / BLOCK_SIZE;
+    data.text_height_blocks = msg.height_blocks - 1 - Math.trunc((32 + data.y_text - data.y) / BLOCK_SIZE);
     data.text_width_blocks = msg.width_blocks - 4;
     if (small_font) {
         rich_text_draw_colored(msg.content.text,

@@ -25,7 +25,7 @@ let CART_OFFSETS_X: number[] = [13, 18, 12, 0, -13, -18, -13, 0];
 let CART_OFFSETS_Y: number[] = [-7, -1, 7, 11, 6, -1, -7, -12];
 export function figure_image_update(f: figure, image_base: number) {
     if (f.action_state == FIGURE_ACTION_149_CORPSE) {
-        f.image_id = image_base + CORPSE_IMAGE_OFFSETS[f.wait_ticks / 2] + 96;
+        f.image_id = image_base + CORPSE_IMAGE_OFFSETS[Math.trunc(f.wait_ticks / 2)] + 96;
     } else {
         f.image_id = image_base + figure_image_direction(f) + 8 * f.image_offset;
     }
@@ -41,10 +41,10 @@ export function figure_image_set_cart_offset(f: figure, direction: number) {
     f.y_offset_cart = CART_OFFSETS_Y[direction];
 }
 export function figure_image_corpse_offset(f: figure) {
-    return CORPSE_IMAGE_OFFSETS[f.wait_ticks / 2];
+    return CORPSE_IMAGE_OFFSETS[Math.trunc(f.wait_ticks / 2)];
 }
 export function figure_image_missile_launcher_offset(f: figure) {
-    return MISSILE_LAUNCHER_OFFSETS[f.attack_image_offset / 2];
+    return MISSILE_LAUNCHER_OFFSETS[Math.trunc(f.attack_image_offset / 2)];
 }
 export function figure_image_direction(f: figure) {
     let dir: number = f.direction - city_view_orientation();

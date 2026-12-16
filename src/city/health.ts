@@ -103,16 +103,16 @@ export function city_health_update() {
             if (b.data.house.clinic) {
                 healthy_population += b.house_population
             } else {
-                healthy_population += b.house_population / 4
+                healthy_population += Math.trunc(b.house_population / 4)
             }
         } else if (b.data.house.clinic) {
             if (b.house_days_without_food == 0) {
                 healthy_population += b.house_population
             } else {
-                healthy_population += b.house_population / 4
+                healthy_population += Math.trunc(b.house_population / 4)
             }
         } else if (b.house_days_without_food == 0) {
-            healthy_population += b.house_population / 4
+            healthy_population += Math.trunc(b.house_population / 4)
         }
     }
     city_data.health.target_value = calc_percentage(healthy_population, total_population);

@@ -166,7 +166,7 @@ function get_next_frame() {
         return 0;
     }
     let now_millis: time_millis = time_get_millis();
-    let frame_no: number = (now_millis - data.video.start_render_millis) * 1000 / data.video.micros_per_frame;
+    let frame_no: number = Math.trunc((now_millis - data.video.start_render_millis) * 1000 / data.video.micros_per_frame);
     let draw_frame: boolean = data.video.current_frame == 0;
     while (frame_no > data.video.current_frame) {
         if (smacker_next_frame(data.s) != SMACKER_FRAME_OK) {
@@ -202,7 +202,7 @@ export function video_draw(x_offset: number, y_offset: number) {
         for (let y: number = clip.clipped_pixels_top; y < clip.visible_pixels_y; y++) {
             let pixel: color_t = graphics_get_pixel(
                 x_offset + clip.clipped_pixels_left, y + y_offset + clip.clipped_pixels_top);
-            let video_y: number = data.video.y_scale == SMACKER_Y_SCALE_NONE ? y : y / 2;
+            let video_y: number = data.video.y_scale == SMACKER_Y_SCALE_NONE ? y : Math.trunc(y / 2);
             let line: number = frame + (video_y * data.video.width);
             for (let x: number = clip.clipped_pixels_left; x < clip.visible_pixels_x; x++) {
                 pixel = ALPHA_OPAQUE | pal[line[x]];
@@ -225,8 +225,8 @@ export function video_draw_fullscreen() {
         let scale: number = scale_w < scale_h ? scale_w : scale_h;
         let video_width: number = Math.floor(scale * data.video.width);
         let video_height: number = Math.floor(scale * data.video.height);
-        let x_offset: number = (s_width - video_width) / 2;
-        let y_offset: number = (s_height - video_height) / 2;
+        let x_offset: number = Math.trunc((s_width - video_width) / 2);
+        let y_offset: number = Math.trunc((s_height - video_height) / 2);
         let clip: clip_info = graphics_get_clip_info(x_offset, y_offset, video_width, video_height);
         if (!clip.is_visible) {
             return;

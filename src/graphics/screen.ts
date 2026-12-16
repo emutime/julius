@@ -26,8 +26,8 @@ let data: unnamed8_8 = new unnamed8_8();
 export function screen_set_resolution(width: number, height: number) {
     data.width = width;
     data.height = height;
-    data.dialog_offset.x = (width - 640) / 2;
-    data.dialog_offset.y = (height - 480) / 2;
+    data.dialog_offset.x = Math.trunc((width - 640) / 2);
+    data.dialog_offset.y = Math.trunc((height - 480) / 2);
     graphics_init_canvas(width, height);
     city_view_set_viewport(width, height);
     city_warning_clear_all();

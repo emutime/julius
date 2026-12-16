@@ -200,9 +200,9 @@ export function city_emperor_can_send_gift(size: number) {
 }
 export function city_emperor_calculate_gift_costs() {
     let savings: number = city_data.emperor.personal_savings;
-    city_data.emperor.gifts[GIFT_MODEST].cost = savings / 8 + 20;
-    city_data.emperor.gifts[GIFT_GENEROUS].cost = savings / 4 + 50;
-    city_data.emperor.gifts[GIFT_LAVISH].cost = savings / 2 + 100;
+    city_data.emperor.gifts[GIFT_MODEST].cost = Math.trunc(savings / 8) + 20;
+    city_data.emperor.gifts[GIFT_GENEROUS].cost = Math.trunc(savings / 4) + 50;
+    city_data.emperor.gifts[GIFT_LAVISH].cost = Math.trunc(savings / 2) + 100;
 }
 export function city_emperor_send_gift() {
     let size: number = city_data.emperor.selected_gift_size;

@@ -100,8 +100,8 @@ function init(type: intermezzo_type, callback: () => void) {
 }
 function draw_background() {
     graphics_clear_screen();
-    let x_offset: number = (screen_width() - 1024) / 2;
-    let y_offset: number = (screen_height() - 768) / 2;
+    let x_offset: number = Math.trunc((screen_width() - 1024) / 2);
+    let y_offset: number = Math.trunc((screen_height() - 768) / 2);
     let mission: number = scenario_campaign_mission();
     let image_base: number = image_group(GROUP_INTERMEZZO_BACKGROUND);
     if (data.type == INTERMEZZO_MISSION_BRIEFING) {

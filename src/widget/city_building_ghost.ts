@@ -169,7 +169,7 @@ function draw_flat_tile(x: number, y: number, color_mask: color_t) {
     image_draw_blend(image_group(GROUP_TERRAIN_FLAT_TILE), x, y, color_mask);
 }
 function is_blocked_for_building(grid_offset: number, num_tiles: number, blocked_tiles: boolean[]) {
-    let orientation_index: number = city_view_orientation() / 2;
+    let orientation_index: number = Math.trunc(city_view_orientation() / 2);
     let blocked: boolean = false;
     for (let i: number = 0; i < num_tiles; i++) {
         let tile_offset: number = grid_offset + TILE_GRID_OFFSETS[orientation_index][i];
@@ -322,7 +322,7 @@ function draw_default(tile: map_tile, x_view: number, y_view: number, type: buil
     let blocked: boolean = fully_blocked;
     let num_tiles: number = building_size * building_size;
     let blocked_tiles: boolean[] = new Array(num_tiles).fill(false);
-    let orientation_index: number = city_view_orientation() / 2;
+    let orientation_index: number = Math.trunc(city_view_orientation() / 2);
     for (let i: number = 0; i < num_tiles; i++) {
         let tile_offset: number = grid_offset + TILE_GRID_OFFSETS[orientation_index][i];
         let forbidden_terrain: number = map_terrain_get(tile_offset) & TERRAIN_NOT_CLEAR;
@@ -393,7 +393,7 @@ function draw_draggable_reservoir(tile: map_tile, x: number, y: number) {
     let y_start: Ref<number> = new Ref(0);
     let offset: number = 0;
     let has_water: number = map_terrain_exists_tile_in_area_with_type(map_x - 1, map_y - 1, 5, TERRAIN_WATER);
-    let orientation_index: number = city_view_orientation() / 2;
+    let orientation_index: number = Math.trunc(city_view_orientation() / 2);
     if (building_construction_in_progress()) {
         building_construction_get_view_position(x_start, y_start);
         y_start.v -= 30;
@@ -544,7 +544,7 @@ function draw_bathhouse(tile: map_tile, x: number, y: number) {
     } else {
         let image_id: number = image_group(building_properties_for_type(BUILDING_BATHHOUSE).image_group);
         let has_water: boolean = false;
-        let orientation_index: number = city_view_orientation() / 2;
+        let orientation_index: number = Math.trunc(city_view_orientation() / 2);
         for (let i: number = 0; i < num_tiles; i++) {
             let tile_offset: number = grid_offset + TILE_GRID_OFFSETS[orientation_index][i];
             if (map_terrain_is(tile_offset, TERRAIN_RESERVOIR_RANGE)) {
@@ -631,7 +631,7 @@ function draw_fort(tile: map_tile, x: number, y: number) {
     num_tiles_fort *= num_tiles_fort;
     let num_tiles_ground: number = building_properties_for_type(BUILDING_FORT_GROUND).size;
     num_tiles_ground *= num_tiles_ground;
-    let orientation_index: number = city_view_orientation() / 2;
+    let orientation_index: number = Math.trunc(city_view_orientation() / 2);
     let grid_offset_fort: number = tile.grid_offset;
     let grid_offset_ground: number = grid_offset_fort + FORT_GROUND_GRID_OFFSETS[orientation_index];
     let blocked_tiles_fort: boolean[] = new Array(num_tiles_fort).fill(false);
@@ -662,7 +662,7 @@ function draw_hippodrome(tile: map_tile, x: number, y: number) {
         blocked = true;
     }
     let num_tiles: number = 25;
-    let orientation_index: number = city_view_orientation() / 2;
+    let orientation_index: number = Math.trunc(city_view_orientation() / 2);
     let grid_offset1: number = tile.grid_offset;
     let grid_offset2: number = grid_offset1 + map_grid_delta(5, 0);
     let grid_offset3: number = grid_offset1 + map_grid_delta(10, 0);

@@ -353,7 +353,7 @@ function numerical_range_draw(w: numerical_range_widget, x: number, y: number, v
     text_draw(value_text, x, y + 6, FONT_NORMAL_BLACK, 0);
     inner_panel_draw(x + NUMERICAL_SLIDER_X, y + 4, w.width_blocks, 1);
     let width: number = w.width_blocks * BLOCK_SIZE - NUMERICAL_SLIDER_PADDING * 2 - NUMERICAL_DOT_SIZE;
-    let scroll_position: number = (w.value - w.min) * width / (w.max - w.min);
+    let scroll_position: number = Math.trunc((w.value - w.min) * width / (w.max - w.min));
     image_draw(image_group(GROUP_PANEL_BUTTON) + 37,
         x + NUMERICAL_SLIDER_X + NUMERICAL_SLIDER_PADDING + scroll_position, y + 2);
 }
@@ -435,7 +435,7 @@ function draw_foreground() {
             bottom_buttons[i].width, bottom_buttons[i].height, data.bottom_focus_button == i + 1);
     }
     if (data.num_widgets > NUM_VISIBLE_ITEMS) {
-        inner_panel_draw(scrollbar.x + 4, scrollbar.y + 28, 2, scrollbar.height / BLOCK_SIZE - 3);
+        inner_panel_draw(scrollbar.x + 4, scrollbar.y + 28, 2, Math.trunc(scrollbar.height / BLOCK_SIZE) - 3);
         scrollbar_draw(scrollbar);
     }
     graphics_reset_dialog();
@@ -480,10 +480,10 @@ function numerical_range_handle_mouse(m: mouse, x: number, y: number, numerical_
         return false;
     }
     let slider_width: number = w.width_blocks * BLOCK_SIZE - NUMERICAL_SLIDER_PADDING * 2 - NUMERICAL_DOT_SIZE;
-    let pixels_per_pct: number = slider_width / (w.max - w.min);
-    let dot_position: number = m.x - x - NUMERICAL_SLIDER_X - NUMERICAL_DOT_SIZE / 2 + pixels_per_pct / 2;
-    let exact_value: number = calc_bound(w.min + dot_position * (w.max - w.min) / slider_width, w.min, w.max);
-    let left_step_value: number = (exact_value / w.step) * w.step;
+    let pixels_per_pct: number = Math.trunc(slider_width / (w.max - w.min));
+    let dot_position: number = m.x - x - NUMERICAL_SLIDER_X - Math.trunc(NUMERICAL_DOT_SIZE / 2) + Math.trunc(pixels_per_pct / 2);
+    let exact_value: number = calc_bound(w.min + Math.trunc(dot_position * (w.max - w.min) / slider_width), w.min, w.max);
+    let left_step_value: number = (Math.trunc(exact_value / w.step)) * w.step;
     let right_step_value: number = calc_bound(left_step_value + w.step, w.min, w.max);
     let closest_step_value: number = (exact_value - left_step_value) < (right_step_value - exact_value) ?
         left_step_value : right_step_value;

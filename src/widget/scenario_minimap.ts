@@ -106,12 +106,12 @@ function foreach_map_tile(callback: map_callback) {
         data.width_tiles, data.height_tiles, callback);
 }
 function set_bounds(x_offset: number, y_offset: number, width: number, height: number) {
-    data.width_tiles = width / 2;
+    data.width_tiles = Math.trunc(width / 2);
     data.height_tiles = height;
     data.x_offset = x_offset;
     data.y_offset = y_offset;
-    data.absolute_x = (VIEW_X_MAX - data.width_tiles) / 2;
-    data.absolute_y = (VIEW_Y_MAX - data.height_tiles) / 2;
+    data.absolute_x = Math.trunc((VIEW_X_MAX - data.width_tiles) / 2);
+    data.absolute_y = Math.trunc((VIEW_Y_MAX - data.height_tiles) / 2);
     data.absolute_y &= ~1
 }
 function draw_minimap_tile(x_view: number, y_view: number, grid_offset: number) {

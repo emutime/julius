@@ -75,7 +75,7 @@ export function scenario_request_process() {
                     city_ratings_change_favor(scenario.requests[i].favor);
                 } else {
                     city_message_post(true, MESSAGE_REQUEST_RECEIVED_LATE, i, 0);
-                    city_ratings_change_favor(scenario.requests[i].favor / 2);
+                    city_ratings_change_favor(Math.trunc(scenario.requests[i].favor / 2));
                 }
                 scenario.requests[i].state = REQUEST_STATE_RECEIVED;
                 scenario.requests[i].visible = 0;

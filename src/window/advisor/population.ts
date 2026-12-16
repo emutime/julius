@@ -98,7 +98,7 @@ let focus_button_id: number;
 function get_y_axis(max_value: number, y_max: Ref<number>, y_shift: Ref<number>) {
     let max: number = 1;
     let shift: number = -1;
-    let value: number = max_value > 0 ? (max_value - 1) / 100 : 0;
+    let value: number = max_value > 0 ? Math.trunc((max_value - 1) / 100) : 0;
     while (value) {
         max <<= 1;
         shift++;
@@ -115,12 +115,12 @@ function get_min_max_month_year(max_months: number, start_month: Ref<number>, st
             end_year.v -= 1
         }
         start_month.v = 11 - (max_months % 12);
-        start_year.v = end_year.v - max_months / 12;
+        start_year.v = end_year.v - Math.trunc(max_months / 12);
     } else {
         start_month.v = 0;
         start_year.v = scenario_property_start_year();
         end_month.v = (max_months + start_month.v) % 12;
-        end_year.v = (max_months + start_month.v) / 12 + start_year.v;
+        end_year.v = Math.trunc((max_months + start_month.v) / 12) + start_year.v;
     }
 }
 function draw_history_graph(full_size: number, x: number, y: number) {
@@ -156,7 +156,7 @@ function draw_history_graph(full_size: number, x: number, y: number) {
     get_y_axis(max_value, y_max, y_shift);
     if (full_size) {
         text_draw_number_centered(y_max.v, x - 66, y - 3, 60, FONT_SMALL_PLAIN);
-        text_draw_number_centered(y_max.v / 2, x - 66, y + 96, 60, FONT_SMALL_PLAIN);
+        text_draw_number_centered(Math.trunc(y_max.v / 2), x - 66, y + 96, 60, FONT_SMALL_PLAIN);
         text_draw_number_centered(0, x - 66, y + 196, 60, FONT_SMALL_PLAIN);
         let start_month: Ref<number> = new Ref(0);
         let start_year: Ref<number> = new Ref(0);
@@ -226,7 +226,7 @@ function draw_census_graph(full_size: number, x: number, y: number) {
     get_y_axis(max_value, y_max, y_shift);
     if (full_size) {
         text_draw_number_centered(y_max.v, x - 66, y - 3, 60, FONT_SMALL_PLAIN);
-        text_draw_number_centered(y_max.v / 2, x - 66, y + 96, 60, FONT_SMALL_PLAIN);
+        text_draw_number_centered(Math.trunc(y_max.v / 2), x - 66, y + 96, 60, FONT_SMALL_PLAIN);
         text_draw_number_centered(0, x - 66, y + 196, 60, FONT_SMALL_PLAIN);
         for (let i: number = 0; i <= 10; i++) {
             text_draw_number_centered(i * 10, x + 40 * i - 22, y + 210, 40, FONT_SMALL_PLAIN);
@@ -270,7 +270,7 @@ function draw_society_graph(full_size: number, x: number, y: number) {
     get_y_axis(max_value, y_max, y_shift);
     if (full_size) {
         text_draw_number_centered(y_max.v, x - 66, y - 3, 60, FONT_SMALL_PLAIN);
-        text_draw_number_centered(y_max.v / 2, x - 66, y + 96, 60, FONT_SMALL_PLAIN);
+        text_draw_number_centered(Math.trunc(y_max.v / 2), x - 66, y + 96, 60, FONT_SMALL_PLAIN);
         text_draw_number_centered(0, x - 66, y + 196, 60, FONT_SMALL_PLAIN);
         lang_text_draw_centered(55, 9, x - 80, y + 210, 200, FONT_SMALL_PLAIN);
         lang_text_draw_centered(55, 10, x + 280, y + 210, 200, FONT_SMALL_PLAIN);
@@ -389,7 +389,7 @@ function draw_background() {
         if (city_resource_food_supply_months() > 0) {
             width += lang_text_draw(55, 12, 75 + width, 342, FONT_NORMAL_WHITE)
             lang_text_draw_amount(8, 4, city_resource_food_supply_months(), 75 + width, 342, FONT_NORMAL_WHITE);
-        } else if (city_resource_food_stored() > city_resource_food_needed() / 2) {
+        } else if (city_resource_food_stored() > Math.trunc(city_resource_food_needed() / 2)) {
             lang_text_draw(55, 13, 75 + width, 342, FONT_NORMAL_WHITE);
         } else if (city_resource_food_stored() > 0) {
             lang_text_draw(55, 15, 75 + width, 342, FONT_NORMAL_WHITE);

@@ -112,14 +112,14 @@ export function figure_indigenous_native_action(f: figure) {
     f.is_enemy_image = 1;
     if (f.action_state == FIGURE_ACTION_150_ATTACK) {
         if (f.attack_image_offset >= 12) {
-            f.image_id = 393 + dir + 8 * ((f.attack_image_offset - 12) / 2);
+            f.image_id = 393 + dir + 8 * (Math.trunc((f.attack_image_offset - 12) / 2));
         } else {
             f.image_id = 393 + dir;
         }
     } else if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = 441 + figure_image_corpse_offset(f);
     } else if (f.direction == DIR_FIGURE_ATTACK) {
-        f.image_id = 393 + dir + 8 * (f.image_offset / 2);
+        f.image_id = 393 + dir + 8 * (Math.trunc(f.image_offset / 2));
     } else if (f.action_state == FIGURE_ACTION_159_NATIVE_ATTACKING) {
         f.image_id = 297 + dir + 8 * f.image_offset;
     } else {

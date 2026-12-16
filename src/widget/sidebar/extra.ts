@@ -269,11 +269,11 @@ function draw_extra_info_objective(x_offset: number, y_offset: number, text_grou
     return EXTRA_INFO_LINE_SPACE * 2;
 }
 function draw_extra_info_panel() {
-    let panel_blocks: number = data.height / BLOCK_SIZE;
+    let panel_blocks: number = Math.trunc(data.height / BLOCK_SIZE);
     graphics_draw_vertical_line(data.x_offset, data.y_offset, data.y_offset + data.height, COLOR_WHITE);
     graphics_draw_vertical_line(data.x_offset + data.width - 1, data.y_offset,
         data.y_offset + data.height, COLOR_SIDEBAR);
-    inner_panel_draw(data.x_offset + 1, data.y_offset, data.width / BLOCK_SIZE, panel_blocks);
+    inner_panel_draw(data.x_offset + 1, data.y_offset, Math.trunc(data.width / BLOCK_SIZE), panel_blocks);
     let y_current_line: number = data.y_offset + EXTRA_INFO_VERTICAL_PADDING;
     if (data.info_to_display & SIDEBAR_EXTRA_DISPLAY_GAME_SPEED) {
         y_current_line += EXTRA_INFO_VERTICAL_PADDING

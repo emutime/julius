@@ -273,7 +273,7 @@ function to_32_bit(c: number) {
 }
 function convert_uncompressed(buf: buffer, buf_length: number, dst: any) {
 
-    return buf_length / 2;
+    return Math.trunc(buf_length / 2);
 }
 function convert_compressed(buf: buffer, buf_length: number, dst: any) {
     let dst_length: number = 0;
@@ -298,12 +298,12 @@ function convert_images(images: image[], size: number, buf: buffer, dst: any) {
             dst += convert_uncompressed(buf, img.draw.data_length, dst as any)
         }
         img.draw.offset = img_offset;
-        img.draw.uncompressed_length /= 2
+        img.draw.uncompressed_length = Math.trunc(img.draw.uncompressed_length / 2)
     }
 }
 function load_empire() {
     let size: number = io_read_file_into_buffer(EMPIRE_555, MAY_BE_LOCALIZED, data.tmp_data, EMPIRE_DATA_SIZE);
-    if (size != EMPIRE_DATA_SIZE / 2) {
+    if (size != Math.trunc(EMPIRE_DATA_SIZE / 2)) {
         log_error("unable to load empire data", EMPIRE_555, 0);
         return;
     }

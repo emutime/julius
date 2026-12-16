@@ -632,7 +632,7 @@ export function formation_calculate_figures() {
                     }
                     let total_strength: number = m.num_figures;
                     if (m.figure_type == FIGURE_FORT_LEGIONARY) {
-                        total_strength += m.num_figures / 2
+                        total_strength += Math.trunc(m.num_figures / 2)
                     }
                     enemy_army_totals_add_legion_formation(total_strength);
                     if (m.figure_type == FIGURE_FORT_LEGIONARY) {

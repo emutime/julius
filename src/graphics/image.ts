@@ -673,7 +673,7 @@ export function image_draw_fullscreen_background(image_id: number): void {
     if (s_width > 1024 || s_height > 768) {
         graphics_clear_screen();
     }
-    image_draw(image_id, (s_width - 1024) / 2, (s_height - 768) / 2);
+    image_draw(image_id, Math.trunc((s_width - 1024) / 2), Math.trunc((s_height - 768) / 2));
 }
 export function image_draw_isometric_footprint(image_id: number, x: number, y: number, color_mask: color_t): void {
     let img: image = image_get(image_id);
@@ -838,7 +838,7 @@ function color_average(img: image, data: color_t[], x: number, y: number, scale_
     if (num_transparent > num_colors) {
         return COLOR_SG2_TRANSPARENT;
     }
-    return ((rb / num_colors) & 0xff0000) | ((g / num_colors) & 0xff00) | ((rb & 0xff) / num_colors);
+    return ((Math.trunc(rb / num_colors)) & 0xff0000) | ((Math.trunc(g / num_colors)) & 0xff00) | (Math.trunc((rb & 0xff) / num_colors));
 }
 export function image_draw_scaled_down(image_id: number, x_offset: number, y_offset: number, scale_factor: number): void {
     let img: image = image_get(image_id);
@@ -846,8 +846,8 @@ export function image_draw_scaled_down(image_id: number, x_offset: number, y_off
     if (!data || img.draw.type === image_type.IMAGE_TYPE_ISOMETRIC || img.draw.is_fully_compressed || !scale_factor) {
         return;
     }
-    let width: number = img.width / scale_factor;
-    let height: number = img.height / scale_factor;
+    let width: number = Math.trunc(img.width / scale_factor);
+    let height: number = Math.trunc(img.height / scale_factor);
     if (!width || !height) {
         return;
     }

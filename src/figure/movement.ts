@@ -618,8 +618,8 @@ export function figure_movement_move_ticks_cross_country(f: figure, num_ticks: n
         }
         cross_country_advance(f);
     }
-    f.x = f.cross_country_x / 15;
-    f.y = f.cross_country_y / 15;
+    f.x = Math.trunc(f.cross_country_x / 15);
+    f.y = Math.trunc(f.cross_country_y / 15);
     f.grid_offset = map_grid_offset(f.x, f.y);
     if (map_terrain_is(f.grid_offset, TERRAIN_BUILDING)) {
         f.in_building_wait_ticks = 8;
@@ -645,8 +645,8 @@ export function figure_movement_can_launch_cross_country_missile(x_src: number, 
             }
             cross_country_advance(f);
         }
-        f.x = f.cross_country_x / 15;
-        f.y = f.cross_country_y / 15;
+        f.x = Math.trunc(f.cross_country_x / 15);
+        f.y = Math.trunc(f.cross_country_y / 15);
         if (height) {
             height--;
         } else {

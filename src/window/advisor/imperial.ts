@@ -161,7 +161,7 @@ function draw_background() {
     text_draw(scenario_player_name(), 60, 12, FONT_LARGE_BLACK, 0);
     let width: number = lang_text_draw(52, 0, 60, 44, FONT_NORMAL_BLACK);
     text_draw_number(city_rating_favor(), '@', " ", 60 + width, 44, FONT_NORMAL_BLACK);
-    lang_text_draw_multiline(52, city_rating_favor() / 5 + 22, 60, 60, 544, FONT_NORMAL_BLACK);
+    lang_text_draw_multiline(52, Math.trunc(city_rating_favor() / 5) + 22, 60, 60, 544, FONT_NORMAL_BLACK);
     inner_panel_draw(32, 90, 36, 14);
     let num_requests: number = 0;
     if (city_military_months_until_distant_battle() > 0

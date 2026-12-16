@@ -218,7 +218,7 @@ function yearly_advance_ages_and_calculate_deaths() {
     city_data.population.yearly_deaths = 0;
     for (let decennium: number = 9; decennium >= 0; decennium--) {
         let people: number = get_people_in_age_decennium(decennium);
-        let death_percentage: number = DEATHS_PER_HEALTH_PER_AGE_DECENNIUM[city_data.health.value / 10][decennium];
+        let death_percentage: number = DEATHS_PER_HEALTH_PER_AGE_DECENNIUM[Math.trunc(city_data.health.value / 10)][decennium];
         let deaths: number = calc_adjust_with_percentage(people, death_percentage);
         let removed: number = house_population_remove_from_city(deaths + aged100);
         if (config_get(CONFIG_GP_FIX_100_YEAR_GHOSTS)) {
@@ -247,7 +247,7 @@ function yearly_recalculate_population() {
     city_data.population.lost_removal = 0;
     city_data.population.total_all_years += city_data.population.population
     city_data.population.total_years++;
-    city_data.population.average_per_year = city_data.population.total_all_years / city_data.population.total_years;
+    city_data.population.average_per_year = Math.trunc(city_data.population.total_all_years / city_data.population.total_years);
 }
 function calculate_people_per_house_type() {
     city_data.population.people_in_tents_shacks = 0;

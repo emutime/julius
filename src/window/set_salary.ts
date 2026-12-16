@@ -57,8 +57,8 @@ function get_dialog_width() {
 function draw_foreground() {
     graphics_in_dialog();
     let dialog_width: number = get_dialog_width();
-    let dialog_x: number = 128 - (dialog_width - MIN_DIALOG_WIDTH) / 2;
-    outer_panel_draw(dialog_x, 32, dialog_width / BLOCK_SIZE, 25);
+    let dialog_x: number = 128 - Math.trunc((dialog_width - MIN_DIALOG_WIDTH) / 2);
+    outer_panel_draw(dialog_x, 32, Math.trunc(dialog_width / BLOCK_SIZE), 25);
     image_draw(image_group(GROUP_RESOURCE_ICONS) + RESOURCE_DENARII, dialog_x + 16, 48);
     lang_text_draw_centered(52, 15, dialog_x + 48, 48, dialog_width - 64, FONT_LARGE_BLACK);
     inner_panel_draw(144, 80, 22, 15);

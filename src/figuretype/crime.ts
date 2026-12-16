@@ -112,9 +112,9 @@ function generate_mugger(b: building) {
             city_ratings_peace_record_criminal();
             let taxes_this_year: number = city_finance_overview_this_year().income.taxes;
             if (taxes_this_year > 20) {
-                let money_stolen: number = taxes_this_year / 4;
+                let money_stolen: number = Math.trunc(taxes_this_year / 4);
                 if (money_stolen > 400) {
-                    money_stolen = 400 - random_byte() / 2;
+                    money_stolen = 400 - Math.trunc(random_byte() / 2);
                 }
                 city_message_post(true, MESSAGE_THEFT, money_stolen, f.grid_offset);
                 city_finance_process_stolen(money_stolen);
@@ -197,7 +197,7 @@ export function figure_protestor_action(f: figure) {
     if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + figure_image_corpse_offset(f) + 96;
     } else {
-        f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + CRIMINAL_OFFSETS[f.image_offset / 4] + 104;
+        f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + CRIMINAL_OFFSETS[Math.trunc(f.image_offset / 4)] + 104;
     }
 }
 export function figure_criminal_action(f: figure) {
@@ -215,7 +215,7 @@ export function figure_criminal_action(f: figure) {
     if (f.action_state == FIGURE_ACTION_149_CORPSE) {
         f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + figure_image_corpse_offset(f) + 96;
     } else {
-        f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + CRIMINAL_OFFSETS[f.image_offset / 2] + 104;
+        f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + CRIMINAL_OFFSETS[Math.trunc(f.image_offset / 2)] + 104;
     }
 }
 export function figure_rioter_action(f: figure) {
@@ -290,7 +290,7 @@ export function figure_rioter_action(f: figure) {
     } else if (f.action_state == FIGURE_ACTION_121_RIOTER_MOVING) {
         f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + dir + 8 * f.image_offset;
     } else {
-        f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + 104 + CRIMINAL_OFFSETS[f.image_offset / 2];
+        f.image_id = image_group(GROUP_FIGURE_CRIMINAL) + 104 + CRIMINAL_OFFSETS[Math.trunc(f.image_offset / 2)];
     }
 }
 export function figure_rioter_collapse_building(f: figure) {

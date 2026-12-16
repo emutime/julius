@@ -218,7 +218,7 @@ function is_multi_tile_terrain(grid_offset: number) {
 function has_adjacent_deletion(grid_offset: number) {
     let size: number = map_property_multi_tile_size(grid_offset);
     let total_adjacent_offsets: number = size * 2 + 1;
-    let adjacent_offset: number[] = ADJACENT_OFFSETS[size - 2][city_view_orientation() / 2];
+    let adjacent_offset: number[] = ADJACENT_OFFSETS[size - 2][Math.trunc(city_view_orientation() / 2)];
     for (let i: number = 0; i < total_adjacent_offsets; ++i) {
         if (map_property_is_deleted(grid_offset + adjacent_offset[i]) ||
             draw_building_as_deleted(building_get(map_building_at(grid_offset + adjacent_offset[i])))) {

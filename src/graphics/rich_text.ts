@@ -96,7 +96,7 @@ export function rich_text_init(text: Uint8Array, x_text: number, y_text: number,
     data.y_text = y_text;
     if (!data.num_lines) {
         data.text_height_blocks = height_blocks;
-        data.text_height_lines = (height_blocks - 1) * BLOCK_SIZE / data.line_height;
+        data.text_height_lines = Math.trunc((height_blocks - 1) * BLOCK_SIZE / data.line_height);
         data.text_width_blocks = width_blocks;
         data.num_lines = rich_text_draw(text,
             data.x_text + 8, data.y_text + 6,
@@ -330,7 +330,7 @@ function draw_text(text: Uint8Array, x_offset: number, y_offset: number, box_wid
                                 c = text[textIndex++];
                             }
                             image_id += image_group(GROUP_MESSAGE_IMAGES) - 1;
-                            image_height_lines = image_get(image_id).height / data.line_height + 2;
+                            image_height_lines = Math.trunc(image_get(image_id).height / data.line_height) + 2;
                             if (line > 0) {
                                 lines_before_image = 1;
                             }
@@ -362,8 +362,8 @@ function draw_text(text: Uint8Array, x_offset: number, y_offset: number, box_wid
                     lines_before_image--;
                 } else {
                     const img: image = image_get(image_id);
-                    image_height_lines = img.height / data.line_height + 2;
-                    let image_offset_x: number = x_offset + (box_width - img.width) / 2 - 4;
+                    image_height_lines = Math.trunc(img.height / data.line_height) + 2;
+                    let image_offset_x: number = x_offset + Math.trunc((box_width - img.width) / 2) - 4;
                     if (line < height_lines + scrollbar.scroll_position) {
                         if (line >= scrollbar.scroll_position) {
                             image_draw(image_id, image_offset_x, y + 8);

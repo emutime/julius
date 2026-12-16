@@ -50,7 +50,7 @@ export function figure_create_editor_flags() {
 }
 export function figure_editor_flag_action(f: figure) {
     figure_image_increase_offset(f, 16);
-    f.image_id = image_group(GROUP_FIGURE_MAP_FLAG_FLAGS) + f.image_offset / 2;
+    f.image_id = image_group(GROUP_FIGURE_MAP_FLAG_FLAGS) + Math.trunc(f.image_offset / 2);
     map_figure_delete(f);
     let point: map_point = new map_point(0, 0);
     let id: number = f.resource_id;

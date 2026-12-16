@@ -61,8 +61,8 @@ function draw_background() {
     window_draw_underlying_window();
     graphics_in_dialog();
     let dialog_width: number = get_dialog_width();
-    let dialog_x: number = 160 - (dialog_width - MIN_DIALOG_WIDTH) / 2;
-    outer_panel_draw(dialog_x, 176, dialog_width / BLOCK_SIZE, 9);
+    let dialog_x: number = 160 - Math.trunc((dialog_width - MIN_DIALOG_WIDTH) / 2);
+    outer_panel_draw(dialog_x, 176, Math.trunc(dialog_width / BLOCK_SIZE), 9);
     lang_text_draw_centered(50, 25, 160, 185, 320, FONT_LARGE_BLACK);
     for (let i: number = 0; i < 9; i++) {
         graphics_draw_rect(178 + 32 * i, 221, 27, 27, COLOR_BLACK);

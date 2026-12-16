@@ -206,7 +206,7 @@ function draw_trade_resource(resource: resource_type, trade_max: number, x_offse
     }
 }
 function draw_trade_city_info(object: empire_object, city: empire_city) {
-    let x_offset: number = (data.x_min + data.x_max - 500) / 2;
+    let x_offset: number = Math.trunc((data.x_min + data.x_max - 500) / 2);
     let y_offset: number = data.y_max - 113;
     if (city.is_open) {
         lang_text_draw(47, 10, x_offset + 44, y_offset + 40, FONT_NORMAL_GREEN);
@@ -276,7 +276,7 @@ function draw_trade_city_info(object: empire_object, city: empire_city) {
     }
 }
 function draw_city_info(object: empire_object) {
-    let x_offset: number = (data.x_min + data.x_max - 240) / 2;
+    let x_offset: number = Math.trunc((data.x_min + data.x_max - 240) / 2);
     let y_offset: number = data.y_max - 88;
     let city: empire_city = empire_city_get(data.selected_city);
     switch (city.type) {
@@ -306,7 +306,7 @@ function draw_city_info(object: empire_object) {
 function draw_roman_army_info(object: empire_object) {
     if (city_military_distant_battle_roman_army_is_traveling()) {
         if (city_military_distant_battle_roman_months_traveled() == object.distant_battle_travel_months) {
-            let x_offset: number = (data.x_min + data.x_max - 240) / 2;
+            let x_offset: number = Math.trunc((data.x_min + data.x_max - 240) / 2);
             let y_offset: number = data.y_max - 68;
             let text_id: number;
             if (city_military_distant_battle_roman_army_is_traveling_forth()) {
@@ -322,7 +322,7 @@ function draw_enemy_army_info(object: empire_object) {
     if (city_military_months_until_distant_battle() > 0) {
         if (city_military_distant_battle_enemy_months_traveled() == object.distant_battle_travel_months) {
             lang_text_draw_multiline(47, 14,
-                (data.x_min + data.x_max - 240) / 2,
+                Math.trunc((data.x_min + data.x_max - 240) / 2),
                 data.y_max - 68,
                 240, FONT_NORMAL_GREEN);
         }
@@ -350,9 +350,9 @@ function draw_object_info() {
 function draw_background() {
     let s_width: number = screen_width();
     let s_height: number = screen_height();
-    data.x_min = s_width <= MAX_WIDTH ? 0 : (s_width - MAX_WIDTH) / 2;
+    data.x_min = s_width <= MAX_WIDTH ? 0 : Math.trunc((s_width - MAX_WIDTH) / 2);
     data.x_max = s_width <= MAX_WIDTH ? s_width : data.x_min + MAX_WIDTH;
-    data.y_min = s_height <= MAX_HEIGHT ? 0 : (s_height - MAX_HEIGHT) / 2;
+    data.y_min = s_height <= MAX_HEIGHT ? 0 : Math.trunc((s_height - MAX_HEIGHT) / 2);
     data.y_max = s_height <= MAX_HEIGHT ? s_height : data.y_min + MAX_HEIGHT;
     if (data.x_min || data.y_min) {
         graphics_clear_screen();
@@ -436,10 +436,10 @@ function draw_city_name(city: empire_city) {
     let image_base: number = image_group(GROUP_EMPIRE_PANELS);
     image_draw(image_base + 6, data.x_min + 2, data.y_max - 199);
     image_draw(image_base + 7, data.x_max - 84, data.y_max - 199);
-    image_draw(image_base + 8, (data.x_min + data.x_max - 332) / 2, data.y_max - 181);
+    image_draw(image_base + 8, Math.trunc((data.x_min + data.x_max - 332) / 2), data.y_max - 181);
     if (city) {
         lang_text_draw_centered(21, city.name_id,
-            (data.x_min + data.x_max - 332) / 2 + 64, data.y_max - 118, 268, FONT_LARGE_BLACK);
+            Math.trunc((data.x_min + data.x_max - 332) / 2) + 64, data.y_max - 118, 268, FONT_LARGE_BLACK);
     }
 }
 function draw_panel_buttons(city: empire_city) {
@@ -448,7 +448,7 @@ function draw_panel_buttons(city: empire_city) {
     image_buttons_draw(data.x_max - 44, data.y_max - 100, image_button_advisor, 1);
     if (city) {
         if (city.type == EMPIRE_CITY_TRADE && !city.is_open) {
-            button_border_draw((data.x_min + data.x_max - 500) / 2 + 30, data.y_max - 49, 440,
+            button_border_draw(Math.trunc((data.x_min + data.x_max - 500) / 2) + 30, data.y_max - 49, 440,
                 26, data.selected_button != 0);
         }
     }
@@ -527,7 +527,7 @@ function handle_input(m: mouse, h: hotkeys) {
             let city: empire_city = empire_city_get(data.selected_city);
             if (city.type == EMPIRE_CITY_TRADE) {
                 if (city.is_open) {
-                    let x_offset: number = (data.x_min + data.x_max - 500) / 2;
+                    let x_offset: number = Math.trunc((data.x_min + data.x_max - 500) / 2);
                     let y_offset: number = data.y_max - 113;
                     let index_sell: number = 0;
                     let index_buy: number = 0;
@@ -553,7 +553,7 @@ function handle_input(m: mouse, h: hotkeys) {
                 } else {
                     const selectedButtonRef = new Ref(data.selected_button);
                     generic_buttons_handle_mouse(
-                        m, (data.x_min + data.x_max - 500) / 2, data.y_max - 105,
+                        m, Math.trunc((data.x_min + data.x_max - 500) / 2), data.y_max - 105,
                         generic_button_open_trade, 1, selectedButtonRef);
                     data.selected_button = selectedButtonRef.v;
                 }
@@ -580,7 +580,7 @@ function get_tooltip_resource(c: tooltip_context) {
         return 0;
     }
     let object_id: number = empire_selected_object() - 1;
-    let x_offset: number = (data.x_min + data.x_max - 500) / 2;
+    let x_offset: number = Math.trunc((data.x_min + data.x_max - 500) / 2);
     let y_offset: number = data.y_max - 113;
     let item_offset: number = lang_text_get_width(47, 5, FONT_NORMAL_GREEN);
     for (let r: number = RESOURCE_MIN; r < RESOURCE_MAX; r++) {
@@ -612,7 +612,7 @@ function get_tooltip_trade_route_type(c: tooltip_context) {
     if (city.type != EMPIRE_CITY_TRADE || city.is_open) {
         return;
     }
-    let x_offset: number = (data.x_min + data.x_max + 300) / 2;
+    let x_offset: number = Math.trunc((data.x_min + data.x_max + 300) / 2);
     let y_offset: number = data.y_max - 41;
     let y_offset_max: number = y_offset + 22 - 2 * city.is_sea_trade;
     if (c.mouse_x >= x_offset && c.mouse_x < x_offset + 32 &&

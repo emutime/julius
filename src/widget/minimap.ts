@@ -132,14 +132,14 @@ function foreach_map_tile(callback: map_callback) {
         callback);
 }
 function set_bounds(x_offset: number, y_offset: number, width: number, height: number) {
-    data.width_tiles = width / 2;
+    data.width_tiles = Math.trunc(width / 2);
     data.height_tiles = height;
     data.x_offset = x_offset;
     data.y_offset = y_offset;
     data.width = width;
     data.height = height;
-    data.absolute_x = (VIEW_X_MAX - data.width_tiles) / 2;
-    data.absolute_y = (VIEW_Y_MAX - data.height_tiles) / 2;
+    data.absolute_x = Math.trunc((VIEW_X_MAX - data.width_tiles) / 2);
+    data.absolute_y = Math.trunc((VIEW_Y_MAX - data.height_tiles) / 2);
     let camera_x = new Ref<number>(0);
     let camera_y = new Ref<number>(0);
     city_view_get_camera(camera_x, camera_y);
@@ -148,14 +148,14 @@ function set_bounds(x_offset: number, y_offset: number, width: number, height: n
     let view_width_tiles = new Ref<number>(0);
     let view_height_tiles = new Ref<number>(0);
     city_view_get_viewport_size_tiles(view_width_tiles, view_height_tiles);
-    if ((map_grid_width() - data.width_tiles) / 2 > 0) {
+    if (Math.trunc((map_grid_width() - data.width_tiles) / 2) > 0) {
         if (data.camera_x < data.absolute_x) {
             data.absolute_x = data.camera_x;
         } else if (data.camera_x > data.width_tiles + data.absolute_x - view_width_tiles.v) {
             data.absolute_x = view_width_tiles.v + data.camera_x - data.width_tiles;
         }
     }
-    if ((2 * map_grid_height() - data.height_tiles) / 2 > 0) {
+    if (Math.trunc((2 * map_grid_height() - data.height_tiles) / 2) > 0) {
         if (data.camera_y < data.absolute_y) {
             data.absolute_y = data.camera_y;
         } else if (data.camera_y > data.height_tiles + data.absolute_y - view_height_tiles.v) {
@@ -274,7 +274,7 @@ function draw_viewport_rectangle() {
     let view_width_tiles = new Ref<number>(0);
     let view_height_tiles = new Ref<number>(0);
     city_view_get_viewport_size_tiles(view_width_tiles, view_height_tiles);
-    let x_offset: number = data.x_offset + 2 * (camera_x.v - data.absolute_x) - 2 + camera_pixels_x.v / 30;
+    let x_offset: number = data.x_offset + 2 * (camera_x.v - data.absolute_x) - 2 + Math.trunc(camera_pixels_x.v / 30);
     if (x_offset < data.x_offset) {
         x_offset = data.x_offset;
     }

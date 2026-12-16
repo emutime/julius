@@ -290,7 +290,7 @@ function center_in_city(element_width_pixels: number) {
     let width: Ref<number> = new Ref(0);
     let height: Ref<number> = new Ref(0);
     city_view_get_viewport(x, y, width, height);
-    let margin: number = (width.v - element_width_pixels) / 2;
+    let margin: number = Math.trunc((width.v - element_width_pixels) / 2);
     return x.v + margin;
 }
 function init(grid_offset: number) {
@@ -481,7 +481,7 @@ function init(grid_offset: number) {
         context.y_offset = mouse_get().y;
         window_building_set_possible_position(context.x_offset, context.y_offset,
             context.width_blocks, context.height_blocks);
-    } else if (s_height >= 600 && mouse_get().y <= (s_height - 24) / 2 + 24) {
+    } else if (s_height >= 600 && mouse_get().y <= Math.trunc((s_height - 24) / 2) + 24) {
         context.y_offset = s_height - BLOCK_SIZE * context.height_blocks - MARGIN_POSITION;
     } else {
         context.y_offset = MIN_Y_POSITION;

@@ -120,7 +120,7 @@ export function figure_explosion_cloud_action(f: figure) {
     figure_movement_move_ticks_cross_country(f, f.speed_multiplier);
     if (f.progress_on_tile < 48) {
         f.image_id = image_group(GROUP_FIGURE_EXPLOSION) +
-            CLOUD_IMAGE_OFFSETS[f.progress_on_tile / 2];
+            CLOUD_IMAGE_OFFSETS[Math.trunc(f.progress_on_tile / 2)];
     } else {
         f.image_id = image_group(GROUP_FIGURE_EXPLOSION) + 7;
     }

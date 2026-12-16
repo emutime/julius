@@ -119,7 +119,7 @@ function get_sentiment_contribution_wages() {
     let contribution: number = 0;
     let wage_diff: number = city_data.labor.wages - city_data.labor.wages_rome;
     if (wage_diff < 0) {
-        contribution = wage_diff / 2;
+        contribution = Math.trunc(wage_diff / 2);
         if (!contribution) {
             contribution = -1;
         }
@@ -215,10 +215,10 @@ export function city_sentiment_update() {
     let sentiment_contribution_food: number = 0;
     let sentiment_contribution_tents: number = 0;
     if (houses_needing_food) {
-        sentiment_contribution_food = total_sentiment_contribution_food / houses_needing_food;
+        sentiment_contribution_food = Math.trunc(total_sentiment_contribution_food / houses_needing_food);
     }
     if (houses_calculated) {
-        sentiment_contribution_tents = total_sentiment_penalty_tents / houses_calculated;
+        sentiment_contribution_tents = Math.trunc(total_sentiment_penalty_tents / houses_calculated);
     }
     let total_sentiment: number = 0;
     let total_houses: number = 0;
@@ -230,7 +230,7 @@ export function city_sentiment_update() {
         }
     }
     if (total_houses) {
-        city_data.sentiment.value = total_sentiment / total_houses;
+        city_data.sentiment.value = Math.trunc(total_sentiment / total_houses);
     } else {
         city_data.sentiment.value = 60;
     }

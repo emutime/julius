@@ -621,7 +621,7 @@ export function building_construction_update(x: number, y: number, grid_offset: 
         if (formation_get_num_legions_cached() < 6) {
             let offsets_x: number[] = [3, 4, 4, 3];
             let offsets_y: number[] = [- 1, -1, 0, 0];
-            let orient_index: number = city_view_orientation() / 2;
+            let orient_index: number = Math.trunc(city_view_orientation() / 2);
             let x_offset: number = offsets_x[orient_index];
             let y_offset: number = offsets_y[orient_index];
             if (map_building_tiles_are_clear(x, y, 3, TERRAIN_ALL) &&

@@ -188,7 +188,7 @@ export function figure_shipwreck_action(f: figure) {
     if (f.wait_ticks > 2000) {
         f.state = FIGURE_STATE_DEAD;
     }
-    f.image_id = image_group(GROUP_FIGURE_SHIPWRECK) + f.image_offset / 16;
+    f.image_id = image_group(GROUP_FIGURE_SHIPWRECK) + Math.trunc(f.image_offset / 16);
 }
 export function figure_fishing_boat_action(f: figure) {
     let b: building = building_get(f.building_id);

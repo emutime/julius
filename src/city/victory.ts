@@ -93,7 +93,7 @@ function determine_victory_state() {
         }
     }
     if (city_figures_total_invading_enemies() > 2 + city_data.figure.soldiers) {
-        if (city_data.population.population < city_data.population.highest_ever / 4) {
+        if (city_data.population.population < Math.trunc(city_data.population.highest_ever / 4)) {
             state = VICTORY_STATE_LOST;
         }
     }

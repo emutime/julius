@@ -76,7 +76,7 @@ function center_in_city(element_width_pixels: number) {
     let width: Ref<number> = new Ref(0);
     let height: Ref<number> = new Ref(0);
     city_view_get_viewport(x, y, width, height);
-    let margin: number = (width.v - element_width_pixels) / 2;
+    let margin: number = Math.trunc((width.v - element_width_pixels) / 2);
     return x.v + margin;
 }
 function draw_paused_banner() {

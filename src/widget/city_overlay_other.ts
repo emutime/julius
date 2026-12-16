@@ -122,7 +122,7 @@ function show_figure_none(f: figure) {
     return 0;
 }
 function get_column_height_religion(b: building) {
-    return b.house_size && b.data.house.num_gods ? b.data.house.num_gods * 17 / 10 : NO_COLUMN;
+    return b.house_size && b.data.house.num_gods ? Math.trunc(b.data.house.num_gods * 17 / 10) : NO_COLUMN;
 }
 function get_column_height_food_stocks(b: building) {
     if (b.house_size && model_get_house(b.subtype.house_level).food_types) {
@@ -144,9 +144,9 @@ function get_column_height_food_stocks(b: building) {
 }
 function get_column_height_tax_income(b: building) {
     if (b.house_size) {
-        let pct: number = calc_adjust_with_percentage(b.tax_income_or_storage / 2, city_finance_tax_percentage());
+        let pct: number = calc_adjust_with_percentage(Math.trunc(b.tax_income_or_storage / 2), city_finance_tax_percentage());
         if (pct > 0) {
-            return pct / 25;
+            return Math.trunc(pct / 25);
         }
     }
     return NO_COLUMN;
@@ -218,7 +218,7 @@ function get_tooltip_food_stocks(c: tooltip_context, b: building) {
     }
 }
 function get_tooltip_tax_income(c: tooltip_context, b: building) {
-    let denarii: number = calc_adjust_with_percentage(b.tax_income_or_storage / 2, city_finance_tax_percentage());
+    let denarii: number = calc_adjust_with_percentage(Math.trunc(b.tax_income_or_storage / 2), city_finance_tax_percentage());
     if (denarii > 0) {
         c.has_numeric_prefix = 1;
         c.numeric_prefix = denarii;
