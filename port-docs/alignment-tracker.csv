@@ -36,7 +36,7 @@
 35,W2,city,city/data_private.ts,city/data_private.c + city/data_private.h,已对齐,RR-035,WorkBuddy,2026-12-16,无函数仅全局city_data定义；42个StructView class/418字段按ADR-009全改共享backing(根36190B packed)；god_status12B；修复嵌套null/稀疏数组/other_player脱离父内存；隔离验证33项+与data.ts集成12项全过；tsc0错误
 36,W2,city,city/emperor.ts,city/emperor.c + city/emperor.h,已对齐,RR-036,WorkBuddy,2026-12-16,行为等价通过(24函数控制流96/96/调用107 vs 110多3 Math.trunc/数字120 vs 109少11个1→true)；city_data改共享导入data_private；emperor_gift按ADR-009改8B packed StructView并与嵌入视图共享backing；SALARY_FOR_RANK改为模块内const；ADR-010复核3处整数除法；2个未使用import登记不删；隔离验证75项全过
 37,W2,city,city/entertainment.ts,city/entertainment.c + city/entertainment.h,已对齐,RR-037,WorkBuddy,2026-12-16,行为等价通过(10函数控制流42/42/调用16/16/数字26/26)；city_data改共享导入data_private；清理;;与continue/break缺分号格式噪音；2个未使用import登记不删；隔离验证24项全过
-38,W2,city,city/festival.ts,city/festival.c + city/festival.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
+38,W2,city,city/festival.ts,city/festival.c + city/festival.h,已对齐,RR-038,WorkBuddy,2026-12-16,行为等价通过(15函数控制流47/47/调用28 vs 32多4 Math.trunc/数字38 vs 35少3个1→true)；city_data改共享导入data_private；清理首行空行与9处break分号；ADR-010复核4处整数除法；2个未使用import登记不删；隔离验证25项全过
 39,W2,city,city/figures.ts,city/figures.c + city/figures.h,未开始,,,,
 40,W2,city,city/finance.ts,city/finance.c + city/finance.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 41,W2,city,city/gods.ts,city/gods.c + city/gods.h,未开始,,,,
