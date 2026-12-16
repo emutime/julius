@@ -41,3 +41,6 @@ node_modules
 
 # Agent tooling templates
 .codebuddy/
+
+# M1 build output
+m1/smoke.js

@@ -1,5 +1,5 @@
 export const MAX_UNDO_BUILDINGS = 50;
-import { building, building_get, building_is_house, building_set, MAX_BUILDINGS } from 'building/building';
+import { building, building_clone, building_get, building_is_house, building_set, MAX_BUILDINGS } from 'building/building';
 import { building_is_farm } from 'building/industry';
 import { building_properties_for_type } from 'building/properties';
 import { building_storage_reset_building_ids, building_storage_restore } from 'building/storage';
@@ -97,7 +97,8 @@ export function game_undo_add_building(b: building) {
         for (let i: number = 0; i < MAX_UNDO_BUILDINGS; i++) {
             if (!data.buildings[i].id) {
                 data.num_buildings++;
-                data.buildings[i] = { ...b };
+                // ADR-009: C 端为 memcpy 值拷贝；buffer-backed struct 必须用 building_clone 拷贝 backing 内存。
+                data.buildings[i] = building_clone(b);
                 return;
             }
         }

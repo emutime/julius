@@ -220,7 +220,7 @@ export function lang_get_string(group: number, index: number) {
     while (str < charCodeSpace) { // skip non-printables
         ++strIdx;
     }
-    return textDecodeUTF8(new Uint8Array<ArrayBuffer>(data.text_data.buffer, strIdx));
+    return textDecodeUTF8(new Uint8Array<ArrayBuffer>(data.text_data.buffer as ArrayBuffer, strIdx));
 }
 export function lang_get_message(id: number) {
     return data.message_entries[id];

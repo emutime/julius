@@ -42,8 +42,19 @@ export function malloc(size: number): Uint8Array {
 export function free(buffer: any): void {
 }
 
+import { backingView } from "./struct";
+
+export { StructView, ScalarField, ArrayField, FieldKind, BACKING } from "./struct";
+
 export function memset(ptr: any, value: number, size?: number): void {
     if (!ptr) {
+        return;
+    }
+    // ADR-009: buffer-backed struct 直接按字节清零，等价于 C 的 memset 整块内存。
+    const backed: Uint8Array | null = backingView(ptr);
+    if (backed) {
+        const n = Math.max(0, Math.min(size ?? backed.byteLength, backed.byteLength));
+        backed.fill(value & 0xff, 0, n);
         return;
     }
     const length = typeof ptr.length === "number" ? (size ?? ptr.length) : 0;
@@ -54,6 +65,22 @@ export function memset(ptr: any, value: number, size?: number): void {
 
 export function memcpy(dst: any, src: any, size: number): void {
     if (!dst || !src || size <= 0) {
+        return;
+    }
+    // ADR-009: buffer-backed struct 之间按字节拷贝，等价于 C 的 memcpy。
+    const dstBacked: Uint8Array | null = backingView(dst);
+    const srcBacked: Uint8Array | null = backingView(src);
+    if (dstBacked && srcBacked) {
+        const n = Math.min(size, dstBacked.byteLength, srcBacked.byteLength);
+        dstBacked.set(srcBacked.subarray(0, n), 0);
+        return;
+    }
+    // 仅目的端 backed（如 undo 的 {...b} 普通对象写回 backing struct）：逐字节读取来源。
+    if (dstBacked && !srcBacked) {
+        const n = Math.min(size, dstBacked.byteLength, typeof src.length === "number" ? src.length : size);
+        for (let i = 0; i < n; i++) {
+            dstBacked[i] = src[i];
+        }
         return;
     }
     const dstLength = typeof dst.length === "number" ? dst.length : size;
