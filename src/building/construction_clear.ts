@@ -1,4 +1,3 @@
-
 import { building, building_get, building_main, building_next } from 'building/building';
 import { building_state, building_type } from 'building/type';
 import { city_warning_show, warning_type } from 'city/warning';
@@ -8,7 +7,7 @@ import { game_undo_add_building, game_undo_disable, game_undo_restore_building_s
 import { window_invalidate } from 'graphics/window';
 import { map_aqueduct_remove } from 'map/aqueduct';
 import { map_bridge_count_figures, map_bridge_remove, map_is_bridge } from 'map/bridge';
-import { Ref } from '../../ext/crt';
+import { Ref, StructView } from '../../ext/crt';
 import { map_building_at } from 'map/building';
 import { map_building_tiles_mark_deleting } from 'map/building_tiles';
 import { GRID, map_grid_offset, map_grid_start_end_to_area } from 'map/grid';
@@ -23,7 +22,7 @@ import BUILDING_NATIVE_HUT = building_type.BUILDING_NATIVE_HUT;
 import BUILDING_NATIVE_MEETING = building_type.BUILDING_NATIVE_MEETING;
 import BUILDING_NATIVE_CROPS = building_type.BUILDING_NATIVE_CROPS;
 import BUILDING_BURNING_RUIN = building_type.BUILDING_BURNING_RUIN;
-import BUILDING_STATE_DELETED_BY_PLAYER = building_state.BUILDING_STATE_DELETED_BY_PLAYER;;
+import BUILDING_STATE_DELETED_BY_PLAYER = building_state.BUILDING_STATE_DELETED_BY_PLAYER;
 import WARNING_PEOPLE_ON_BRIDGE = warning_type.WARNING_PEOPLE_ON_BRIDGE;
 import CONFIG_UI_VISUAL_FEEDBACK_ON_DELETE = config_key.CONFIG_UI_VISUAL_FEEDBACK_ON_DELETE;
 import GRID_SIZE = GRID.GRID_SIZE;
@@ -39,20 +38,31 @@ import TERRAIN_NOT_CLEAR = terrain.TERRAIN_NOT_CLEAR;
 import TERRAIN_CLEARABLE = terrain.TERRAIN_CLEARABLE;
 import POPUP_DIALOG_DELETE_FORT = popup_dialog_type.POPUP_DIALOG_DELETE_FORT;
 import POPUP_DIALOG_DELETE_BRIDGE = popup_dialog_type.POPUP_DIALOG_DELETE_BRIDGE;
-export class unnamed20_8 {
-    public x_start: number = 0;
-    public y_start: number = 0;
-    public x_end: number = 0;
-    public y_end: number = 0;
-    public bridge_confirmed: number = 0;
-    public fort_confirmed: number = 0;
+// ADR-009: struct buffer-backed。布局 packed、little-endian。
+// confirm: {int x_start, y_start, x_end, y_end, bridge_confirmed, fort_confirmed} = 24B
+export class unnamed20_8 extends StructView {
+    declare x_start: number;
+    declare y_start: number;
+    declare x_end: number;
+    declare y_end: number;
+    declare bridge_confirmed: number;
+    declare fort_confirmed: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.x_start = args[0]);
-        args.length >= 2 && (this.y_start = args[1]);
-        args.length >= 3 && (this.x_end = args[2]);
-        args.length >= 4 && (this.y_end = args[3]);
-        args.length >= 5 && (this.bridge_confirmed = args[4]);
-        args.length >= 6 && (this.fort_confirmed = args[5]);
+        super(new ArrayBuffer(24), 0, 24);
+        this.defineScalars({
+            x_start: { offset: 0, kind: 'i32' },
+            y_start: { offset: 4, kind: 'i32' },
+            x_end: { offset: 8, kind: 'i32' },
+            y_end: { offset: 12, kind: 'i32' },
+            bridge_confirmed: { offset: 16, kind: 'i32' },
+            fort_confirmed: { offset: 20, kind: 'i32' },
+        });
+        if (args.length >= 1) { this.x_start = args[0]; }
+        if (args.length >= 2) { this.y_start = args[1]; }
+        if (args.length >= 3) { this.x_end = args[2]; }
+        if (args.length >= 4) { this.y_end = args[3]; }
+        if (args.length >= 5) { this.bridge_confirmed = args[4]; }
+        if (args.length >= 6) { this.fort_confirmed = args[5]; }
     }
 }
 let confirm: unnamed20_8 = new unnamed20_8();
