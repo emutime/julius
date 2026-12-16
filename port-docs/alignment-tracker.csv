@@ -57,7 +57,7 @@
 56,W2,city,city/victory.ts,city/victory.c + city/victory.h,已对齐,RR-056,WorkBuddy,2026-12-17,行为等价通过(9函数控制流38/38/调用57/58 Math.trunc/数字27/26)；unnamed16_8按ADR-009改StructView；city_data改共享导入data_private(本地实例归零)；删首行空行补1处分号；2个未使用import登记；隔离验证49项全过
 57,W2,city,city/view.ts,city/view.c + city/view.h,已对齐,RR-057,WorkBuddy,2026-12-17,行为等价通过(44函数控制流104/104/调用139/171 Math.trunc32/数字180/192 Ref12)；5个struct按ADR-009改StructView并修嵌套null；修复稀疏lookup数组为165x325二维；补51处分号；隔离验证81项全过
 58,W2,city,city/warning.ts,city/warning.c + city/warning.h,已对齐,RR-058,WorkBuddy,2026-12-17,行为等价通过(7函数控制流16/16/调用18/18/数字12/11)；warning按ADR-009改StructView(108B)5槽共享540B backing并修复稀疏数组；new_warning人工核对一致；隔离验证22项全过
-59,W1,core,core/backtrace.ts,core/backtrace.c + core/backtrace.h,未开始,,,,
+59,W1,core,core/backtrace.ts,core/backtrace.c + core/backtrace.h,已对齐,RR-059,WorkBuddy,2026-12-17,行为等价通过(1函数控制流0/0/调用0/0/数字0/0)；对应C条件编译#else空实现分支(JS运行时无execinfo)；删首行空行；隔离验证2项全过
 60,W1,core,core/buffer.ts,core/buffer.c + core/buffer.h,未开始,,,,
 61,W1,core,core/calc.ts,core/calc.c + core/calc.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 62,W1,core,core/config.ts,core/config.c + core/config.h,未开始,,,,
