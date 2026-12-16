@@ -6,6 +6,7 @@ import { lang_get_string } from 'core/lang';
 import { string_copy } from 'core/string';
 import { time_get_millis, time_millis } from 'core/time';
 import { setting_warnings } from 'game/settings';
+import { StructView } from '../../ext/crt';
 export const enum warning_type {
     WARNING_ORIENTATION = 1,
     WARNING_CLEAR_LAND_NEEDED = 2,
@@ -62,17 +63,34 @@ export const enum warning_type {
     WARNING_DATA_LIMIT_REACHED = 65
 };
 import WARNING_ORIENTATION = warning_type.WARNING_ORIENTATION;
-export class warning {
-    public in_use: number = 0;
-    public time: time_millis = null;
-    public text: Uint8Array = new Uint8Array(MAX_TEXT);
+export class warning extends StructView {
+    declare public in_use: number;
+    declare public time: time_millis;
+    declare public text: number[];
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.in_use = args[0]);
-        args.length >= 2 && (this.time = args[1]);
-        args.length >= 3 && (this.text = args[2]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(108);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 108);
+        this.defineScalars({
+            in_use: { offset: 0, kind: 'i32' },
+            time: { offset: 4, kind: 'u32' },
+        });
+        this.defineArrays({
+            text: { offset: 8, kind: 'u8', length: MAX_TEXT },
+        });
+        if (!shared) {
+            if (args.length >= 1 && typeof args[0] === 'number') this.in_use = args[0];
+            if (args.length >= 2 && typeof args[1] === 'number') this.time = args[1];
+            if (args.length >= 3 && args[2]) {
+                for (let i = 0; i < MAX_TEXT && i < args[2].length; i++) this.text[i] = args[2][i];
+            }
+        }
     }
 }
-let warnings: warning[] = new Array(MAX_WARNINGS);
+const WARNING_SIZE = 108;
+const warnings_store = new ArrayBuffer(WARNING_SIZE * MAX_WARNINGS);
+let warnings: warning[] = new Array(MAX_WARNINGS).fill(null).map((_: any, i: number) => new warning(warnings_store, i * WARNING_SIZE));
 function new_warning() {
     for (let i: number = 0; i < MAX_WARNINGS; i++) {
         if (!warnings[i].in_use) {
