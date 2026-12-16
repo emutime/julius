@@ -1,6 +1,7 @@
-export const MAX_MESSAGES = 1000;
-export const MAX_QUEUE = 20;
-export const MAX_MESSAGE_CATEGORIES = 20;
+const MAX_MESSAGES: number = 1000;
+const MAX_QUEUE: number = 20;
+const MAX_MESSAGE_CATEGORIES: number = 20;
+import { StructView } from '../../ext/crt';
 import { buffer, buffer_read_i16, buffer_read_i32, buffer_read_u8, buffer_skip, buffer_write_i16, buffer_write_i32, buffer_write_u8 } from 'core/buffer';
 import { localized } from 'core/dir';
 import { encoding_to_utf8 } from 'core/encoding';
@@ -190,22 +191,37 @@ import MESSAGE_HEALTH_DISEASE = city_message_type.MESSAGE_HEALTH_DISEASE;
 import MESSAGE_HEALTH_PESTILENCE = city_message_type.MESSAGE_HEALTH_PESTILENCE;
 import MESSAGE_ENEMY_ARMY_ATTACK = city_message_type.MESSAGE_ENEMY_ARMY_ATTACK;
 import MESSAGE_REQUEST_CAN_COMPLY = city_message_type.MESSAGE_REQUEST_CAN_COMPLY;
-export class city_message {
-    public sequence: number = 0;
-    public message_type: number = 0;
-    public year: number = 0;
-    public month: number = 0;
-    public param1: number = 0;
-    public param2: number = 0;
-    public is_read: number = 0;
+// ADR-009: city_message(28B) 为 packed StructView。
+export class city_message extends StructView {
+    declare public sequence: number;
+    declare public message_type: number;
+    declare public year: number;
+    declare public month: number;
+    declare public param1: number;
+    declare public param2: number;
+    declare public is_read: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.sequence = args[0]);
-        args.length >= 2 && (this.message_type = args[1]);
-        args.length >= 3 && (this.year = args[2]);
-        args.length >= 4 && (this.month = args[3]);
-        args.length >= 5 && (this.param1 = args[4]);
-        args.length >= 6 && (this.param2 = args[5]);
-        args.length >= 7 && (this.is_read = args[6]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(28);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 28);
+        this.defineScalars({
+            sequence: { offset: 0, kind: 'i32' },
+            message_type: { offset: 4, kind: 'i32' },
+            year: { offset: 8, kind: 'i32' },
+            month: { offset: 12, kind: 'i32' },
+            param1: { offset: 16, kind: 'i32' },
+            param2: { offset: 20, kind: 'i32' },
+            is_read: { offset: 24, kind: 'i32' },
+        });
+        const start: number = shared ? 2 : 0;
+        if (args.length >= start + 1) { this.sequence = args[start]; }
+        if (args.length >= start + 2) { this.message_type = args[start + 1]; }
+        if (args.length >= start + 3) { this.year = args[start + 2]; }
+        if (args.length >= start + 4) { this.month = args[start + 3]; }
+        if (args.length >= start + 5) { this.param1 = args[start + 4]; }
+        if (args.length >= start + 6) { this.param2 = args[start + 5]; }
+        if (args.length >= start + 7) { this.is_read = args[start + 6]; }
     }
 }
 import MAY_BE_LOCALIZED = localized.MAY_BE_LOCALIZED;
@@ -214,58 +230,89 @@ import MESSAGE_TYPE_INVASION = lang_message_type.MESSAGE_TYPE_INVASION;
 import WINDOW_CITY = window_id.WINDOW_CITY;
 import SOUND_EFFECT_FANFARE = sound_effect.SOUND_EFFECT_FANFARE;
 import SOUND_EFFECT_FANFARE_URGENT = sound_effect.SOUND_EFFECT_FANFARE_URGENT;
-class population_shown {
-    public pop500: number = 0;
-    public pop1000: number = 0;
-    public pop2000: number = 0;
-    public pop3000: number = 0;
-    public pop5000: number = 0;
-    public pop10000: number = 0;
-    public pop15000: number = 0;
-    public pop20000: number = 0;
-    public pop25000: number = 0;
+// ADR-009: population_shown(36B) 为 packed StructView。
+class population_shown extends StructView {
+    declare public pop500: number;
+    declare public pop1000: number;
+    declare public pop2000: number;
+    declare public pop3000: number;
+    declare public pop5000: number;
+    declare public pop10000: number;
+    declare public pop15000: number;
+    declare public pop20000: number;
+    declare public pop25000: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.pop500 = args[0]);
-        args.length >= 2 && (this.pop1000 = args[1]);
-        args.length >= 3 && (this.pop2000 = args[2]);
-        args.length >= 4 && (this.pop3000 = args[3]);
-        args.length >= 5 && (this.pop5000 = args[4]);
-        args.length >= 6 && (this.pop10000 = args[5]);
-        args.length >= 7 && (this.pop15000 = args[6]);
-        args.length >= 8 && (this.pop20000 = args[7]);
-        args.length >= 9 && (this.pop25000 = args[8]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(36);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 36);
+        this.defineScalars({
+            pop500: { offset: 0, kind: 'i32' },
+            pop1000: { offset: 4, kind: 'i32' },
+            pop2000: { offset: 8, kind: 'i32' },
+            pop3000: { offset: 12, kind: 'i32' },
+            pop5000: { offset: 16, kind: 'i32' },
+            pop10000: { offset: 20, kind: 'i32' },
+            pop15000: { offset: 24, kind: 'i32' },
+            pop20000: { offset: 28, kind: 'i32' },
+            pop25000: { offset: 32, kind: 'i32' },
+        });
+        const start: number = shared ? 2 : 0;
+        if (args.length >= start + 1) { this.pop500 = args[start]; }
+        if (args.length >= start + 2) { this.pop1000 = args[start + 1]; }
+        if (args.length >= start + 3) { this.pop2000 = args[start + 2]; }
+        if (args.length >= start + 4) { this.pop3000 = args[start + 3]; }
+        if (args.length >= start + 5) { this.pop5000 = args[start + 4]; }
+        if (args.length >= start + 6) { this.pop10000 = args[start + 5]; }
+        if (args.length >= start + 7) { this.pop15000 = args[start + 6]; }
+        if (args.length >= start + 8) { this.pop20000 = args[start + 7]; }
+        if (args.length >= start + 9) { this.pop25000 = args[start + 8]; }
     }
 }
-export class unnamed18_8 {
-    public messages: city_message[] = new Array(MAX_MESSAGES).fill(null);
-    public queue: number[] = new Array(20).fill(0);
-    public consecutive_message_delay: number = 0;
-    public next_message_sequence: number = 0;
-    public total_messages: number = 0;
-    public current_message_id: number = 0;
-    public population_shown: population_shown = null;
-    public message_count: number[] = new Array(MAX_MESSAGE_CATEGORIES).fill(0);
-    public message_delay: number[] = new Array(MAX_MESSAGE_CATEGORIES).fill(0);
-    public last_sound_time: time_millis[] = new Array(MESSAGE_CAT_RIOT_COLLAPSE + 1).fill(null);
-    public problem_count: number = 0;
-    public problem_index: number = 0;
-    public problem_last_click_time: time_millis = null;
-    public scroll_position: number = 0;
+// ADR-009: C 的 file-static struct data(28324B) 为 packed StructView；
+// messages[1000]/population_shown 为同一 backing 上的子视图，天然零初始化。
+class unnamed18_8 extends StructView {
+    declare public messages: city_message[];
+    declare public queue: number[];
+    declare public consecutive_message_delay: number;
+    declare public next_message_sequence: number;
+    declare public total_messages: number;
+    declare public current_message_id: number;
+    declare public population_shown: population_shown;
+    declare public message_count: number[];
+    declare public message_delay: number[];
+    declare public last_sound_time: number[];
+    declare public problem_count: number;
+    declare public problem_index: number;
+    declare public problem_last_click_time: number;
+    declare public scroll_position: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.messages = args[0]);
-        args.length >= 2 && (this.queue = args[1]);
-        args.length >= 3 && (this.consecutive_message_delay = args[2]);
-        args.length >= 4 && (this.next_message_sequence = args[3]);
-        args.length >= 5 && (this.total_messages = args[4]);
-        args.length >= 6 && (this.current_message_id = args[5]);
-        args.length >= 7 && (this.population_shown = args[6]);
-        args.length >= 8 && (this.message_count = args[7]);
-        args.length >= 9 && (this.message_delay = args[8]);
-        args.length >= 10 && (this.last_sound_time = args[9]);
-        args.length >= 11 && (this.problem_count = args[10]);
-        args.length >= 12 && (this.problem_index = args[11]);
-        args.length >= 13 && (this.problem_last_click_time = args[12]);
-        args.length >= 14 && (this.scroll_position = args[13]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(28324);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 28324);
+        this.defineScalars({
+            consecutive_message_delay: { offset: 28080, kind: 'i32' },
+            next_message_sequence: { offset: 28084, kind: 'i32' },
+            total_messages: { offset: 28088, kind: 'i32' },
+            current_message_id: { offset: 28092, kind: 'i32' },
+            problem_count: { offset: 28308, kind: 'i32' },
+            problem_index: { offset: 28312, kind: 'i32' },
+            problem_last_click_time: { offset: 28316, kind: 'u32' },
+            scroll_position: { offset: 28320, kind: 'i32' },
+        });
+        this.defineArrays({
+            queue: { offset: 28000, kind: 'i32', length: 20 },
+            message_count: { offset: 28132, kind: 'i32', length: 20 },
+            message_delay: { offset: 28212, kind: 'i32', length: 20 },
+            last_sound_time: { offset: 28292, kind: 'u32', length: 4 },
+        });
+        const messages: city_message[] = [];
+        for (let i: number = 0; i < MAX_MESSAGES; i++) {
+            messages.push(new city_message(store, base + i * 28));
+        }
+        this.messages = messages;
+        this.population_shown = new population_shown(store, base + 28096);
     }
 }
 let data: unnamed18_8 = new unnamed18_8();
@@ -317,7 +364,7 @@ function has_video(text_id: number) {
     if (!msg.video.text) {
         return 0;
     }
-    
+
     let video_file: string = encoding_to_utf8(msg.video.text, FILE_NAME_MAX) as string;
     return file_exists(video_file, MAY_BE_LOCALIZED);
 }
@@ -325,7 +372,7 @@ function enqueue_message(sequence: number) {
     for (let i: number = 0; i < MAX_QUEUE; i++) {
         if (!data.queue[i]) {
             data.queue[i] = sequence;
-            break
+            break;
         }
     }
 }
@@ -423,7 +470,7 @@ export function city_message_process_queue() {
         if (data.queue[i]) {
             sequence = data.queue[i];
             data.queue[i] = 0;
-            break
+            break;
         }
     }
     if (sequence == 0) {
@@ -436,7 +483,7 @@ export function city_message_process_queue() {
         }
         if (data.messages[i].sequence == sequence) {
             message_id = i;
-            break
+            break;
         }
     }
     if (message_id >= 0) {
@@ -513,7 +560,7 @@ export function city_message_get_advisor(message_type: city_message_type) {
         case MESSAGE_GODS_WRATHFUL:
             return MESSAGE_ADVISOR_RELIGION;
         default:
-            return MESSAGE_ADVISOR_NONE
+            return MESSAGE_ADVISOR_NONE;
     }
 }
 export function city_message_reset_category_count(category: message_category) {
@@ -533,36 +580,43 @@ export function city_message_decrease_delays() {
     }
 }
 export function city_message_mark_population_shown(population: number) {
+    let field: keyof population_shown;
     switch (population) {
         case 500:
-            data.population_shown.pop500 = 1;
-            return 1;
+            field = 'pop500';
+            break;
         case 1000:
-            data.population_shown.pop1000 = 1;
-            return 1;
+            field = 'pop1000';
+            break;
         case 2000:
-            data.population_shown.pop2000 = 1;
-            return 1;
+            field = 'pop2000';
+            break;
         case 3000:
-            data.population_shown.pop3000 = 1;
-            return 1;
+            field = 'pop3000';
+            break;
         case 5000:
-            data.population_shown.pop5000 = 1;
-            return 1;
+            field = 'pop5000';
+            break;
         case 10000:
-            data.population_shown.pop10000 = 1;
-            return 1;
+            field = 'pop10000';
+            break;
         case 15000:
-            data.population_shown.pop15000 = 1;
-            return 1;
+            field = 'pop15000';
+            break;
         case 20000:
-            data.population_shown.pop20000 = 1;
-            return 1;
+            field = 'pop20000';
+            break;
         case 25000:
-            data.population_shown.pop25000 = 1;
-            return 1;
-        default: return 0;
+            field = 'pop25000';
+            break;
+        default:
+            return 0;
     }
+    if (!data.population_shown[field]) {
+        data.population_shown[field] = 1;
+        return 1;
+    }
+    return 0;
 }
 export function city_message_get(message_id: number) {
     return data.messages[message_id];
