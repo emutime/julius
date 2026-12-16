@@ -1,4 +1,3 @@
-
 export const enum direction_type {
     DIR_0_TOP = 0,
     DIR_1_TOP_RIGHT = 1,
