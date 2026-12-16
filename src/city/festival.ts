@@ -1,11 +1,10 @@
-
 import { building_warehouses_remove_resource } from 'building/warehouse';
 import { festival_size } from 'city/constants';
 import { city_finance_process_sundry } from 'city/finance';
 import { city_message_post, city_message_type } from 'city/message';
 import { city_sentiment_change_happiness } from 'city/sentiment';
 import { resource_type } from 'game/resource';
-import { city_data_t } from './data_private';
+import { city_data } from './data_private';
 import FESTIVAL_NONE = festival_size.FESTIVAL_NONE;
 import FESTIVAL_SMALL = festival_size.FESTIVAL_SMALL;
 import FESTIVAL_LARGE = festival_size.FESTIVAL_LARGE;
@@ -13,7 +12,6 @@ import FESTIVAL_GRAND = festival_size.FESTIVAL_GRAND;
 import RESOURCE_WINE = resource_type.RESOURCE_WINE;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 import MESSAGE_SMALL_FESTIVAL = city_message_type.MESSAGE_SMALL_FESTIVAL;
 import MESSAGE_LARGE_FESTIVAL = city_message_type.MESSAGE_LARGE_FESTIVAL;
 import MESSAGE_GRAND_FESTIVAL = city_message_type.MESSAGE_GRAND_FESTIVAL;
@@ -79,26 +77,26 @@ function throw_party() {
         switch (city_data.festival.planned.size) {
             case FESTIVAL_SMALL:
                 city_sentiment_change_happiness(7);
-                break
+                break;
             case FESTIVAL_LARGE:
                 city_sentiment_change_happiness(9);
-                break
+                break;
             case FESTIVAL_GRAND:
                 city_sentiment_change_happiness(12);
-                break
+                break;
         }
     } else if (city_data.festival.second_festival_effect_months <= 0) {
         city_data.festival.second_festival_effect_months = 12;
         switch (city_data.festival.planned.size) {
             case FESTIVAL_SMALL:
                 city_sentiment_change_happiness(2);
-                break
+                break;
             case FESTIVAL_LARGE:
                 city_sentiment_change_happiness(3);
-                break
+                break;
             case FESTIVAL_GRAND:
                 city_sentiment_change_happiness(5);
-                break
+                break;
         }
     }
     city_data.festival.months_since_festival = 1;
@@ -106,13 +104,13 @@ function throw_party() {
     switch (city_data.festival.planned.size) {
         case FESTIVAL_SMALL:
             city_message_post(true, MESSAGE_SMALL_FESTIVAL, 0, 0);
-            break
+            break;
         case FESTIVAL_LARGE:
             city_message_post(true, MESSAGE_LARGE_FESTIVAL, 0, 0);
-            break
+            break;
         case FESTIVAL_GRAND:
             city_message_post(true, MESSAGE_GRAND_FESTIVAL, 0, 0);
-            break
+            break;
     }
     city_data.festival.planned.size = FESTIVAL_NONE;
     city_data.festival.planned.months_to_go = 0;
