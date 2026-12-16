@@ -1,6 +1,5 @@
 import { memcpy } from "../../ext/crt";
 
-;
 export class buffer {
     public data: ArrayBufferView = null;
     public size: number = 0;
@@ -74,8 +73,8 @@ export function buffer_write_i32(buf: buffer, value: number) {
 }
 export function buffer_write_raw(buf: buffer, value: ArrayBufferView, size: number) {
     if (check_size(buf, size)) {
-        memcpy(buf.data[buf.index], value, size);
-        buf.index += size
+        memcpy(new Uint8Array(buf.data.buffer, buf.data.byteOffset + buf.index, size), value, size);
+        buf.index += size;
     }
 }
 export function buffer_read_u8(buf: buffer) {
@@ -107,7 +106,7 @@ export function buffer_read_u32(buf: buffer) {
 }
 export function buffer_read_i8(buf: buffer) {
     if (check_size(buf, 1)) {
-        return buf.data[buf.index++] as number;
+        return ((buf.data[buf.index++] as number) << 24) >> 24;
     } else {
         return 0;
     }
@@ -137,12 +136,12 @@ export function buffer_read_raw(buf: buffer, value: ArrayBufferView, max_size: n
     if (size > max_size) {
         size = max_size;
     }
-    memcpy(value, buf.data[buf.index], size);
-    buf.index += size
+    memcpy(value, new Uint8Array(buf.data.buffer, buf.data.byteOffset + buf.index, size), size);
+    buf.index += size;
     return size;
 }
 export function buffer_skip(buf: buffer, size: number) {
-    buf.index += size
+    buf.index += size;
 }
 export function buffer_at_end(buf: buffer) {
     return buf.index >= buf.size;
