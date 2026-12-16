@@ -1,7 +1,7 @@
 ﻿id,wave,dir,ts_file,c_source,status,report,reviewer,date,notes
 1,W2,building,building/animation.ts,building/animation.c + building/animation.h,已对齐,RR-001,WorkBuddy,2026-12-12,行为等价通过；格式噪音已清理
 2,W2,building,building/barracks.ts,building/barracks.c + building/barracks.h,已对齐,RR-002,WorkBuddy,2026-12-16,"初审2处map_point出参未new(行为不等价)已修复;依赖ADR-004出参方案,定案变更需回改"
-3,W2,building,building/building.ts,building/building.c + building/building.h,已对齐,RR-003,WorkBuddy,2026-12-16,已按ADR-009改buffer-backed(127B packed/3个union共享offset/连续ArrayBuffer);tsc0错误;隔离运行时验证全过;见RR-003修订记录
+3,W2,building,building/building.ts,building/building.c + building/building.h,已对齐,RR-003,WorkBuddy,2026-12-16,已按ADR-009改buffer-backed(126B packed/3个union共享offset/连续ArrayBuffer);tsc0错误;布局勘误(evolve_text_id u8/data42B)见RR-003修订
 4,W2,building,building/building_state.ts,building/building_state.c + building/building_state.h,已对齐,RR-004,WorkBuddy,2026-12-16,存档格式252个buffer调用C/TS逐条一致(机械比对0差异);依赖building.ts内嵌struct实例化(RR-003待批量修);格式噪音已清理
 5,W2,building,building/clone.ts,building/clone.c + building/clone.h,已对齐,RR-005,WorkBuddy,2026-12-16,12项逻辑分支一致;未使用import TERRAIN_GATEHOUSE登记不删;依赖building.ts subtype实例化(RR-003);格式噪音已清理
 6,W2,building,building/construction.ts,building/construction.c + building/construction.h,已对齐,RR-006,WorkBuddy,2026-12-16,已按ADR-009改buffer-backed(reservoir_info12B/data80B共享内嵌map_tile);tsc0错误;函数体token仅多2个构造;运行时验证20项全过;连带改造见RR-006修订
@@ -10,7 +10,7 @@
 9,W2,building,building/construction_routed.ts,building/construction_routed.c + building/construction_routed.h,已对齐,RR-009,WorkBuddy,2026-12-16,行为等价通过；3处出参Ref符合ADR-004；清理首行空行
 10,W2,building,building/construction_warning.ts,building/construction_warning.c + building/construction_warning.h,已对齐,RR-010,WorkBuddy,2026-12-16,行为等价通过；空指针出参null符合ADR-004；清理首行空行与孤立分号；4个未使用import登记不删
 11,W2,building,building/count.ts,building/count.c + building/count.h,已对齐,RR-011,WorkBuddy,2026-12-16,按ADR-009改record(8B)/unnamed15_8(1048B)为buffer-backed；memset整块清零生效；函数体零差异；tsc0错误；隔离运行时验证14项全过
-12,W2,building,building/destruction.ts,building/destruction.c + building/destruction.h,未开始,,,,
+12,W2,building,building/destruction.ts,building/destruction.c + building/destruction.h,已对齐,RR-012,WorkBuddy,2026-12-16,行为等价通过(控制流38/38/调用69/69/x与y_tiles 36值一致)；清理双分号；2个未使用import登记不删；跨文件修正building布局见RR-003修订
 13,W2,building,building/dock.ts,building/dock.c + building/dock.h,未开始,,,,
 14,W2,building,building/figure.ts,building/figure.c + building/figure.h,未开始,,,,
 15,W2,building,building/government.ts,building/government.c + building/government.h,未开始,,,,
