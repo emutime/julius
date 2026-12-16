@@ -1,6 +1,6 @@
 # 架构决议（ADR）索引
 
-每条决议固定结构：**状态 / 背景 / 候选 / 结论 / 后果 / 复评触发条件**。
+每条决议必含：**状态 / 背景 / 结论 / 后果 / 复评触发条件**。「候选方案」仅在需要对比取舍时列出。
 
 状态取值：`已定` / `待决议` / `已废弃`。**只有「已定」的条目可以作为执行依据。**
 
@@ -11,8 +11,8 @@
 | [ADR-001](ADR-001-no-wasm.md) | 不采用 wasm，走纯 TypeScript | 已定 |
 | [ADR-002](ADR-002-stop-transpiler.md) | 停用自动翻译工具，改人工源码对齐 | 已定 |
 | [ADR-003](ADR-003-alignment-scope.md) | 对齐范围与判定标准（游戏逻辑 vs 平台层） | 已定 |
-| [ADR-004](ADR-004-reference-and-pointer.md) | 引用与指针在 TS 中的处理方式 | 待决议 |
-| [ADR-005](ADR-005-crt-api.md) | 依赖的 CRT API 如何适配 | 待决议 |
+| [ADR-004](ADR-004-reference-and-pointer.md) | 引用与指针在 TS 中的处理方式 | 已定 |
+| [ADR-005](ADR-005-crt-api.md) | 依赖的 CRT API 如何适配 | 已定 |
 | [ADR-006](ADR-006-h5-canvas-first.md) | 先用 H5 + Canvas 跑通主循环 | 已定 |
 | [ADR-007](ADR-007-wechat-port-milestone.md) | 微信小游戏作为独立移植目标 | 已定 |
 | [ADR-008](ADR-008-c3-assets.md) | 原版 C3 素材来源与合规 | 待决议 |
