@@ -6,7 +6,7 @@ import { buffer, buffer_read_i32, buffer_write_i32 } from 'core/buffer';
 import { figure, figure_get } from 'figure/figure';
 import { figure_state } from 'figure/type';
 import { resource_type } from 'game/resource';
-import { memset } from '../../ext/crt';
+import { memset, StructView, BACKING } from '../../ext/crt';
 
 import BUILDING_AMPHITHEATER = building_type.BUILDING_AMPHITHEATER;
 import BUILDING_THEATER = building_type.BUILDING_THEATER;
@@ -79,20 +79,53 @@ import RESOURCE_FURNITURE = resource_type.RESOURCE_FURNITURE;
 import RESOURCE_POTTERY = resource_type.RESOURCE_POTTERY;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import FIGURE_STATE_ALIVE = figure_state.FIGURE_STATE_ALIVE;
-export class record {
-    public active: number = 0;
-    public total: number = 0;
+// ADR-009: struct record { int active; int total; } = 8B packed, little-endian。
+export class record extends StructView {
+    declare active: number;
+    declare total: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.active = args[0]);
-        args.length >= 2 && (this.total = args[1]);
+        if (args.length >= 1 && typeof args[0] !== 'number') {
+            // 共享 backing 构造：(buffer, byteOffset)
+            super(args[0], args[1] ?? 0, 8);
+            this.defineScalars({
+                active: { offset: 0, kind: 'i32' },
+                total: { offset: 4, kind: 'i32' },
+            });
+            return;
+        }
+        super(new ArrayBuffer(8), 0, 8);
+        this.defineScalars({
+            active: { offset: 0, kind: 'i32' },
+            total: { offset: 4, kind: 'i32' },
+        });
+        if (args.length >= 1) { this.active = args[0]; }
+        if (args.length >= 2) { this.total = args[1]; }
     }
 }
-export class unnamed15_8 {
-    public buildings: record[] = new Array(BUILDING_TYPE_MAX).fill(null);
-    public industry: record[] = new Array(RESOURCE_MAX).fill(null);
+// ADR-009: static struct { struct record buildings[BUILDING_TYPE_MAX]; struct record industry[RESOURCE_MAX]; } data;
+// packed = 8 * (115 + 16) = 1048B；buildings/industry 为同一连续 backing 上的视图。
+const RECORD_SIZE: number = 8;
+const COUNT_DATA_SIZE: number = RECORD_SIZE * (BUILDING_TYPE_MAX + RESOURCE_MAX);
+export class unnamed15_8 extends StructView {
+    public buildings: record[];
+    public industry: record[];
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.buildings = args[0]);
-        args.length >= 2 && (this.industry = args[1]);
+        super(new ArrayBuffer(COUNT_DATA_SIZE), 0, COUNT_DATA_SIZE);
+        const backing = (this as any)[BACKING];
+        const store: ArrayBufferLike = backing.view.buffer;
+        const base: number = backing.view.byteOffset;
+        const buildings: record[] = [];
+        for (let i: number = 0; i < BUILDING_TYPE_MAX; i++) {
+            buildings.push(new record(store, base + i * RECORD_SIZE));
+        }
+        const industry: record[] = [];
+        for (let i: number = 0; i < RESOURCE_MAX; i++) {
+            industry.push(new record(store, base + (BUILDING_TYPE_MAX + i) * RECORD_SIZE));
+        }
+        this.buildings = buildings;
+        this.industry = industry;
+        if (args.length >= 1) { this.buildings = args[0]; }
+        if (args.length >= 2) { this.industry = args[1]; }
     }
 }
 let data: unnamed15_8 = new unnamed15_8();
