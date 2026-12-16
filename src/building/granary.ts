@@ -15,12 +15,12 @@ import { map_point, map_point_store_result } from 'map/point';
 import { map_routing_update_land } from 'map/routing_terrain';
 import { scenario_property_rome_supplies_wheat } from 'scenario/property';
 import { sound_effect, sound_effect_play } from 'sound/effect';
-import { Ref } from '../../ext/crt';
+import { Ref, StructView } from '../../ext/crt';
 export const INFINITE = 10000;
 export const CURSE_LOADS = 16;
 import BUILDING_GRANARY = building_type.BUILDING_GRANARY;
 import BUILDING_WAREHOUSE = building_type.BUILDING_WAREHOUSE;
-import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;;
+import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 export const enum granary_task {
     GRANARY_TASK_NONE = -1,
     GRANARY_TASK_GETTING = 0
@@ -40,20 +40,38 @@ import BUILDING_STORAGE_STATE_NOT_ACCEPTING = building_storage_state.BUILDING_ST
 import BUILDING_STORAGE_STATE_GETTING = building_storage_state.BUILDING_STORAGE_STATE_GETTING;
 import MESSAGE_FIRE = city_message_type.MESSAGE_FIRE;
 import SOUND_EFFECT_EXPLOSION = sound_effect.SOUND_EFFECT_EXPLOSION;
-export class unnamed20_8 {
-    public building_ids: number[] = new Array(MAX_GRANARIES).fill(0);
-    public num_items: number = 0;
-    public total_storage_wheat: number = 0;
-    public total_storage_vegetables: number = 0;
-    public total_storage_fruit: number = 0;
-    public total_storage_meat: number = 0;
+// ADR-009: static struct { int building_ids[MAX_GRANARIES]; int num_items; int total_storage_wheat;
+// int total_storage_vegetables; int total_storage_fruit; int total_storage_meat; } = 420B packed。
+const GRANARY_DATA_SIZE: number = MAX_GRANARIES * 4 + 5 * 4;
+export class unnamed20_8 extends StructView {
+    declare building_ids: number[];
+    declare num_items: number;
+    declare total_storage_wheat: number;
+    declare total_storage_vegetables: number;
+    declare total_storage_fruit: number;
+    declare total_storage_meat: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.building_ids = args[0]);
-        args.length >= 2 && (this.num_items = args[1]);
-        args.length >= 3 && (this.total_storage_wheat = args[2]);
-        args.length >= 4 && (this.total_storage_vegetables = args[3]);
-        args.length >= 5 && (this.total_storage_fruit = args[4]);
-        args.length >= 6 && (this.total_storage_meat = args[5]);
+        super(new ArrayBuffer(GRANARY_DATA_SIZE), 0, GRANARY_DATA_SIZE);
+        this.defineArrays({
+            building_ids: { offset: 0, kind: 'i32', length: MAX_GRANARIES },
+        });
+        this.defineScalars({
+            num_items: { offset: 400, kind: 'i32' },
+            total_storage_wheat: { offset: 404, kind: 'i32' },
+            total_storage_vegetables: { offset: 408, kind: 'i32' },
+            total_storage_fruit: { offset: 412, kind: 'i32' },
+            total_storage_meat: { offset: 416, kind: 'i32' },
+        });
+        if (args.length >= 1 && Array.isArray(args[0])) {
+            for (let i: number = 0; i < MAX_GRANARIES; i++) {
+                this.building_ids[i] = args[0][i] ?? 0;
+            }
+        }
+        if (args.length >= 2) { this.num_items = args[1]; }
+        if (args.length >= 3) { this.total_storage_wheat = args[2]; }
+        if (args.length >= 4) { this.total_storage_vegetables = args[3]; }
+        if (args.length >= 5) { this.total_storage_fruit = args[4]; }
+        if (args.length >= 6) { this.total_storage_meat = args[5]; }
     }
 }
 let non_getting_granaries: unnamed20_8 = new unnamed20_8();
