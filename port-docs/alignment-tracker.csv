@@ -22,7 +22,7 @@
 21,W2,building,building/industry.ts,building/industry.c + building/industry.h,已对齐,RR-021,WorkBuddy,2026-12-16,行为等价通过(13函数控制流67/67/调用45→46仅Math.trunc/数字差异2处0→null哨兵)；复核ADR-010整数除法正确；清理L19双分号
 22,W2,building,building/list.ts,building/list.c + building/list.h,已对齐,RR-022,WorkBuddy,2026-12-16,行为等价通过(14函数函数体控制流16/16调用25/25数值13/13一致)；按ADR-009改静态嵌套结构为12016B共享buffer布局；隔离验证28项全过
 23,W2,building,building/maintenance.ts,building/maintenance.c + building/maintenance.h,已对齐,RR-023,WorkBuddy,2026-12-16,行为等价通过(7函数控制流91/91/调用102→110为8个Ref/数字差异+8个0-1个1)；清理L39双分号；GRID_SIZE未使用import登记不删
-24,W2,building,building/market.ts,building/market.c + building/market.h,未开始,,,,
+24,W2,building,building/market.ts,building/market.c + building/market.h,已对齐,RR-024,WorkBuddy,2026-12-16,行为等价通过(5函数控制流78/78/调用18→22仅4处局部数组实例化/数字29:29)；resource_data按ADR-009改12B StructView并修复未初始化resources数组；清理原L11双分号；RESOURCE_MAX未使用import登记不删
 25,W2,building,building/menu.ts,building/menu.c + building/menu.h,未开始,,,,
 26,W2,building,building/model.ts,building/model.c + building/model.h,未开始,,,,
 27,W2,building,building/properties.ts,building/properties.c + building/properties.h,未开始,,,,
