@@ -8,10 +8,9 @@ import { formation, formation_get, MAX_FORMATIONS } from 'figure/formation';
 import { formation_legions_kill_in_distant_battle, formation_legions_return_from_distant_battle } from 'figure/formation_legion';
 import { resource_type } from 'game/resource';
 import { scenario_distant_battle_enemy_travel_months, scenario_distant_battle_roman_travel_months } from 'scenario/distant_battle';
-import { city_data_t } from './data_private';
+import { city_data } from './data_private';
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 import MESSAGE_DISTANT_BATTLE_LOST_NO_TROOPS = city_message_type.MESSAGE_DISTANT_BATTLE_LOST_NO_TROOPS;
 import MESSAGE_DISTANT_BATTLE_LOST_TOO_LATE = city_message_type.MESSAGE_DISTANT_BATTLE_LOST_TOO_LATE;
 import MESSAGE_DISTANT_BATTLE_LOST_TOO_WEAK = city_message_type.MESSAGE_DISTANT_BATTLE_LOST_TOO_WEAK;
@@ -48,7 +47,7 @@ export function city_military_update_totals() {
         let m: formation = formation_get(i);
         if (m.in_use && m.is_legion) {
             city_data.military.total_legions++;
-            city_data.military.total_soldiers += m.num_figures
+            city_data.military.total_soldiers += m.num_figures;
             if (m.empire_service && m.num_figures > 0) {
                 city_data.military.empire_service_legions++;
             }
@@ -128,7 +127,7 @@ function update_time_traveled() {
     if (city_data.distant_battle.roman_months_to_travel_forth >= 1) {
         if (roman_travel_months - city_data.distant_battle.roman_months_traveled >
             enemy_travel_months - city_data.distant_battle.enemy_months_traveled) {
-            city_data.distant_battle.roman_months_to_travel_forth -= 2
+            city_data.distant_battle.roman_months_to_travel_forth -= 2;
         } else {
             city_data.distant_battle.roman_months_to_travel_forth--;
         }
