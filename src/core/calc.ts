@@ -1,4 +1,3 @@
-
 import { direction_type } from 'core/direction';
 import DIR_0_TOP = direction_type.DIR_0_TOP;
 import DIR_1_TOP_RIGHT = direction_type.DIR_1_TOP_RIGHT;
@@ -9,7 +8,6 @@ import DIR_5_BOTTOM_LEFT = direction_type.DIR_5_BOTTOM_LEFT;
 import DIR_6_LEFT = direction_type.DIR_6_LEFT;
 import DIR_7_TOP_LEFT = direction_type.DIR_7_TOP_LEFT;
 import DIR_8_NONE = direction_type.DIR_8_NONE;
-;
 export function calc_adjust_with_percentage(value: number, percentage: number) {
     return Math.trunc(percentage * value / 100);
 }
