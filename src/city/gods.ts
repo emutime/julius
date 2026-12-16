@@ -1,12 +1,12 @@
 export const MAX_GODS = 5;
-export const TIE = 10;
+const TIE: number = 10;
 import { building_count_total } from 'building/count';
 import { building_granary_bless, building_granary_warehouse_curse } from 'building/granary';
 import { building_bless_farms, building_curse_farms } from 'building/industry';
 import { building_type } from 'building/type';
 import { god_type } from 'city/constants';
 import { city_culture_coverage_religion } from 'city/culture';
-import { city_data_t, god_status } from 'city/data_private';
+import { city_data, god_status } from './data_private';
 import { city_health_change } from 'city/health';
 import { city_message_post, city_message_type } from 'city/message';
 import { city_sentiment_change_happiness, city_sentiment_set_max_happiness, city_sentiment_update } from 'city/sentiment';
@@ -37,7 +37,6 @@ import GOD_NEPTUNE = god_type.GOD_NEPTUNE;
 import GOD_MERCURY = god_type.GOD_MERCURY;
 import GOD_MARS = god_type.GOD_MARS;
 import GOD_VENUS = god_type.GOD_VENUS;
-export let city_data: city_data_t = new city_data_t();
 import MESSAGE_WRATH_OF_CERES = city_message_type.MESSAGE_WRATH_OF_CERES;
 import MESSAGE_WRATH_OF_NEPTUNE_NO_SEA_TRADE = city_message_type.MESSAGE_WRATH_OF_NEPTUNE_NO_SEA_TRADE;
 import MESSAGE_WRATH_OF_MERCURY = city_message_type.MESSAGE_WRATH_OF_MERCURY;
@@ -80,23 +79,23 @@ function perform_blessing(god: god_type) {
         case GOD_CERES:
             city_message_post(true, MESSAGE_BLESSING_FROM_CERES, 0, 0);
             building_bless_farms();
-            break
+            break;
         case GOD_NEPTUNE:
             city_message_post(true, MESSAGE_BLESSING_FROM_NEPTUNE, 0, 0);
             city_data.religion.neptune_double_trade_active = 1;
-            break
+            break;
         case GOD_MERCURY:
             city_message_post(true, MESSAGE_BLESSING_FROM_MERCURY, 0, 0);
             building_granary_bless();
-            break
+            break;
         case GOD_MARS:
             city_message_post(true, MESSAGE_BLESSING_FROM_MARS, 0, 0);
             city_data.religion.mars_spirit_power = 10;
-            break
+            break;
         case GOD_VENUS:
             city_message_post(true, MESSAGE_BLESSING_FROM_VENUS, 0, 0);
             city_sentiment_change_happiness(25);
-            break
+            break;
     }
 }
 function perform_small_curse(god: god_type) {
@@ -104,30 +103,30 @@ function perform_small_curse(god: god_type) {
         case GOD_CERES:
             city_message_post(true, MESSAGE_CERES_IS_UPSET, 0, 0);
             building_curse_farms(0);
-            break
+            break;
         case GOD_NEPTUNE:
             city_message_post(true, MESSAGE_NEPTUNE_IS_UPSET, 0, 0);
             figure_sink_all_ships();
             city_data.religion.neptune_sank_ships = 1;
-            break
+            break;
         case GOD_MERCURY:
             city_message_post(true, MESSAGE_MERCURY_IS_UPSET, 0, 0);
             building_granary_warehouse_curse(0);
-            break
+            break;
         case GOD_MARS:
             if (scenario_invasion_start_from_mars()) {
                 city_message_post(true, MESSAGE_MARS_IS_UPSET, 0, 0);
             } else {
                 city_message_post(true, MESSAGE_WRATH_OF_MARS_NO_MILITARY, 0, 0);
             }
-            break
+            break;
         case GOD_VENUS:
             city_message_post(true, MESSAGE_VENUS_IS_UPSET, 0, 0);
             city_sentiment_set_max_happiness(50);
             city_sentiment_change_happiness(-5);
             city_health_change(-10);
             city_sentiment_update();
-            break
+            break;
     }
 }
 function perform_large_curse(god: god_type) {
@@ -135,7 +134,7 @@ function perform_large_curse(god: god_type) {
         case GOD_CERES:
             city_message_post(true, MESSAGE_WRATH_OF_CERES, 0, 0);
             building_curse_farms(1);
-            break
+            break;
         case GOD_NEPTUNE:
             if (city_data.trade.num_sea_routes <= 0) {
                 city_message_post(true, MESSAGE_WRATH_OF_NEPTUNE_NO_SEA_TRADE, 0, 0);
@@ -146,11 +145,11 @@ function perform_large_curse(god: god_type) {
                 city_data.religion.neptune_sank_ships = 1;
                 city_trade_start_sea_trade_problems(80);
             }
-            break
+            break;
         case GOD_MERCURY:
             city_message_post(true, MESSAGE_WRATH_OF_MERCURY, 0, 0);
             building_granary_warehouse_curse(1);
-            break
+            break;
         case GOD_MARS:
             if (formation_legion_curse()) {
                 city_message_post(true, MESSAGE_WRATH_OF_MARS, 0, 0);
@@ -158,7 +157,7 @@ function perform_large_curse(god: god_type) {
             } else {
                 city_message_post(true, MESSAGE_WRATH_OF_MARS_NO_MILITARY, 0, 0);
             }
-            break
+            break;
         case GOD_VENUS:
             city_message_post(true, MESSAGE_WRATH_OF_VENUS, 0, 0);
             city_sentiment_set_max_happiness(40);
@@ -172,7 +171,7 @@ function perform_large_curse(god: god_type) {
             }
             city_data.religion.venus_curse_active = 1;
             city_sentiment_update();
-            break
+            break;
     }
     return 1;
 }
@@ -203,11 +202,11 @@ function update_god_moods() {
             god.wrath_bolts = 0;
         } else if (god.happiness < 40) {
             if (god.happiness >= 20) {
-                god.wrath_bolts += 1
+                god.wrath_bolts += 1;
             } else if (god.happiness >= 10) {
-                god.wrath_bolts += 2
+                god.wrath_bolts += 2;
             } else {
-                god.wrath_bolts += 5
+                god.wrath_bolts += 5;
             }
         }
         if (god.wrath_bolts > 50) {
@@ -236,7 +235,7 @@ function update_god_moods() {
         } else if (god.wrath_bolts >= 20 && !god.small_curse_done && god.months_since_festival > 3) {
             god.small_curse_done = 1;
             god.wrath_bolts = 0;
-            god.happiness += 12
+            god.happiness += 12;
             perform_small_curse(god_id);
         } else if (god.wrath_bolts >= 50 && god.months_since_festival > 3) {
             if (scenario_campaign_rank() < 4 && !scenario_is_custom()) {
@@ -244,7 +243,7 @@ function update_god_moods() {
                 return;
             }
             god.wrath_bolts = 0;
-            god.happiness += 30
+            god.happiness += 30;
             if (!perform_large_curse(god_id)) {
                 return;
             }
@@ -281,23 +280,23 @@ export function city_gods_calculate_moods(update_moods: number) {
             case GOD_CERES:
                 num_temples = building_count_total(BUILDING_SMALL_TEMPLE_CERES)
                     + building_count_total(BUILDING_LARGE_TEMPLE_CERES);
-                break
+                break;
             case GOD_NEPTUNE:
                 num_temples = building_count_total(BUILDING_SMALL_TEMPLE_NEPTUNE)
                     + building_count_total(BUILDING_LARGE_TEMPLE_NEPTUNE);
-                break
+                break;
             case GOD_MERCURY:
                 num_temples = building_count_total(BUILDING_SMALL_TEMPLE_MERCURY)
                     + building_count_total(BUILDING_LARGE_TEMPLE_MERCURY);
-                break
+                break;
             case GOD_MARS:
                 num_temples = building_count_total(BUILDING_SMALL_TEMPLE_MARS)
                     + building_count_total(BUILDING_LARGE_TEMPLE_MARS);
-                break
+                break;
             case GOD_VENUS:
                 num_temples = building_count_total(BUILDING_SMALL_TEMPLE_VENUS)
                     + building_count_total(BUILDING_LARGE_TEMPLE_VENUS);
-                break
+                break;
         }
         if (num_temples == max_temples) {
             max_god = TIE;
@@ -317,17 +316,17 @@ export function city_gods_calculate_moods(update_moods: number) {
         if (festival_penalty > 40) {
             festival_penalty = 40;
         }
-        city_data.religion.gods[i].target_happiness += 12 - festival_penalty
+        city_data.religion.gods[i].target_happiness += 12 - festival_penalty;
     }
     if (max_god < 4) {
         if (city_data.religion.gods[max_god].target_happiness >= 50) {
             city_data.religion.gods[max_god].target_happiness = 100;
         } else {
-            city_data.religion.gods[max_god].target_happiness += 50
+            city_data.religion.gods[max_god].target_happiness += 50;
         }
     }
     if (min_god < 4) {
-        city_data.religion.gods[min_god].target_happiness -= 25
+        city_data.religion.gods[min_god].target_happiness -= 25;
     }
     let min_happiness: number;
     if (city_data.population.population < 100) {
