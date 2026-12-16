@@ -1,11 +1,9 @@
-
 import { resource_type } from 'game/resource';
 import { GRID, map_grid_offset } from 'map/grid';
 import { map_tile } from 'map/point';
-import { city_data_t } from './data_private';
+import { city_data } from './data_private';
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 import GRID_SIZE = GRID.GRID_SIZE;
 export function city_map_entry_point() {
     return city_data.map.entry_point;
@@ -61,7 +59,7 @@ export function city_map_add_to_largest_road_networks(network_id: number, size: 
             }
             city_data.map.largest_road_networks[n].id = network_id;
             city_data.map.largest_road_networks[n].size = size;
-            break
+            break;
         }
     }
 }
