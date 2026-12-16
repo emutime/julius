@@ -11,7 +11,7 @@
 
 | 里程碑 | 状态 | 当前要点 |
 |---|---|---|
-| M0 游戏逻辑源码级对齐 | 进行中 | 台账 317 文件，已对齐 15、需返工 0；ADR-009/010 按文件批次推进 |
+| M0 游戏逻辑源码级对齐 | 进行中 | 台账 317 文件，已对齐 15、需返工 0；ADR-010 已批量回改 85 个台账文件（另 16 个非台账文件）待复核 |
 | M1 H5 + Canvas 主循环 | 阻塞 | 构建链路已搭（esbuild）；完整主循环被既有翻译缺陷阻塞，见「下一步」 |
 | M2 H5 完整玩法闭环 | 未开始 | — |
 | M3 微信小游戏移植 | 未开始 | — |
@@ -42,7 +42,7 @@
 ## 下一步
 
 1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 文件继续审核（当前 id=16 `granary.ts`）。注意：有 7 项虽标 `未开始` 但已被 RR-006 连带改造（台账 notes 标注），正式审核时需先确认其现状。遇 ADR-004/009 已定义的结构性问题，按 ADR-009 手法就地修复并复审。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)。
-2. 推广 ADR-009 批量修复：后续 struct/union 文件按 building.ts 的范式改造（基础设施在 `ext/crt/struct.ts`）。
+2. 推广 ADR-009 批量修复：后续 struct/union 文件按 building.ts 的范式改造（基础设施在 `ext/crt/struct.ts`）。ADR-010 整数除法已批量回改 85 个台账文件（notes 标注）及 16 个非台账 `graphics/input/sound` 文件；`tsc` 0 错误，正式审核时按同名 C 复核。
 3. M1 完整主循环的阻塞项（需决议）：翻译产物存在循环依赖导致的运行时错误（`new translation_string` 时类尚未定义）、`export type` 被当值导入；缺 C3 素材（ADR-008）与平台层实现。M1 构建链路（esbuild + type-only 剥离插件）已在 `m1/` 搭好，但 smoke 无法加载完整依赖图。
 
 ## 恢复上下文
