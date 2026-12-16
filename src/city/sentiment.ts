@@ -2,14 +2,14 @@ import { building, building_get, MAX_BUILDINGS } from 'building/building';
 import { model_get_house } from 'building/model';
 import { building_state } from 'building/type';
 import { low_mood_cause } from 'city/constants';
-import { city_data_t } from 'city/data_private';
+import { city_data } from './data_private';
 import { city_message_post, city_message_type } from 'city/message';
 import { city_population_check_consistency } from 'city/population';
 import { calc_bound, calc_percentage } from 'core/calc';
 import { config_get, config_key } from 'core/config';
 import { difficulty_sentiment } from 'game/difficulty';
 import { resource_type } from 'game/resource';
-import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;;
+import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 import LOW_MOOD_CAUSE_NONE = low_mood_cause.LOW_MOOD_CAUSE_NONE;
 import LOW_MOOD_CAUSE_NO_FOOD = low_mood_cause.LOW_MOOD_CAUSE_NO_FOOD;
 import LOW_MOOD_CAUSE_NO_JOBS = low_mood_cause.LOW_MOOD_CAUSE_NO_JOBS;
@@ -18,7 +18,6 @@ import LOW_MOOD_CAUSE_LOW_WAGES = low_mood_cause.LOW_MOOD_CAUSE_LOW_WAGES;
 import LOW_MOOD_CAUSE_MANY_TENTS = low_mood_cause.LOW_MOOD_CAUSE_MANY_TENTS;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 import MESSAGE_PEOPLE_DISGRUNTLED = city_message_type.MESSAGE_PEOPLE_DISGRUNTLED;
 import MESSAGE_PEOPLE_UNHAPPY = city_message_type.MESSAGE_PEOPLE_UNHAPPY;
 import MESSAGE_PEOPLE_ANGRY = city_message_type.MESSAGE_PEOPLE_ANGRY;
@@ -162,11 +161,11 @@ export function city_sentiment_update() {
     for (let i: number = 1; i < MAX_BUILDINGS; i++) {
         let b: building = building_get(i);
         if (b.state != BUILDING_STATE_IN_USE || !b.house_size) {
-            continue
+            continue;
         }
         if (!b.house_population) {
             b.sentiment.house_happiness = 10 + default_sentiment;
-            continue
+            continue;
         }
         if (city_data.population.population < 300) {
             sentiment_contribution_employment = 0;
@@ -174,11 +173,11 @@ export function city_sentiment_update() {
             sentiment_contribution_wages = 0;
             b.sentiment.house_happiness = default_sentiment;
             if (city_data.population.population < 200) {
-                b.sentiment.house_happiness += 10
+                b.sentiment.house_happiness += 10;
             } else if (default_sentiment < 50 && config_get(CONFIG_GP_FIX_IMMIGRATION_BUG)) {
-                b.sentiment.house_happiness += 50 - default_sentiment
+                b.sentiment.house_happiness += 50 - default_sentiment;
             }
-            continue
+            continue;
         }
         houses_calculated++;
         let sentiment_contribution_food: number = 0;
@@ -186,30 +185,30 @@ export function city_sentiment_update() {
         if (!model_get_house(b.subtype.house_level).food_types) {
             b.house_days_without_food = 0;
             sentiment_contribution_tents = sentiment_penalty_tents;
-            total_sentiment_penalty_tents += sentiment_penalty_tents
+            total_sentiment_penalty_tents += sentiment_penalty_tents;
         } else {
             houses_needing_food++;
             if (b.data.house.num_foods >= 2) {
                 sentiment_contribution_food = 2;
-                total_sentiment_contribution_food += 2
+                total_sentiment_contribution_food += 2;
                 b.house_days_without_food = 0;
             } else if (b.data.house.num_foods >= 1) {
                 sentiment_contribution_food = 1;
-                total_sentiment_contribution_food += 1
+                total_sentiment_contribution_food += 1;
                 b.house_days_without_food = 0;
             } else {
                 if (b.house_days_without_food < 3) {
                     b.house_days_without_food++;
                 }
                 sentiment_contribution_food = -b.house_days_without_food;
-                total_sentiment_contribution_food -= b.house_days_without_food
+                total_sentiment_contribution_food -= b.house_days_without_food;
             }
         }
-        b.sentiment.house_happiness += sentiment_contribution_taxes
-        b.sentiment.house_happiness += sentiment_contribution_wages
-        b.sentiment.house_happiness += sentiment_contribution_employment
-        b.sentiment.house_happiness += sentiment_contribution_food
-        b.sentiment.house_happiness += sentiment_contribution_tents
+        b.sentiment.house_happiness += sentiment_contribution_taxes;
+        b.sentiment.house_happiness += sentiment_contribution_wages;
+        b.sentiment.house_happiness += sentiment_contribution_employment;
+        b.sentiment.house_happiness += sentiment_contribution_food;
+        b.sentiment.house_happiness += sentiment_contribution_tents;
         b.sentiment.house_happiness = calc_bound(b.sentiment.house_happiness, 0, 100);
     }
     let sentiment_contribution_food: number = 0;
@@ -226,7 +225,7 @@ export function city_sentiment_update() {
         let b: building = building_get(i);
         if (b.state == BUILDING_STATE_IN_USE && b.house_size && b.house_population) {
             total_houses++;
-            total_sentiment += b.sentiment.house_happiness
+            total_sentiment += b.sentiment.house_happiness;
         }
     }
     if (total_houses) {
