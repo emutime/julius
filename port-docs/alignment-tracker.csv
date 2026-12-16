@@ -1,5 +1,5 @@
 ﻿id,wave,dir,ts_file,c_source,status,report,reviewer,date,notes
-1,W2,building,building/animation.ts,building/animation.c + building/animation.h,已对齐,RR-001,WorkBuddy,2026-12-12,行为等价通过；仅格式噪音（首行空行/孤立分号），不阻断
+1,W2,building,building/animation.ts,building/animation.c + building/animation.h,已对齐,RR-001,WorkBuddy,2026-12-12,行为等价通过；格式噪音已清理
 2,W2,building,building/barracks.ts,building/barracks.c + building/barracks.h,未开始,,,,
 3,W2,building,building/building.ts,building/building.c + building/building.h,未开始,,,,
 4,W2,building,building/building_state.ts,building/building_state.c + building/building_state.h,未开始,,,,

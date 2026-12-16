@@ -1,4 +1,3 @@
-
 import { building } from 'building/building';
 import { building_is_workshop } from 'building/industry';
 import { model_get_building } from 'building/model';
@@ -24,7 +23,6 @@ import BUILDING_IRON_MINE = building_type.BUILDING_IRON_MINE;
 import BUILDING_TIMBER_YARD = building_type.BUILDING_TIMBER_YARD;
 import BUILDING_CLAY_PIT = building_type.BUILDING_CLAY_PIT;
 import BUILDING_WINE_WORKSHOP = building_type.BUILDING_WINE_WORKSHOP;
-;
 export function building_animation_offset(b: building, image_id: number, grid_offset: number) {
     if (b.type == BUILDING_FOUNTAIN && (b.num_workers <= 0 || !b.has_water_access)) {
         return 0;
