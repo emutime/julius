@@ -1,4 +1,3 @@
-
 import { building, building_is_house } from 'building/building';
 import { building_type } from 'building/type';
 import { buffer, buffer_read_i16, buffer_read_i32, buffer_read_i8, buffer_read_u16, buffer_read_u8, buffer_skip, buffer_write_i16, buffer_write_i32, buffer_write_i8, buffer_write_u16, buffer_write_u8 } from 'core/buffer';
@@ -9,7 +8,6 @@ import BUILDING_SHIPYARD = building_type.BUILDING_SHIPYARD;
 import BUILDING_DOCK = building_type.BUILDING_DOCK;
 import BUILDING_WHARF = building_type.BUILDING_WHARF;
 import BUILDING_NATIVE_CROPS = building_type.BUILDING_NATIVE_CROPS;
-;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import INVENTORY_MAX = inventory_type.INVENTORY_MAX;
 function is_industry_type(b: building) {
