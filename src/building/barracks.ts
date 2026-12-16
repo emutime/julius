@@ -19,7 +19,7 @@ import { map_has_road_access } from 'map/road_access';
 import BUILDING_TOWER = building_type.BUILDING_TOWER;
 import BUILDING_MILITARY_ACADEMY = building_type.BUILDING_MILITARY_ACADEMY;
 import BUILDING_BARRACKS = building_type.BUILDING_BARRACKS;
-import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;;
+import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 import RESOURCE_WEAPONS = resource_type.RESOURCE_WEAPONS;
 import DIR_0_TOP = direction_type.DIR_0_TOP;
 import FIGURE_ACTION_81_SOLDIER_GOING_TO_FORT = figure_action.FIGURE_ACTION_81_SOLDIER_GOING_TO_FORT;
@@ -113,7 +113,7 @@ export function building_barracks_create_soldier(barracks: building, x: number, 
         }
         let academy_id: number = get_closest_military_academy(building_get(m.building_id));
         if (academy_id) {
-            let road: map_point;
+            let road: map_point = new map_point(0, 0);
             let academy: building = building_get(academy_id);
             if (map_has_road_access(academy.x, academy.y, academy.size, road)) {
                 f.action_state = FIGURE_ACTION_85_SOLDIER_GOING_TO_MILITARY_ACADEMY;
@@ -148,7 +148,7 @@ export function building_barracks_create_tower_sentry(barracks: building, x: num
     }
     let f: figure = figure_create(FIGURE_TOWER_SENTRY, x, y, DIR_0_TOP);
     f.action_state = FIGURE_ACTION_174_TOWER_SENTRY_GOING_TO_TOWER;
-    let road: map_point;
+    let road: map_point = new map_point(0, 0);
     if (map_has_road_access(tower.x, tower.y, tower.size, road)) {
         f.destination_x = road.x;
         f.destination_y = road.y;
