@@ -59,7 +59,7 @@
 58,W2,city,city/warning.ts,city/warning.c + city/warning.h,已对齐,RR-058,WorkBuddy,2026-12-17,行为等价通过(7函数控制流16/16/调用18/18/数字12/11)；warning按ADR-009改StructView(108B)5槽共享540B backing并修复稀疏数组；new_warning人工核对一致；隔离验证22项全过
 59,W1,core,core/backtrace.ts,core/backtrace.c + core/backtrace.h,已对齐,RR-059,WorkBuddy,2026-12-17,行为等价通过(1函数控制流0/0/调用0/0/数字0/0)；对应C条件编译#else空实现分支(JS运行时无execinfo)；删首行空行；隔离验证2项全过
 60,W1,core,core/buffer.ts,core/buffer.c + core/buffer.h,已对齐,RR-060,WorkBuddy,2026-12-17,行为等价通过(20函数控制流37/37/调用35/37 Uint8Array2/数字54/61)；修复write_raw/read_raw的memcpy对number无操作与read_i8符号扩展；buffer为TS自有辅助类按ADR-009排除；删孤立分号补1处分号；隔离验证45项全过
-61,W1,core,core/calc.ts,core/calc.c + core/calc.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
+61,W1,core,core/calc.ts,core/calc.c + core/calc.h,已对齐,RR-061,WorkBuddy,2026-12-17,行为等价通过(9函数控制流175/175/调用67/69 Math.trunc2/数字55/55)；复核ADR-010两处Math.trunc负值截断；删首行空行与孤立分号；隔离验证98项全过
 62,W1,core,core/config.ts,core/config.c + core/config.h,未开始,,,,
 63,W1,core,core/dir.ts,core/dir.c + core/dir.h,未开始,,,,
 64,W1,core,core/direction.ts,core/direction.h,未开始,,,,
