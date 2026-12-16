@@ -56,11 +56,11 @@ let ini_string_keys: string[] = [
     "ui_language_dir"
 ];
 let values: number[] = new Array(CONFIG_MAX_ENTRIES).fill(0);
-let string_values: Uint8Array[] = new Array(CONFIG_STRING_MAX_ENTRIES);
+let string_values: Uint8Array[] = Array.from({ length: CONFIG_STRING_MAX_ENTRIES }, () => new Uint8Array(CONFIG_STRING_VALUE_MAX));
 let default_values: number[] = new Array(CONFIG_MAX_ENTRIES).fill(0);
 default_values[CONFIG_SCREEN_DISPLAY_SCALE] = 100;
 default_values[CONFIG_SCREEN_CURSOR_SCALE] = 100;
-let default_string_values: Uint8Array[] = new Array(CONFIG_STRING_MAX_ENTRIES);
+let default_string_values: Uint8Array[] = Array.from({ length: CONFIG_STRING_MAX_ENTRIES }, () => new Uint8Array(CONFIG_STRING_VALUE_MAX));
 export function config_get(key: config_key) {
     return values[key];
 }
@@ -110,7 +110,7 @@ export function config_load() {
             let valueStr: string = line.substring(equalsIndex + 1);
             for (let i: number = 0; i < CONFIG_MAX_ENTRIES; i++) {
                 if (ini_keys[i] == key) {
-                    let value: number = parseInt(valueStr);
+                    let value: number = parseInt(valueStr, 10) || 0;
                     log_info("Config key", ini_keys[i], value);
                     values[i] = value;
                     break;
@@ -120,9 +120,7 @@ export function config_load() {
                 if (ini_string_keys[i] == key) {
                     log_info("Config key", ini_string_keys[i], 0);
                     log_info("Config value", valueStr, 0);
-                    // strncpy equivalent
-                    let encoder = new TextEncoder();
-                    string_values[i] = encoder.encode(valueStr.substring(0, CONFIG_STRING_VALUE_MAX - 1));
+                    strncpy(string_values[i], valueStr, CONFIG_STRING_VALUE_MAX - 1);
                     break;
                 }
             }
