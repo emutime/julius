@@ -1,5 +1,3 @@
-
-;
 import { building_count_industry_total } from 'building/count';
 import { resource_trade_status } from 'city/constants';
 import { empire_city_count_wine_sources, empire_city_generate_trader } from 'empire/city';
@@ -9,14 +7,13 @@ import RESOURCE_MIN = resource_type.RESOURCE_MIN;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
 import TRADE_STATUS_IMPORT = resource_trade_status.TRADE_STATUS_IMPORT;
-import { city_data_t } from './data_private';
-export let city_data: city_data_t = new city_data_t();
+import { city_data } from './data_private';
 export function city_trade_update() {
     city_data.trade.num_sea_routes = 0;
     city_data.trade.num_land_routes = 0;
     city_data.resource.wine_types_available = building_count_industry_total(RESOURCE_WINE) > 0 ? 1 : 0;
     if (city_data.resource.trade_status[RESOURCE_WINE] == TRADE_STATUS_IMPORT) {
-        city_data.resource.wine_types_available += empire_city_count_wine_sources()
+        city_data.resource.wine_types_available += empire_city_count_wine_sources();
     }
     if (city_data.trade.land_trade_problem_duration > 0) {
         city_data.trade.land_trade_problem_duration--;
