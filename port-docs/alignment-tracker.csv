@@ -13,7 +13,7 @@
 12,W2,building,building/destruction.ts,building/destruction.c + building/destruction.h,已对齐,RR-012,WorkBuddy,2026-12-16,行为等价通过(控制流38/38/调用69/69/x与y_tiles 36值一致)；清理双分号；2个未使用import登记不删；跨文件修正building布局见RR-003修订
 13,W2,building,building/dock.ts,building/dock.c + building/dock.h,已对齐,RR-013,WorkBuddy,2026-12-16,行为等价通过(控制流62/62/调用29/29/常量一致)；出参map_point对象引用符合ADR-004；清理L13双分号
 14,W2,building,building/figure.ts,building/figure.c + building/figure.h,已对齐,RR-014,WorkBuddy,2026-12-16,行为等价通过(46函数控制流447/447/调用/数值/常量逐函数一致)；补齐32处map_point与1处Ref实例化；清理首行空行与双分号；2个未使用别名登记不删
-15,W2,building,building/government.ts,building/government.c + building/government.h,未开始,,,,
+15,W2,building,building/government.ts,building/government.c + building/government.h,已对齐,RR-015,WorkBuddy,2026-12-16,行为等价通过(控制流22/22/调用13/14仅多Math.trunc/常量数值一致)；按ADR-010修复整数除法；清理L9双分号
 16,W2,building,building/granary.ts,building/granary.c + building/granary.h,未开始,,,,
 17,W2,building,building/house.ts,building/house.c + building/house.h,未开始,,,,
 18,W2,building,building/house_evolution.ts,building/house_evolution.c + building/house_evolution.h,未开始,,,,

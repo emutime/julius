@@ -6,7 +6,7 @@ import BUILDING_SENATE_1_UNUSED = building_type.BUILDING_SENATE_1_UNUSED;
 import BUILDING_SENATE = building_type.BUILDING_SENATE;
 import BUILDING_FORUM = building_type.BUILDING_FORUM;
 import BUILDING_FORUM_2_UNUSED = building_type.BUILDING_FORUM_2_UNUSED;
-import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;;
+import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 export function building_government_distribute_treasury() {
     let units: number = 5 * building_count_active(BUILDING_SENATE_1_UNUSED) +
         1 * building_count_active(BUILDING_FORUM) +
@@ -16,7 +16,7 @@ export function building_government_distribute_treasury() {
     let remainder: number;
     let treasury: number = city_finance_treasury();
     if (treasury > 0 && units > 0) {
-        amount_per_unit = treasury / units;
+        amount_per_unit = Math.trunc(treasury / units);
         remainder = treasury - units * amount_per_unit;
     } else {
         amount_per_unit = 0;

@@ -17,6 +17,7 @@
 | [ADR-007](ADR-007-wechat-port-milestone.md) | 微信小游戏作为独立移植目标 | 已定 |
 | [ADR-008](ADR-008-c3-assets.md) | 原版 C3 素材来源与合规 | 待决议 |
 | [ADR-009](ADR-009-buffer-backed-struct-union.md) | struct/union 的内存表示与 memset/memcpy 修复手法 | 已定 |
+| [ADR-010](ADR-010-c-integer-division-trunc.md) | C 整数除法的截断语义 | 已定 |
 
 ## 决议维护规则
 
