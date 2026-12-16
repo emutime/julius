@@ -16,7 +16,7 @@
 15,W2,building,building/government.ts,building/government.c + building/government.h,已对齐,RR-015,WorkBuddy,2026-12-16,行为等价通过(控制流22/22/调用13/14仅多Math.trunc/常量数值一致)；按ADR-010修复整数除法；清理L9双分号
 16,W2,building,building/granary.ts,building/granary.c + building/granary.h,已对齐,RR-016,WorkBuddy,2026-12-16,行为等价通过(控制流146/146/调用69/72仅多构造与2处Math.trunc/常量数值一致)；按ADR-009改unnamed20_8(420B)；清理L23双分号；隔离验证5项全过
 17,W2,building,building/house.ts,building/house.c + building/house.h,已对齐,RR-017,WorkBuddy,2026-12-16,行为等价通过(19函数控制流82/82/调用117/143仅多8trunc+8Array+8fill+2Ref/数值常量一致)；3结构按ADR-009改造；补8处未初始化数组；清理L28双分号；隔离验证11项全过
-18,W2,building,building/house_evolution.ts,building/house_evolution.c + building/house_evolution.h,未开始,,,,
+18,W2,building,building/house_evolution.ts,building/house_evolution.c + building/house_evolution.h,已对齐,RR-018,WorkBuddy,2026-12-16,行为等价通过(29函数控制流335/335/调用132/136仅多4Ref/数值常量一致)；清理L38双分号；5个未使用import登记不删
 19,W2,building,building/house_population.ts,building/house_population.c + building/house_population.h,未开始,,,,
 20,W2,building,building/house_service.ts,building/house_service.c + building/house_service.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 21,W2,building,building/industry.ts,building/industry.c + building/industry.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
