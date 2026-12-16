@@ -45,7 +45,7 @@
 44,W2,city,city/labor.ts,city/labor.c + city/labor.h,已对齐,RR-044,WorkBuddy,2026-12-16,行为等价通过(25函数控制流132/132/调用118 vs 124多6(2 Math.trunc+2x Array/fill)/数字105/105)；修复8个LABOR_CATEGORY别名错位；start_building_id保留C static改模块级；city_data改共享导入data_private；labor_category_data(20B)/unnamed43_8(8B)按ADR-009改StructView；ADR-010复核2处整数除法；2个未使用import登记不删；隔离验证55项全过
 45,W2,city,city/map.ts,city/map.c + city/map.h,已对齐,RR-045,WorkBuddy,2026-12-16,行为等价通过(12函数控制流16/16/调用11/11/数字12/12)；city_data改共享导入data_private；清理首行空行与break分号；3个未使用import登记不删；getter共享map_tile视图与根DataView偏移(11568/11580/11592/11604、network@11616+8i)验证通过；隔离验证21项全过
 46,W2,city,city/message.ts,city/message.c + city/message.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
-47,W2,city,city/migration.ts,city/migration.c + city/migration.h,未开始,,,,
+47,W2,city,city/migration.ts,city/migration.c + city/migration.h,已对齐,RR-047,WorkBuddy,2026-12-16,行为等价通过(11函数控制流52/52/调用35/35/数字53 vs 52(-1 true))；city_data改共享导入data_private；清理首行空行与缺失分号；无整数除法；2个未使用import登记不删；隔离验证28项全过
 48,W2,city,city/military.ts,city/military.c + city/military.h,未开始,,,,
 49,W2,city,city/mission.ts,city/mission.c + city/mission.h,未开始,,,,
 50,W2,city,city/population.ts,city/population.c + city/population.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
