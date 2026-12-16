@@ -11,7 +11,7 @@
 10,W2,building,building/construction_warning.ts,building/construction_warning.c + building/construction_warning.h,已对齐,RR-010,WorkBuddy,2026-12-16,行为等价通过；空指针出参null符合ADR-004；清理首行空行与孤立分号；4个未使用import登记不删
 11,W2,building,building/count.ts,building/count.c + building/count.h,已对齐,RR-011,WorkBuddy,2026-12-16,按ADR-009改record(8B)/unnamed15_8(1048B)为buffer-backed；memset整块清零生效；函数体零差异；tsc0错误；隔离运行时验证14项全过
 12,W2,building,building/destruction.ts,building/destruction.c + building/destruction.h,已对齐,RR-012,WorkBuddy,2026-12-16,行为等价通过(控制流38/38/调用69/69/x与y_tiles 36值一致)；清理双分号；2个未使用import登记不删；跨文件修正building布局见RR-003修订
-13,W2,building,building/dock.ts,building/dock.c + building/dock.h,未开始,,,,
+13,W2,building,building/dock.ts,building/dock.c + building/dock.h,已对齐,RR-013,WorkBuddy,2026-12-16,行为等价通过(控制流62/62/调用29/29/常量一致)；出参map_point对象引用符合ADR-004；清理L13双分号
 14,W2,building,building/figure.ts,building/figure.c + building/figure.h,未开始,,,,
 15,W2,building,building/government.ts,building/government.c + building/government.h,未开始,,,,
 16,W2,building,building/granary.ts,building/granary.c + building/granary.h,未开始,,,,
