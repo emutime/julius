@@ -5,7 +5,7 @@
 4,W2,building,building/building_state.ts,building/building_state.c + building/building_state.h,已对齐,RR-004,WorkBuddy,2026-12-16,存档格式252个buffer调用C/TS逐条一致(机械比对0差异);依赖building.ts内嵌struct实例化(RR-003待批量修);格式噪音已清理
 5,W2,building,building/clone.ts,building/clone.c + building/clone.h,已对齐,RR-005,WorkBuddy,2026-12-16,12项逻辑分支一致;未使用import TERRAIN_GATEHOUSE登记不删;依赖building.ts subtype实例化(RR-003);格式噪音已清理
 6,W2,building,building/construction.ts,building/construction.c + building/construction.h,已对齐,RR-006,WorkBuddy,2026-12-16,已按ADR-009改buffer-backed(reservoir_info12B/data80B共享内嵌map_tile);tsc0错误;函数体token仅多2个构造;运行时验证20项全过;连带改造见RR-006修订
-7,W2,building,building/construction_building.ts,building/construction_building.c + building/construction_building.h,未开始,,,,
+7,W2,building,building/construction_building.ts,building/construction_building.c + building/construction_building.h,已对齐,RR-007,WorkBuddy,2026-12-16,逐函数token一致(仅多3个出参Ref);94处image_group/109 case标签/192处实参一致;无struct定义无需ADR-009改造;清理孤立分号;RESOURCE_MAX登记不删
 8,W2,building,building/construction_clear.ts,building/construction_clear.c + building/construction_clear.h,未开始,,,,
 9,W2,building,building/construction_routed.ts,building/construction_routed.c + building/construction_routed.h,未开始,,,,
 10,W2,building,building/construction_warning.ts,building/construction_warning.c + building/construction_warning.h,未开始,,,,
