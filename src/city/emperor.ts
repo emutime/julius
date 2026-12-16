@@ -1,4 +1,4 @@
-
+import { StructView } from '../../ext/crt';
 export const enum gift {
     GIFT_MODEST = 0,
     GIFT_GENEROUS = 1,
@@ -10,15 +10,25 @@ import GIFT_GENEROUS = gift.GIFT_GENEROUS;
 import GIFT_LAVISH = gift.GIFT_LAVISH;
 
 
-export class emperor_gift {
-    public id: number = 0;
-    public cost: number = 0;
+// ADR-009: emperor_gift { int id; int cost; } = 8B packed。
+export class emperor_gift extends StructView {
+    declare public id: number;
+    declare public cost: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.id = args[0]);
-        args.length >= 2 && (this.cost = args[1]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(8);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, 8);
+        this.defineScalars({
+            id: { offset: 0, kind: 'i32' },
+            cost: { offset: 4, kind: 'i32' },
+        });
+        const start: number = shared ? 2 : 0;
+        if (args.length >= start + 1) { this.id = args[start]; }
+        if (args.length >= start + 2) { this.cost = args[start + 1]; }
     }
 };
-import { city_data_t } from 'city/data_private';
+import { city_data } from './data_private';
 import { city_finance_calculate_totals, city_finance_process_donation } from 'city/finance';
 import { city_message_post, city_message_type } from 'city/message';
 import { city_ratings_change_favor, city_ratings_limit_favor, city_ratings_reduce_prosperity_after_bailout } from 'city/ratings';
@@ -31,7 +41,6 @@ import { scenario_invasion_start_from_caesar } from 'scenario/invasion';
 import { scenario_is_custom, scenario_property_player_rank, scenario_rescue_loan, scenario_starting_favor, scenario_starting_personal_savings } from 'scenario/property';
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
 import RESOURCE_MAX_FOOD = resource_type.RESOURCE_MAX_FOOD;
-export let city_data: city_data_t = new city_data_t();
 import MESSAGE_CITY_IN_DEBT = city_message_type.MESSAGE_CITY_IN_DEBT;
 import MESSAGE_CITY_IN_DEBT_AGAIN = city_message_type.MESSAGE_CITY_IN_DEBT_AGAIN;
 import MESSAGE_CITY_STILL_IN_DEBT = city_message_type.MESSAGE_CITY_STILL_IN_DEBT;
@@ -41,7 +50,7 @@ import MESSAGE_CAESAR_ARMY_RETREAT = city_message_type.MESSAGE_CAESAR_ARMY_RETRE
 import MESSAGE_CAESAR_RESPECT_1 = city_message_type.MESSAGE_CAESAR_RESPECT_1;
 import MESSAGE_CAESAR_RESPECT_2 = city_message_type.MESSAGE_CAESAR_RESPECT_2;
 import MESSAGE_CAESAR_RESPECT_3 = city_message_type.MESSAGE_CAESAR_RESPECT_3;
-export let SALARY_FOR_RANK: number[] = [0, 2, 5, 8, 12, 20, 30, 40, 60, 80, 100];
+const SALARY_FOR_RANK: number[] = [0, 2, 5, 8, 12, 20, 30, 40, 60, 80, 100];
 export function city_emperor_init_scenario(rank: number) {
     city_data.ratings.favor = scenario_starting_favor();
     city_data.emperor.personal_savings = scenario_starting_personal_savings();
@@ -192,7 +201,7 @@ export function city_emperor_set_gift_size(size: number) {
 export function city_emperor_selected_gift_size() {
     return city_data.emperor.selected_gift_size;
 }
-export function city_emperor_get_gift(size: number) {
+export function city_emperor_get_gift(size: number): emperor_gift {
     return city_data.emperor.gifts[size];
 }
 export function city_emperor_can_send_gift(size: number) {
