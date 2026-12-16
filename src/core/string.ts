@@ -108,6 +108,7 @@ export function string_to_int(str: PtrBuffer) {
     }
     let result: number = 0;
     while (num_chars) {
+        num_chars--;
         result += multipliers[num_chars] * (ptr.get() - charCode0);
         ptr.inc();
     }
