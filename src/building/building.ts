@@ -65,11 +65,11 @@ import BUILDING_STATE_DELETED_BY_GAME = building_state.BUILDING_STATE_DELETED_BY
 import BUILDING_STATE_DELETED_BY_PLAYER = building_state.BUILDING_STATE_DELETED_BY_PLAYER;;
 // ADR-009: struct/union 以共享 backing buffer + 类型化 get/set 表示。
 // 布局: packed（不含 padding）、little-endian，偏移对照 building.h。
-const BUILDING_SIZE: number = 127;
+const BUILDING_SIZE: number = 126;
 const SUBTYPE_OFFSET: number = 16;
 const DATA_OFFSET: number = 72;
-const DATA_SIZE: number = 43;
-const SENTIMENT_OFFSET: number = 125;
+const DATA_SIZE: number = 42;
+const SENTIMENT_OFFSET: number = 124;
 
 // union subtype: 6 个 short 共享 2 字节，偏移均为 0。
 class subtype extends StructView {
@@ -217,7 +217,7 @@ class house extends StructView {
     declare devolve_delay: number;
     declare evolve_text_id: number;
     public constructor(buffer: ArrayBufferLike, byteOffset: number) {
-        super(buffer, byteOffset, 43);
+        super(buffer, byteOffset, 42);
         this.defineScalars({
             theater: { offset: 16, kind: 'u8' },
             amphitheater_actor: { offset: 17, kind: 'u8' },
@@ -244,7 +244,7 @@ class house extends StructView {
             health: { offset: 38, kind: 'u8' },
             num_gods: { offset: 39, kind: 'u8' },
             devolve_delay: { offset: 40, kind: 'u8' },
-            evolve_text_id: { offset: 41, kind: 'i16' },
+            evolve_text_id: { offset: 41, kind: 'u8' },
         });
         this.defineArrays({
             inventory: { offset: 0, kind: 'i16', length: 8 },
@@ -391,14 +391,14 @@ export class building extends StructView {
             house_figure_generation_delay: { offset: 68, kind: 'u8' },
             house_tax_coverage: { offset: 69, kind: 'u8' },
             formation_id: { offset: 70, kind: 'i16' },
-            tax_income_or_storage: { offset: 115, kind: 'i32' },
-            house_days_without_food: { offset: 119, kind: 'u8' },
-            ruin_has_plague: { offset: 120, kind: 'u8' },
-            desirability: { offset: 121, kind: 'i8' },
-            is_deleted: { offset: 122, kind: 'u8' },
-            is_adjacent_to_water: { offset: 123, kind: 'u8' },
-            storage_id: { offset: 124, kind: 'u8' },
-            show_on_problem_overlay: { offset: 126, kind: 'u8' },
+            tax_income_or_storage: { offset: 114, kind: 'i32' },
+            house_days_without_food: { offset: 118, kind: 'u8' },
+            ruin_has_plague: { offset: 119, kind: 'u8' },
+            desirability: { offset: 120, kind: 'i8' },
+            is_deleted: { offset: 121, kind: 'u8' },
+            is_adjacent_to_water: { offset: 122, kind: 'u8' },
+            storage_id: { offset: 123, kind: 'u8' },
+            show_on_problem_overlay: { offset: 125, kind: 'u8' },
         });
         this.subtype = new subtype(store, base + SUBTYPE_OFFSET);
         this.data = new data(store, base + DATA_OFFSET);
