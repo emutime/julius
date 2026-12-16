@@ -49,28 +49,28 @@ import GROUP_FIGURE_FORT_STANDARD_POLE = group_terrain.GROUP_FIGURE_FORT_STANDAR
 import FORMATION_COLUMN = formation_type.FORMATION_COLUMN;
 import FORMATION_AT_REST = formation_type.FORMATION_AT_REST;
 let ALTERNATIVE_POINTS: map_point[] = [
-    { x: -1, y: -6 },
-    { x: 0, y: -1 }, { x: 1, y: -1 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }, { x: -1, y: 1 }, { x: -1, y: 0 }, { x: -1, y: -1 },
-    { x: 0, y: -2 }, { x: 1, y: -2 }, { x: 2, y: -2 }, { x: 2, y: -1 }, { x: 2, y: 0 }, { x: 2, y: 1 }, { x: 2, y: 2 }, { x: 1, y: 2 },
-    { x: 0, y: 2 }, { x: -1, y: 2 }, { x: -2, y: 2 }, { x: -2, y: 1 }, { x: -2, y: 0 }, { x: -2, y: -1 }, { x: -2, y: -2 }, { x: -1, y: -2 },
-    { x: 0, y: -3 }, { x: 1, y: -3 }, { x: 2, y: -3 }, { x: 3, y: -3 }, { x: 3, y: -2 }, { x: 3, y: -1 }, { x: 3, y: 0 }, { x: 3, y: 1 },
-    { x: 3, y: 2 }, { x: 3, y: 3 }, { x: 2, y: 3 }, { x: 1, y: 3 }, { x: 0, y: 3 }, { x: -1, y: 3 }, { x: -2, y: 3 }, { x: -3, y: 3 },
-    { x: -3, y: 2 }, { x: -3, y: 1 }, { x: -3, y: 0 }, { x: -3, y: -1 }, { x: -3, y: -2 }, { x: -3, y: -3 }, { x: -2, y: -3 }, { x: -1, y: -3 },
-    { x: 0, y: -4 }, { x: 1, y: -4 }, { x: 2, y: -4 }, { x: 3, y: -4 }, { x: 4, y: -4 }, { x: 4, y: -3 }, { x: 4, y: -2 }, { x: 4, y: -1 },
-    { x: 4, y: 0 }, { x: 4, y: 1 }, { x: 4, y: 2 }, { x: 4, y: 3 }, { x: 4, y: 4 }, { x: 3, y: 4 }, { x: 2, y: 4 }, { x: 1, y: 4 },
-    { x: 0, y: 4 }, { x: -1, y: 4 }, { x: -2, y: 4 }, { x: -3, y: 4 }, { x: -4, y: 4 }, { x: -4, y: 3 }, { x: -4, y: 2 }, { x: -4, y: 1 },
-    { x: -4, y: 0 }, { x: -4, y: -1 }, { x: -4, y: -2 }, { x: -4, y: -3 }, { x: -4, y: -4 }, { x: -3, y: -4 }, { x: -2, y: -4 }, { x: -1, y: -4 },
-    { x: 0, y: -5 }, { x: 1, y: -5 }, { x: 2, y: -5 }, { x: 3, y: -5 }, { x: 4, y: -5 }, { x: 5, y: -5 }, { x: 5, y: -4 }, { x: 5, y: -3 },
-    { x: 5, y: -2 }, { x: 5, y: -1 }, { x: 5, y: 0 }, { x: 5, y: 1 }, { x: 5, y: 2 }, { x: 5, y: 3 }, { x: 5, y: 4 }, { x: 5, y: 5 },
-    { x: 4, y: 5 }, { x: 3, y: 5 }, { x: 2, y: 5 }, { x: 1, y: 5 }, { x: 0, y: 5 }, { x: -1, y: 5 }, { x: -2, y: 5 }, { x: -3, y: 5 },
-    { x: -4, y: 5 }, { x: -5, y: 5 }, { x: -5, y: 4 }, { x: -5, y: 3 }, { x: -5, y: 2 }, { x: -5, y: 1 }, { x: -5, y: 0 }, { x: -5, y: -1 },
-    { x: -5, y: -2 }, { x: -5, y: -3 }, { x: -5, y: -4 }, { x: -5, y: -5 }, { x: -4, y: -5 }, { x: -3, y: -5 }, { x: -2, y: -5 }, { x: -1, y: -5 },
-    { x: 0, y: -6 }, { x: 1, y: -6 }, { x: 2, y: -6 }, { x: 3, y: -6 }, { x: 4, y: -6 }, { x: 5, y: -6 }, { x: 6, y: -6 }, { x: 6, y: -5 },
-    { x: 6, y: -4 }, { x: 6, y: -3 }, { x: 6, y: -2 }, { x: 6, y: -1 }, { x: 6, y: 0 }, { x: 6, y: 1 }, { x: 6, y: 2 }, { x: 6, y: 3 },
-    { x: 6, y: 4 }, { x: 6, y: 5 }, { x: 6, y: 6 }, { x: 5, y: 6 }, { x: 4, y: 6 }, { x: 3, y: 6 }, { x: 2, y: 6 }, { x: 1, y: 6 },
-    { x: 0, y: 6 }, { x: -1, y: 6 }, { x: -2, y: 6 }, { x: -3, y: 6 }, { x: -4, y: 6 }, { x: -5, y: 6 }, { x: -6, y: 6 }, { x: -6, y: 5 },
-    { x: -6, y: 4 }, { x: -6, y: 3 }, { x: -6, y: 2 }, { x: -6, y: 1 }, { x: -6, y: 0 }, { x: -6, y: -1 }, { x: -6, y: -2 }, { x: -6, y: -3 },
-    { x: -6, y: -4 }, { x: -6, y: -5 }, { x: -6, y: -6 }, { x: -5, y: -6 }, { x: -4, y: -6 }, { x: -3, y: -6 }, { x: -2, y: -6 }, { x: -1, y: -6 },
+    new map_point(-1, -6),
+    new map_point(0, -1), new map_point(1, -1), new map_point(1, 0), new map_point(1, 1), new map_point(0, 1), new map_point(-1, 1), new map_point(-1, 0), new map_point(-1, -1),
+    new map_point(0, -2), new map_point(1, -2), new map_point(2, -2), new map_point(2, -1), new map_point(2, 0), new map_point(2, 1), new map_point(2, 2), new map_point(1, 2),
+    new map_point(0, 2), new map_point(-1, 2), new map_point(-2, 2), new map_point(-2, 1), new map_point(-2, 0), new map_point(-2, -1), new map_point(-2, -2), new map_point(-1, -2),
+    new map_point(0, -3), new map_point(1, -3), new map_point(2, -3), new map_point(3, -3), new map_point(3, -2), new map_point(3, -1), new map_point(3, 0), new map_point(3, 1),
+    new map_point(3, 2), new map_point(3, 3), new map_point(2, 3), new map_point(1, 3), new map_point(0, 3), new map_point(-1, 3), new map_point(-2, 3), new map_point(-3, 3),
+    new map_point(-3, 2), new map_point(-3, 1), new map_point(-3, 0), new map_point(-3, -1), new map_point(-3, -2), new map_point(-3, -3), new map_point(-2, -3), new map_point(-1, -3),
+    new map_point(0, -4), new map_point(1, -4), new map_point(2, -4), new map_point(3, -4), new map_point(4, -4), new map_point(4, -3), new map_point(4, -2), new map_point(4, -1),
+    new map_point(4, 0), new map_point(4, 1), new map_point(4, 2), new map_point(4, 3), new map_point(4, 4), new map_point(3, 4), new map_point(2, 4), new map_point(1, 4),
+    new map_point(0, 4), new map_point(-1, 4), new map_point(-2, 4), new map_point(-3, 4), new map_point(-4, 4), new map_point(-4, 3), new map_point(-4, 2), new map_point(-4, 1),
+    new map_point(-4, 0), new map_point(-4, -1), new map_point(-4, -2), new map_point(-4, -3), new map_point(-4, -4), new map_point(-3, -4), new map_point(-2, -4), new map_point(-1, -4),
+    new map_point(0, -5), new map_point(1, -5), new map_point(2, -5), new map_point(3, -5), new map_point(4, -5), new map_point(5, -5), new map_point(5, -4), new map_point(5, -3),
+    new map_point(5, -2), new map_point(5, -1), new map_point(5, 0), new map_point(5, 1), new map_point(5, 2), new map_point(5, 3), new map_point(5, 4), new map_point(5, 5),
+    new map_point(4, 5), new map_point(3, 5), new map_point(2, 5), new map_point(1, 5), new map_point(0, 5), new map_point(-1, 5), new map_point(-2, 5), new map_point(-3, 5),
+    new map_point(-4, 5), new map_point(-5, 5), new map_point(-5, 4), new map_point(-5, 3), new map_point(-5, 2), new map_point(-5, 1), new map_point(-5, 0), new map_point(-5, -1),
+    new map_point(-5, -2), new map_point(-5, -3), new map_point(-5, -4), new map_point(-5, -5), new map_point(-4, -5), new map_point(-3, -5), new map_point(-2, -5), new map_point(-1, -5),
+    new map_point(0, -6), new map_point(1, -6), new map_point(2, -6), new map_point(3, -6), new map_point(4, -6), new map_point(5, -6), new map_point(6, -6), new map_point(6, -5),
+    new map_point(6, -4), new map_point(6, -3), new map_point(6, -2), new map_point(6, -1), new map_point(6, 0), new map_point(6, 1), new map_point(6, 2), new map_point(6, 3),
+    new map_point(6, 4), new map_point(6, 5), new map_point(6, 6), new map_point(5, 6), new map_point(4, 6), new map_point(3, 6), new map_point(2, 6), new map_point(1, 6),
+    new map_point(0, 6), new map_point(-1, 6), new map_point(-2, 6), new map_point(-3, 6), new map_point(-4, 6), new map_point(-5, 6), new map_point(-6, 6), new map_point(-6, 5),
+    new map_point(-6, 4), new map_point(-6, 3), new map_point(-6, 2), new map_point(-6, 1), new map_point(-6, 0), new map_point(-6, -1), new map_point(-6, -2), new map_point(-6, -3),
+    new map_point(-6, -4), new map_point(-6, -5), new map_point(-6, -6), new map_point(-5, -6), new map_point(-4, -6), new map_point(-3, -6), new map_point(-2, -6), new map_point(-1, -6),
 ];
 export function figure_military_standard_action(f: figure) {
     let m: formation = formation_get(f.formation_id);
@@ -110,7 +110,7 @@ export function figure_military_standard_action(f: figure) {
     }
 }
 function javelin_launch_missile(f: figure) {
-    let tile: map_point = { x: -1, y: -1 };
+    let tile: map_point = new map_point(-1, -1);
     f.wait_ticks_missile++;
     if (f.wait_ticks_missile > figure_properties_for_type(f.type).missile_delay) {
         f.wait_ticks_missile = 0;

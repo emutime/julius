@@ -42,8 +42,8 @@ let CLOUD_SPEED: number[] = [
     1, 2, 1, 3, 2, 1, 3, 2, 1, 1, 2, 1, 2, 1, 3, 1
 ];
 let CLOUD_DIRECTION: map_point[] = [
-    { x: 0, y: -6 }, { x: -2, y: -5 }, { x: -4, y: -4 }, { x: -5, y: -2 }, { x: -6, y: 0 }, { x: -5, y: -2 }, { x: -4, y: -4 }, { x: -2, y: -5 },
-    { x: 0, y: -6 }, { x: -2, y: -5 }, { x: -4, y: -4 }, { x: -5, y: -2 }, { x: -6, y: 0 }, { x: -5, y: -2 }, { x: -4, y: -4 }, { x: -2, y: -5 }
+    new map_point(0, -6), new map_point(-2, -5), new map_point(-4, -4), new map_point(-5, -2), new map_point(-6, 0), new map_point(-5, -2), new map_point(-4, -4), new map_point(-2, -5),
+    new map_point(0, -6), new map_point(-2, -5), new map_point(-4, -4), new map_point(-5, -2), new map_point(-6, 0), new map_point(-5, -2), new map_point(-4, -4), new map_point(-2, -5)
 ];
 let CLOUD_IMAGE_OFFSETS: number[] = [
     0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2,

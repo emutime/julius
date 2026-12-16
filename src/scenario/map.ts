@@ -20,25 +20,25 @@ export function scenario_map_init_entry_exit() {
     }
 }
 export function scenario_map_entry() {
-    let point: map_point = { x: scenario.entry_point.x, y: scenario.entry_point.y };
+    let point: map_point = new map_point(scenario.entry_point.x, scenario.entry_point.y);
     return point;
 }
 export function scenario_map_exit() {
-    let point: map_point = { x: scenario.exit_point.x, y: scenario.exit_point.y };
+    let point: map_point = new map_point(scenario.exit_point.x, scenario.exit_point.y);
     return point;
 }
 export function scenario_map_has_river_entry() {
     return scenario.river_entry_point.x != -1 && scenario.river_entry_point.y != -1;
 }
 export function scenario_map_river_entry() {
-    let point: map_point = { x: scenario.river_entry_point.x, y: scenario.river_entry_point.y };
+    let point: map_point = new map_point(scenario.river_entry_point.x, scenario.river_entry_point.y);
     return point;
 }
 export function scenario_map_has_river_exit() {
     return scenario.river_exit_point.x != -1 && scenario.river_exit_point.y != -1;
 }
 export function scenario_map_river_exit() {
-    let point: map_point = { x: scenario.river_exit_point.x, y: scenario.river_exit_point.y };
+    let point: map_point = new map_point(scenario.river_exit_point.x, scenario.river_exit_point.y);
     return point;
 }
 export function scenario_map_foreach_herd_point(callback: (x: number, y: number) => void) {

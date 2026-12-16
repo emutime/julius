@@ -97,7 +97,7 @@ function enemy_initial(f: figure, m: formation) {
     if (f.type == FIGURE_ENEMY43_SPEAR || f.type == FIGURE_ENEMY46_CAMEL ||
         f.type == FIGURE_ENEMY51_SPEAR || f.type == FIGURE_ENEMY52_MOUNTED_ARCHER) {
         f.wait_ticks_missile++;
-        let tile: map_point = { x: 0, y: 0 };
+        let tile: map_point = new map_point(0, 0);
         if (f.wait_ticks_missile > figure_properties_for_type(f.type).missile_delay) {
             f.wait_ticks_missile = 0;
             if (figure_combat_get_missile_target_for_enemy(f, 10, city_figures_soldiers() < 4, tile)) {

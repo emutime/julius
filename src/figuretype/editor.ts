@@ -52,7 +52,7 @@ export function figure_editor_flag_action(f: figure) {
     figure_image_increase_offset(f, 16);
     f.image_id = image_group(GROUP_FIGURE_MAP_FLAG_FLAGS) + f.image_offset / 2;
     map_figure_delete(f);
-    let point: map_point = { x: 0, y: 0 };
+    let point: map_point = new map_point(0, 0);
     let id: number = f.resource_id;
     let image_base: number = image_group(GROUP_FIGURE_MAP_FLAG_ICONS);
     if (id == MAP_FLAG_EARTHQUAKE) {

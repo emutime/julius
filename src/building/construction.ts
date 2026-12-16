@@ -37,7 +37,7 @@ import { map_routing_update_land } from 'map/routing_terrain';
 import { map_terrain_add, map_terrain_all_tiles_in_radius_are, map_terrain_exists_tile_in_area_with_type, map_terrain_exists_tile_in_radius_with_type, map_terrain_is, terrain } from 'map/terrain';
 import { map_tiles_are_clear, map_tiles_update_all_aqueducts, map_tiles_update_all_gardens, map_tiles_update_all_plazas } from 'map/tiles';
 import { map_water_determine_orientation_size2, map_water_determine_orientation_size3 } from 'map/water';
-import { Ref } from '../../ext/crt';
+import { Ref, StructView, BACKING } from '../../ext/crt';
 import BUILDING_NONE = building_type.BUILDING_NONE;
 import BUILDING_ROAD = building_type.BUILDING_ROAD;
 import BUILDING_WALL = building_type.BUILDING_WALL;
@@ -114,14 +114,22 @@ import TERRAIN_WALL = terrain.TERRAIN_WALL;
 import TERRAIN_GATEHOUSE = terrain.TERRAIN_GATEHOUSE;
 import TERRAIN_NOT_CLEAR = terrain.TERRAIN_NOT_CLEAR;
 import TERRAIN_ALL = terrain.TERRAIN_ALL;
-export class reservoir_info {
-    public cost: number = 0;
-    public place_reservoir_at_start: number = 0;
-    public place_reservoir_at_end: number = 0;
+// ADR-009: struct buffer-backed。布局 packed、little-endian。
+// reservoir_info: {int cost, int place_reservoir_at_start, int place_reservoir_at_end} = 12B
+export class reservoir_info extends StructView {
+    declare cost: number;
+    declare place_reservoir_at_start: number;
+    declare place_reservoir_at_end: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.cost = args[0]);
-        args.length >= 2 && (this.place_reservoir_at_start = args[1]);
-        args.length >= 3 && (this.place_reservoir_at_end = args[2]);
+        super(new ArrayBuffer(12), 0, 12);
+        this.defineScalars({
+            cost: { offset: 0, kind: 'i32' },
+            place_reservoir_at_start: { offset: 4, kind: 'i32' },
+            place_reservoir_at_end: { offset: 8, kind: 'i32' },
+        });
+        if (args.length >= 1) { this.cost = args[0]; }
+        if (args.length >= 2) { this.place_reservoir_at_start = args[1]; }
+        if (args.length >= 3) { this.place_reservoir_at_end = args[2]; }
     }
 }
 export const enum place_reservoir {
@@ -136,46 +144,70 @@ import PLACE_RESERVOIR_NO = place_reservoir.PLACE_RESERVOIR_NO;
 import PLACE_RESERVOIR_YES = place_reservoir.PLACE_RESERVOIR_YES;
 import PLACE_RESERVOIR_EXISTS = place_reservoir.PLACE_RESERVOIR_EXISTS;
 
-class required_terrain {
-    public meadow: number = 0;
-    public rock: number = 0;
-    public tree: number = 0;
-    public water: number = 0;
-    public wall: number = 0;
-    public constructor(...args: any[]) {
-        args.length >= 1 && (this.meadow = args[0]);
-        args.length >= 2 && (this.rock = args[1]);
-        args.length >= 3 && (this.tree = args[2]);
-        args.length >= 4 && (this.water = args[3]);
-        args.length >= 5 && (this.wall = args[4]);
+// required_terrain: {int meadow, rock, tree, water, wall} = 20B
+// 首参为 ArrayBufferLike 时共享父 backing 子区间（供 data 内嵌）。
+const RT_FIELDS = {
+    meadow: { offset: 0, kind: 'i32' as const },
+    rock: { offset: 4, kind: 'i32' as const },
+    tree: { offset: 8, kind: 'i32' as const },
+    water: { offset: 12, kind: 'i32' as const },
+    wall: { offset: 16, kind: 'i32' as const },
+};
+class required_terrain extends StructView {
+    declare meadow: number;
+    declare rock: number;
+    declare tree: number;
+    declare water: number;
+    declare wall: number;
+    public constructor(buffer?: ArrayBufferLike | number, byteOffset?: number) {
+        if (buffer != null && typeof buffer !== 'number') {
+            super(buffer, byteOffset ?? 0, 20);
+            this.defineScalars(RT_FIELDS);
+            return;
+        }
+        super(new ArrayBuffer(20), 0, 20);
+        this.defineScalars(RT_FIELDS);
     }
 }
-export class unnamed50_8 {
-    public type: building_type = null;
-    public sub_type: building_type = null;
-    public in_progress: number = 0;
-    public start: map_tile = null;
-    public end: map_tile = null;
-    public cost_preview: number = 0;
-    public required_terrain: required_terrain = null;
-    public road_orientation: number = 0;
-    public road_last_update: time_millis = null;
-    public draw_as_constructing: number = 0;
-    public start_offset_x_view: number = 0;
-    public start_offset_y_view: number = 0;
+
+// data 静态结构 packed 80B，内嵌 map_tile/required_terrain 共享本 buffer 子区间。
+// 偏移: type@0 sub_type@4 in_progress@8 start@12 end@24 cost_preview@36
+//       required_terrain@40 road_orientation@60 road_last_update@64
+//       draw_as_constructing@68 start_offset_x_view@72 start_offset_y_view@76
+const DATA_SIZE: number = 80;
+export class unnamed50_8 extends StructView {
+    declare type: building_type;
+    declare sub_type: building_type;
+    declare in_progress: number;
+    declare start: map_tile;
+    declare end: map_tile;
+    declare cost_preview: number;
+    declare required_terrain: required_terrain;
+    declare road_orientation: number;
+    declare road_last_update: time_millis;
+    declare draw_as_constructing: number;
+    declare start_offset_x_view: number;
+    declare start_offset_y_view: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.type = args[0]);
-        args.length >= 2 && (this.sub_type = args[1]);
-        args.length >= 3 && (this.in_progress = args[2]);
-        args.length >= 4 && (this.start = args[3]);
-        args.length >= 5 && (this.end = args[4]);
-        args.length >= 6 && (this.cost_preview = args[5]);
-        args.length >= 7 && (this.required_terrain = args[6]);
-        args.length >= 8 && (this.road_orientation = args[7]);
-        args.length >= 9 && (this.road_last_update = args[8]);
-        args.length >= 10 && (this.draw_as_constructing = args[9]);
-        args.length >= 11 && (this.start_offset_x_view = args[10]);
-        args.length >= 12 && (this.start_offset_y_view = args[11]);
+        super(new ArrayBuffer(DATA_SIZE), 0, DATA_SIZE);
+        this.defineScalars({
+            type: { offset: 0, kind: 'i32' },
+            sub_type: { offset: 4, kind: 'i32' },
+            in_progress: { offset: 8, kind: 'i32' },
+            cost_preview: { offset: 36, kind: 'i32' },
+            road_orientation: { offset: 60, kind: 'i32' },
+            road_last_update: { offset: 64, kind: 'i32' },
+            draw_as_constructing: { offset: 68, kind: 'i32' },
+            start_offset_x_view: { offset: 72, kind: 'i32' },
+            start_offset_y_view: { offset: 76, kind: 'i32' },
+        });
+        // 内嵌 struct 共享父 backing 的子区间
+        const backing = (this as any)[BACKING];
+        const store: ArrayBufferLike = backing.view.buffer;
+        const base: number = backing.view.byteOffset;
+        this.start = new map_tile(store, base + 12);
+        this.end = new map_tile(store, base + 24);
+        this.required_terrain = new required_terrain(store, base + 40);
     }
 }
 let data: unnamed50_8 = new unnamed50_8();
@@ -569,7 +601,7 @@ export function building_construction_update(x: number, y: number, grid_offset: 
         current_cost = current_cost_ref.v;
         map_tiles_update_all_aqueducts(0);
     } else if (type == BUILDING_DRAGGABLE_RESERVOIR) {
-        let info: reservoir_info;
+        let info: reservoir_info = new reservoir_info();
         place_reservoir_and_aqueducts(1, data.start.x, data.start.y, x, y, info);
         current_cost = info.cost;
         map_tiles_update_all_aqueducts(1);
@@ -732,7 +764,7 @@ export function building_construction_place() {
         map_tiles_update_all_aqueducts(0);
         map_routing_update_land();
     } else if (type == BUILDING_DRAGGABLE_RESERVOIR) {
-        let info: reservoir_info;
+        let info: reservoir_info = new reservoir_info();
         if (!place_reservoir_and_aqueducts(0, x_start, y_start, x_end, y_end, info)) {
             map_property_clear_constructing_and_deleted();
             city_warning_show(WARNING_CLEAR_LAND_NEEDED);

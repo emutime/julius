@@ -59,15 +59,15 @@ import CLIMATE_NORTHERN = scenario_climate.CLIMATE_NORTHERN;
 import CLIMATE_DESERT = scenario_climate.CLIMATE_DESERT;
 
 let SEAGULL_OFFSETS: map_point[] = [
-    { x: 0, y: 0 }, { x: 0, y: -2 }, { x: -2, y: 0 }, { x: 1, y: 2 }, { x: 2, y: 0 }, { x: -3, y: 1 }, { x: 4, y: -3 }, { x: -2, y: 4 }, { x: 0, y: 0 }
+    new map_point(0, 0), new map_point(0, -2), new map_point(-2, 0), new map_point(1, 2), new map_point(2, 0), new map_point(-3, 1), new map_point(4, -3), new map_point(-2, 4), new map_point(0, 0)
 ];
 let HORSE_DESTINATION_1: map_point[] = [
-    { x: 2, y: 1 }, { x: 3, y: 1 }, { x: 4, y: 1 }, { x: 5, y: 1 }, { x: 6, y: 1 }, { x: 7, y: 1 }, { x: 8, y: 1 }, { x: 9, y: 1 }, { x: 10, y: 1 }, { x: 11, y: 1 }, { x: 12, y: 2 },
-    { x: 12, y: 3 }, { x: 11, y: 3 }, { x: 10, y: 3 }, { x: 9, y: 3 }, { x: 8, y: 3 }, { x: 7, y: 3 }, { x: 6, y: 3 }, { x: 5, y: 3 }, { x: 4, y: 3 }, { x: 3, y: 3 }, { x: 2, y: 2 }
+    new map_point(2, 1), new map_point(3, 1), new map_point(4, 1), new map_point(5, 1), new map_point(6, 1), new map_point(7, 1), new map_point(8, 1), new map_point(9, 1), new map_point(10, 1), new map_point(11, 1), new map_point(12, 2),
+    new map_point(12, 3), new map_point(11, 3), new map_point(10, 3), new map_point(9, 3), new map_point(8, 3), new map_point(7, 3), new map_point(6, 3), new map_point(5, 3), new map_point(4, 3), new map_point(3, 3), new map_point(2, 2)
 ];
 let HORSE_DESTINATION_2: map_point[] = [
-    { x: 12, y: 3 }, { x: 11, y: 3 }, { x: 10, y: 3 }, { x: 9, y: 3 }, { x: 8, y: 3 }, { x: 7, y: 3 }, { x: 6, y: 3 }, { x: 5, y: 3 }, { x: 4, y: 3 }, { x: 3, y: 3 }, { x: 2, y: 2 },
-    { x: 2, y: 1 }, { x: 3, y: 1 }, { x: 4, y: 1 }, { x: 5, y: 1 }, { x: 6, y: 1 }, { x: 7, y: 1 }, { x: 8, y: 1 }, { x: 9, y: 1 }, { x: 10, y: 1 }, { x: 11, y: 1 }, { x: 12, y: 2 }
+    new map_point(12, 3), new map_point(11, 3), new map_point(10, 3), new map_point(9, 3), new map_point(8, 3), new map_point(7, 3), new map_point(6, 3), new map_point(5, 3), new map_point(4, 3), new map_point(3, 3), new map_point(2, 2),
+    new map_point(2, 1), new map_point(3, 1), new map_point(4, 1), new map_point(5, 1), new map_point(6, 1), new map_point(7, 1), new map_point(8, 1), new map_point(9, 1), new map_point(10, 1), new map_point(11, 1), new map_point(12, 2)
 ];
 let SHEEP_IMAGE_OFFSETS: number[] = [
     0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
