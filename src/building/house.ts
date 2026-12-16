@@ -8,7 +8,7 @@ import { game_undo_disable } from 'game/undo';
 import { map_building_at } from 'map/building';
 import { map_building_tiles_add, map_building_tiles_remove } from 'map/building_tiles';
 import { GRID, map_grid_offset, map_grid_offset_to_x, map_grid_offset_to_y, map_grid_size } from 'map/grid';
-import { Ref } from '../../ext/crt';
+import { Ref, StructView } from '../../ext/crt';
 import { map_image_set } from 'map/image';
 import { map_random_get } from 'map/random';
 import { map_terrain_is, terrain } from 'map/terrain';
@@ -25,7 +25,7 @@ import HOUSE_LARGE_VILLA = house_level.HOUSE_LARGE_VILLA;
 import HOUSE_LARGE_PALACE = house_level.HOUSE_LARGE_PALACE;
 import BUILDING_STATE_IN_USE = building_state.BUILDING_STATE_IN_USE;
 import BUILDING_STATE_RUBBLE = building_state.BUILDING_STATE_RUBBLE;
-import BUILDING_STATE_DELETED_BY_GAME = building_state.BUILDING_STATE_DELETED_BY_GAME;;
+import BUILDING_STATE_DELETED_BY_GAME = building_state.BUILDING_STATE_DELETED_BY_GAME;
 import GROUP_BUILDING_HOUSE_TENT = group_terrain.GROUP_BUILDING_HOUSE_TENT;
 import GROUP_BUILDING_HOUSE_SHACK = group_terrain.GROUP_BUILDING_HOUSE_SHACK;
 import GROUP_BUILDING_HOUSE_HOVEL = group_terrain.GROUP_BUILDING_HOUSE_HOVEL;
@@ -52,54 +52,123 @@ let HOUSE_TILE_OFFSETS: number[] = [
     OFFSET(2, 0), OFFSET(2, 1), OFFSET(2, 2), OFFSET(1, 2), OFFSET(0, 2), // 3x3
     OFFSET(3, 0), OFFSET(3, 1), OFFSET(3, 2), OFFSET(3, 3), OFFSET(2, 3), OFFSET(1, 3), OFFSET(0, 3) // 4x4
 ];
-export class house_image {
-    public group: number = 0;
-    public offset: number = 0;
-    public num_types: number = 0;
+// ADR-009: static const struct { int group; int offset; int num_types; } HOUSE_IMAGE[20];
+// packed = 12B * 20 = 240B；单一连续 backing store，各元素为共享视图。
+const HOUSE_IMAGE_SIZE: number = 12;
+const HOUSE_IMAGE_COUNT: number = 20;
+export class house_image extends StructView {
+    declare group: number;
+    declare offset: number;
+    declare num_types: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.group = args[0]);
-        args.length >= 2 && (this.offset = args[1]);
-        args.length >= 3 && (this.num_types = args[2]);
+        if (args.length >= 1 && typeof args[0] !== 'number') {
+            super(args[0], args[1] ?? 0, HOUSE_IMAGE_SIZE);
+            this.defineScalars({
+                group: { offset: 0, kind: 'i32' },
+                offset: { offset: 4, kind: 'i32' },
+                num_types: { offset: 8, kind: 'i32' },
+            });
+            return;
+        }
+        super(new ArrayBuffer(HOUSE_IMAGE_SIZE), 0, HOUSE_IMAGE_SIZE);
+        this.defineScalars({
+            group: { offset: 0, kind: 'i32' },
+            offset: { offset: 4, kind: 'i32' },
+            num_types: { offset: 8, kind: 'i32' },
+        });
+        if (args.length >= 1) { this.group = args[0]; }
+        if (args.length >= 2) { this.offset = args[1]; }
+        if (args.length >= 3) { this.num_types = args[2]; }
     }
 }
-let HOUSE_IMAGE: house_image[] = [
-    new house_image(GROUP_BUILDING_HOUSE_TENT, 0, 2), new house_image(GROUP_BUILDING_HOUSE_TENT, 2, 2),
-    new house_image(GROUP_BUILDING_HOUSE_SHACK, 0, 2), new house_image(GROUP_BUILDING_HOUSE_SHACK, 2, 2),
-    new house_image(GROUP_BUILDING_HOUSE_HOVEL, 0, 2), new house_image(GROUP_BUILDING_HOUSE_HOVEL, 2, 2),
-    new house_image(GROUP_BUILDING_HOUSE_CASA, 0, 2), new house_image(GROUP_BUILDING_HOUSE_CASA, 2, 2),
-    new house_image(GROUP_BUILDING_HOUSE_INSULA_1, 0, 2), new house_image(GROUP_BUILDING_HOUSE_INSULA_1, 2, 2),
-    new house_image(GROUP_BUILDING_HOUSE_INSULA_2, 0, 2), new house_image(GROUP_BUILDING_HOUSE_INSULA_2, 2, 2),
-    new house_image(GROUP_BUILDING_HOUSE_VILLA_1, 0, 2), new house_image(GROUP_BUILDING_HOUSE_VILLA_1, 2, 2),
-    new house_image(GROUP_BUILDING_HOUSE_VILLA_2, 0, 1), new house_image(GROUP_BUILDING_HOUSE_VILLA_2, 1, 1),
-    new house_image(GROUP_BUILDING_HOUSE_PALACE_1, 0, 1), new house_image(GROUP_BUILDING_HOUSE_PALACE_1, 1, 1),
-    new house_image(GROUP_BUILDING_HOUSE_PALACE_2, 0, 1), new house_image(GROUP_BUILDING_HOUSE_PALACE_2, 1, 1),
+const HOUSE_IMAGE_SPECS: number[][] = [
+    [GROUP_BUILDING_HOUSE_TENT, 0, 2], [GROUP_BUILDING_HOUSE_TENT, 2, 2],
+    [GROUP_BUILDING_HOUSE_SHACK, 0, 2], [GROUP_BUILDING_HOUSE_SHACK, 2, 2],
+    [GROUP_BUILDING_HOUSE_HOVEL, 0, 2], [GROUP_BUILDING_HOUSE_HOVEL, 2, 2],
+    [GROUP_BUILDING_HOUSE_CASA, 0, 2], [GROUP_BUILDING_HOUSE_CASA, 2, 2],
+    [GROUP_BUILDING_HOUSE_INSULA_1, 0, 2], [GROUP_BUILDING_HOUSE_INSULA_1, 2, 2],
+    [GROUP_BUILDING_HOUSE_INSULA_2, 0, 2], [GROUP_BUILDING_HOUSE_INSULA_2, 2, 2],
+    [GROUP_BUILDING_HOUSE_VILLA_1, 0, 2], [GROUP_BUILDING_HOUSE_VILLA_1, 2, 2],
+    [GROUP_BUILDING_HOUSE_VILLA_2, 0, 1], [GROUP_BUILDING_HOUSE_VILLA_2, 1, 1],
+    [GROUP_BUILDING_HOUSE_PALACE_1, 0, 1], [GROUP_BUILDING_HOUSE_PALACE_1, 1, 1],
+    [GROUP_BUILDING_HOUSE_PALACE_2, 0, 1], [GROUP_BUILDING_HOUSE_PALACE_2, 1, 1],
 ];
-export class expand_direction_delta {
-    public x: number = 0;
-    public y: number = 0;
-    public offset: number = 0;
+const HOUSE_IMAGE_STORE: ArrayBuffer = new ArrayBuffer(HOUSE_IMAGE_COUNT * HOUSE_IMAGE_SIZE);
+let HOUSE_IMAGE: house_image[] = HOUSE_IMAGE_SPECS.map((spec: number[], i: number) => {
+    const img: house_image = new house_image(HOUSE_IMAGE_STORE, i * HOUSE_IMAGE_SIZE);
+    img.group = spec[0];
+    img.offset = spec[1];
+    img.num_types = spec[2];
+    return img;
+});
+// ADR-009: static const struct { int x; int y; int offset; } EXPAND_DIRECTION_DELTA[MAX_DIR];
+// packed = 12B * 4 = 48B；单一连续 backing store，各元素为共享视图。
+const EXPAND_DIRECTION_DELTA_SIZE: number = 12;
+export class expand_direction_delta extends StructView {
+    declare x: number;
+    declare y: number;
+    declare offset: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.x = args[0]);
-        args.length >= 2 && (this.y = args[1]);
-        args.length >= 3 && (this.offset = args[2]);
+        if (args.length >= 1 && typeof args[0] !== 'number') {
+            super(args[0], args[1] ?? 0, EXPAND_DIRECTION_DELTA_SIZE);
+            this.defineScalars({
+                x: { offset: 0, kind: 'i32' },
+                y: { offset: 4, kind: 'i32' },
+                offset: { offset: 8, kind: 'i32' },
+            });
+            return;
+        }
+        super(new ArrayBuffer(EXPAND_DIRECTION_DELTA_SIZE), 0, EXPAND_DIRECTION_DELTA_SIZE);
+        this.defineScalars({
+            x: { offset: 0, kind: 'i32' },
+            y: { offset: 4, kind: 'i32' },
+            offset: { offset: 8, kind: 'i32' },
+        });
+        if (args.length >= 1) { this.x = args[0]; }
+        if (args.length >= 2) { this.y = args[1]; }
+        if (args.length >= 3) { this.offset = args[2]; }
     }
 }
-let EXPAND_DIRECTION_DELTA: expand_direction_delta[] = [
-    new expand_direction_delta(0, 0, 0),
-    new expand_direction_delta(- 1, -1, -GRID_SIZE - 1),
-    new expand_direction_delta(- 1, 0, -1),
-    new expand_direction_delta(0, - 1, -GRID_SIZE)
+const EXPAND_DIRECTION_DELTA_SPECS: number[][] = [
+    [0, 0, 0],
+    [-1, -1, -GRID_SIZE - 1],
+    [-1, 0, -1],
+    [0, -1, -GRID_SIZE],
 ];
-export class unnamed46_8 {
-    public x: number = 0;
-    public y: number = 0;
-    public inventory: number[] = new Array(INVENTORY_MAX).fill(0);
-    public population: number = 0;
+const EXPAND_DIRECTION_DELTA_STORE: ArrayBuffer = new ArrayBuffer(MAX_DIR * EXPAND_DIRECTION_DELTA_SIZE);
+let EXPAND_DIRECTION_DELTA: expand_direction_delta[] = EXPAND_DIRECTION_DELTA_SPECS.map((spec: number[], i: number) => {
+    const delta: expand_direction_delta = new expand_direction_delta(EXPAND_DIRECTION_DELTA_STORE, i * EXPAND_DIRECTION_DELTA_SIZE);
+    delta.x = spec[0];
+    delta.y = spec[1];
+    delta.offset = spec[2];
+    return delta;
+});
+// ADR-009: static struct { int x; int y; int inventory[INVENTORY_MAX]; int population; }
+// packed = 4 + 4 + 8*4 + 4 = 44B。
+const MERGE_DATA_SIZE: number = 8 + INVENTORY_MAX * 4 + 4;
+export class unnamed46_8 extends StructView {
+    declare x: number;
+    declare y: number;
+    declare inventory: number[];
+    declare population: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.x = args[0]);
-        args.length >= 2 && (this.y = args[1]);
-        args.length >= 3 && (this.inventory = args[2]);
-        args.length >= 4 && (this.population = args[3]);
+        super(new ArrayBuffer(MERGE_DATA_SIZE), 0, MERGE_DATA_SIZE);
+        this.defineScalars({
+            x: { offset: 0, kind: 'i32' },
+            y: { offset: 4, kind: 'i32' },
+            population: { offset: 8 + INVENTORY_MAX * 4, kind: 'i32' },
+        });
+        this.defineArrays({
+            inventory: { offset: 8, kind: 'i32', length: INVENTORY_MAX },
+        });
+        if (args.length >= 1) { this.x = args[0]; }
+        if (args.length >= 2) { this.y = args[1]; }
+        if (args.length >= 3 && Array.isArray(args[2])) {
+            for (let i: number = 0; i < INVENTORY_MAX; i++) {
+                this.inventory[i] = args[2][i] ?? 0;
+            }
+        }
+        if (args.length >= 4) { this.population = args[3]; }
     }
 }
 let merge_data: unnamed46_8 = new unnamed46_8();
@@ -297,8 +366,8 @@ function create_house_tile(type: building_type, x: number, y: number, image_id: 
         image_id + (map_random_get(house.grid_offset) & 1), TERRAIN_BUILDING);
 }
 function split_size2(house: building, new_type: building_type) {
-    let inventory_per_tile: number[];
-    let inventory_remainder: number[];
+    let inventory_per_tile: number[] = new Array(INVENTORY_MAX).fill(0);
+    let inventory_remainder: number[] = new Array(INVENTORY_MAX).fill(0);
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
         inventory_per_tile[i] = Math.trunc(house.data.house.inventory[i] / 4);
         inventory_remainder[i] = house.data.house.inventory[i] % 4;
@@ -323,8 +392,8 @@ function split_size2(house: building, new_type: building_type) {
     create_house_tile(house.type, house.x + 1, house.y + 1, image_id, population_per_tile, inventory_per_tile);
 }
 function split_size3(house: building) {
-    let inventory_per_tile: number[];
-    let inventory_remainder: number[];
+    let inventory_per_tile: number[] = new Array(INVENTORY_MAX).fill(0);
+    let inventory_remainder: number[] = new Array(INVENTORY_MAX).fill(0);
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
         inventory_per_tile[i] = Math.trunc(house.data.house.inventory[i] / 9);
         inventory_remainder[i] = house.data.house.inventory[i] % 9;
@@ -424,8 +493,8 @@ export function building_house_devolve_from_large_insula(house: building) {
     split_size2(house, BUILDING_HOUSE_MEDIUM_INSULA);
 }
 export function building_house_devolve_from_large_villa(house: building) {
-    let inventory_per_tile: number[];
-    let inventory_remainder: number[];
+    let inventory_per_tile: number[] = new Array(INVENTORY_MAX).fill(0);
+    let inventory_remainder: number[] = new Array(INVENTORY_MAX).fill(0);
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
         inventory_per_tile[i] = Math.trunc(house.data.house.inventory[i] / 6);
         inventory_remainder[i] = house.data.house.inventory[i] % 6;
@@ -458,8 +527,8 @@ export function building_house_devolve_from_large_villa(house: building) {
         house.x + 2, house.y + 2, image_id, population_per_tile, inventory_per_tile);
 }
 export function building_house_devolve_from_large_palace(house: building) {
-    let inventory_per_tile: number[];
-    let inventory_remainder: number[];
+    let inventory_per_tile: number[] = new Array(INVENTORY_MAX).fill(0);
+    let inventory_remainder: number[] = new Array(INVENTORY_MAX).fill(0);
     for (let i: number = 0; i < INVENTORY_MAX; i++) {
         inventory_per_tile[i] = Math.trunc(house.data.house.inventory[i] / 8);
         inventory_remainder[i] = house.data.house.inventory[i] % 8;
