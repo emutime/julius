@@ -32,8 +32,8 @@
 31,W2,city,city/buildings.ts,city/buildings.c + city/buildings.h,已对齐,RR-031,WorkBuddy,2026-12-16,行为等价通过(31函数控制流20/20/调用9/9/数字26/26)；修复city_data本地重复new改为共享导入data_private；清理首行空行；2个未使用import登记不删；3处比较返回boolean登记；隔离验证33项全过
 32,W2,city,city/constants.ts,city/constants.h,已对齐,RR-032,WorkBuddy,2026-12-16,纯枚举头文件无函数；6枚举37项值与顺序逐项一致(advisor13/low_mood6/no_immigration6/festival4/god5/trade_status3)；清理首行空行；tsc通过
 33,W2,city,city/culture.ts,city/culture.c + city/culture.h,已对齐,RR-033,WorkBuddy,2026-12-16,行为等价通过(18函数控制流21/21/调用80 vs 85多Math.trunc/数字36/36)；city_data改共享导入data_private；coverage按ADR-009改56B packed StructView；ADR-010复核6处整数除法；2个未使用import登记不删；隔离验证31项全过
-34,W2,city,city/data.ts,city/data.c + city/data.h,已对齐,RR-034,WorkBuddy,2026-12-16,行为等价通过(9函数控制流80/80/调用898 vs 899多2 Uint8Array少1 sizeof/数字155/155)；393条存档条目顺序逐条一致(a6/a7 swap保留)；city_data改共享导入data_private；memset整块清零依赖RR-035(data_private按ADR-009改造)收口；隔离验证19项全过
-35,W2,city,city/data_private.ts,city/data_private.c + city/data_private.h,未开始,,,,
+34,W2,city,city/data.ts,city/data.c + city/data.h,已对齐,RR-034,WorkBuddy,2026-12-16,行为等价通过(9函数控制流80/80/调用898 vs 897少1 sizeof/数字155/155)；393条存档条目顺序逐条一致(a6/a7 swap保留)；city_data改共享导入data_private；other_player直接传共享Uint8Array视图；memset整块清零依赖RR-035已收口；隔离验证19项+集成12项全过
+35,W2,city,city/data_private.ts,city/data_private.c + city/data_private.h,已对齐,RR-035,WorkBuddy,2026-12-16,无函数仅全局city_data定义；42个StructView class/418字段按ADR-009全改共享backing(根36190B packed)；god_status12B；修复嵌套null/稀疏数组/other_player脱离父内存；隔离验证33项+与data.ts集成12项全过；tsc0错误
 36,W2,city,city/emperor.ts,city/emperor.c + city/emperor.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 37,W2,city,city/entertainment.ts,city/entertainment.c + city/entertainment.h,未开始,,,,
 38,W2,city,city/festival.ts,city/festival.c + city/festival.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
