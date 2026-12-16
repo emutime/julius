@@ -1,4 +1,5 @@
 import { FILE_NAME_MAX } from 'core/file';
+import { StructView } from '../../ext/crt';
 export const BASE_MAX_FILES = 100;
 export enum localized {
     NOT_LOCALIZED = 0,
@@ -7,12 +8,20 @@ export enum localized {
 };
 import NOT_LOCALIZED = localized.NOT_LOCALIZED;
 import MUST_BE_LOCALIZED = localized.MUST_BE_LOCALIZED;
-export class dir_listing {
-    public files: string[] = [];
-    public num_files: number = 0;
+const DIR_LISTING_SIZE = 4;
+export class dir_listing extends StructView {
+    public files: string[] = null;
+    declare public num_files: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.files = args[0]);
-        args.length >= 2 && (this.num_files = args[1]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(DIR_LISTING_SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, DIR_LISTING_SIZE);
+        this.defineScalars({ num_files: { offset: 0, kind: 'i32' } });
+        if (!shared) {
+            args.length >= 1 && (this.files = args[0]);
+            args.length >= 2 && (this.num_files = args[1]);
+        }
     }
 }
 import { config_key, config_get_string, config_string_key } from 'core/config';
@@ -31,14 +40,26 @@ import { platform_file_manager_list_directory_contents } from 'platform/file_man
 import { platform_file_manager_should_case_correct_file } from 'platform/file_manager';
 import { platform_file_manager_compare_filename } from 'platform/file_manager';
 
-export class unnamed13_8 {
-    public listing: dir_listing = null;
-    public max_files: number = 0;
+const UNNAMED13_8_SIZE = 8;
+export class unnamed13_8 extends StructView {
+    declare public listing: dir_listing;
+    declare public max_files: number;
     public cased_filename: string = null;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.listing = args[0]);
-        args.length >= 2 && (this.max_files = args[1]);
-        args.length >= 3 && (this.cased_filename = args[2]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(UNNAMED13_8_SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, UNNAMED13_8_SIZE);
+        this.listing = new dir_listing(store, base);
+        this.defineScalars({ max_files: { offset: 4, kind: 'i32' } });
+        if (!shared) {
+            if (args.length >= 1 && args[0] instanceof dir_listing) {
+                this.listing.files = args[0].files;
+                this.listing.num_files = args[0].num_files;
+            }
+            args.length >= 2 && (this.max_files = args[1]);
+            args.length >= 3 && (this.cased_filename = args[2]);
+        }
     }
 }
 let data: unnamed13_8 = new unnamed13_8();
@@ -62,11 +83,7 @@ function clear_dir_listing() {
 function expand_dir_listing() {
     let old_max_files: number = data.max_files;
     data.max_files = 2 * old_max_files;
-    let newFiles: string[] = new Array(data.max_files);
-    for (let i = 0; i < old_max_files; i++) {
-        newFiles[i] = data.listing.files[i];
-    }
-    data.listing.files = newFiles;
+    data.listing.files.length = data.max_files;
     allocate_listing_files(old_max_files, data.max_files);
 }
 function compare_lower(va: any, vb: any): number {
@@ -114,10 +131,10 @@ function correct_case(dir: string, filename: string, type: number) {
     data.cased_filename = filename;
     return platform_file_manager_list_directory_contents(dir, type, "", compare_case) == LIST_MATCH;
 }
-function move_left(str: string[]): string {
-    return str.slice(1).join('');
+function move_left(str: string): string {
+    return str.substring(1);
 }
-function get_case_corrected_file(dir: string, filepath: string): string | null {
+function get_case_corrected_file(dir: string | null, filepath: string): string | null {
     let corrected_filename: string = "";
     let dir_len: number = 0;
     if (dir) {
@@ -127,9 +144,7 @@ function get_case_corrected_file(dir: string, filepath: string): string | null {
         dir = ".";
     }
     corrected_filename += filepath;
-    if (corrected_filename.length > 2 * FILE_NAME_MAX - 1) {
-        corrected_filename = corrected_filename.substring(0, 2 * FILE_NAME_MAX - 1);
-    }
+    corrected_filename = corrected_filename.substring(0, 2 * FILE_NAME_MAX - 1);
     let fp: any = file_open(corrected_filename, "rb");
     if (fp) {
         file_close(fp);
@@ -143,19 +158,20 @@ function get_case_corrected_file(dir: string, filepath: string): string | null {
         slashIndex = corrected_filename.indexOf('\\', dir_len);
     }
     if (slashIndex >= 0) {
-        let dirPart: string = corrected_filename.substring(0, slashIndex);
+        let subdir: string = corrected_filename.substring(dir_len, slashIndex);
         let path: string = corrected_filename.substring(slashIndex + 1);
         if (path.length > 0 && path[0] == '\\') {
-            path = path.substring(1);
+            path = move_left(path);
         }
-        if (correct_case(dir, corrected_filename.substring(dir_len, slashIndex), TYPE_DIR)) {
-            if (correct_case(corrected_filename.substring(0, slashIndex), path, TYPE_FILE)) {
-                return corrected_filename.substring(0, slashIndex) + "/" + path;
+        if (correct_case(dir, subdir, TYPE_DIR)) {
+            let correctedDir: string = corrected_filename.substring(0, dir_len) + data.cased_filename;
+            if (correct_case(correctedDir, path, TYPE_FILE)) {
+                return correctedDir + "/" + data.cased_filename;
             }
         }
     } else {
         if (correct_case(dir, corrected_filename.substring(dir_len), TYPE_FILE)) {
-            return corrected_filename;
+            return corrected_filename.substring(0, dir_len) + data.cased_filename;
         }
     }
     return null;
@@ -173,5 +189,5 @@ export function dir_get_file(filepath: string, localizable: number): string | nu
             }
         }
     }
-    return get_case_corrected_file("", filepath);
+    return get_case_corrected_file(null, filepath);
 }
