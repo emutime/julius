@@ -82,7 +82,7 @@
 81,W1,core,core/zip.ts,core/zip.c + core/zip.h,已对齐,RR-081,WorkBuddy,2026-12-17,行为等价通过(21函数控制流188/197/调用175/171/数字235/250)；4个StructView化，修复output_length出参、copy未实例化与analyze_index指针二次解引用三处实质缺陷；隔离验证48项全过
 82,W2,editor,editor/editor.ts,editor/editor.c + editor/editor.h,已对齐,RR-082,WorkBuddy,2026-12-17,行为等价通过(3函数控制流5/5/调用3/3/数字3/3)；is_active显式零初始化，9个编辑器文件名与短路顺序逐项核对；隔离验证15项全过
 83,W2,editor,editor/tool.ts,editor/tool.c + editor/tool.h,已对齐,RR-083,WorkBuddy,2026-12-17,行为等价通过(24函数控制流140/140/调用149/153/数字46/46)；unnamed26_8按ADR-009改36B共享StructView，is_updatable返回1/0，4处Ref出参；隔离验证28项全过
-84,W2,editor,editor/tool_restriction.ts,editor/tool_restriction.c + editor/tool_restriction.h,未开始,,,,
+84,W2,editor,editor/tool_restriction.ts,editor/tool_restriction.c + editor/tool_restriction.h,已对齐,RR-084,WorkBuddy,2026-12-17,行为等价通过(7函数控制流52/52/调用41/41/数字25/37)；修复is_edge/is_water/is_deep_water反转、boolean返回与warning空指针保护；隔离验证20项全过
 85,W2,empire,empire/city.ts,empire/city.c + empire/city.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 86,W2,empire,empire/empire.ts,empire/empire.c + empire/empire.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 87,W2,empire,empire/object.ts,empire/object.c + empire/object.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
