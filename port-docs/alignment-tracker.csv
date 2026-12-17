@@ -91,7 +91,7 @@
 90,W2,empire,empire/type.ts,empire/type.h,已对齐,RR-090,WorkBuddy,2026-12-17,14个枚举值与C头文件逐项一致；删除首部空行；隔离验证14项全过
 91,W2,figure,figure/action.ts,figure/action.c + figure/action.h,已对齐,RR-091,WorkBuddy,2026-12-18,行为等价通过(2函数控制流6/6/调用11/11/数字4/4)；121枚举值与80项回调表逐项一致；源码无需修改；隔离验证15项全过
 92,W2,figure,figure/combat.ts,figure/combat.c + figure/combat.h,已对齐,RR-092,WorkBuddy,2026-12-18,行为等价通过(12函数控制流171/171/调用152/152/数字84/84)；8个头文件声明对应；is_attacking_native改整值1/0返回；隔离验证33项全过
-93,W2,figure,figure/enemy_army.ts,figure/enemy_army.c + figure/enemy_army.h,未开始,,,,
+93,W2,figure,figure/enemy_army.ts,figure/enemy_army.c + figure/enemy_army.h,已对齐,RR-093,WorkBuddy,2026-12-18,行为等价通过(13函数控制流37/37/调用66/66)；两结构按ADR-009改36B/20B共享StructView，修复25项空洞数组；is_stronger改整值1/0返回；隔离验证17项全过
 94,W2,figure,figure/figure.ts,figure/figure.c + figure/figure.h,未开始,,,,
 95,W2,figure,figure/formation.ts,figure/formation.c + figure/formation.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
 96,W2,figure,figure/formation_enemy.ts,figure/formation_enemy.c + figure/formation_enemy.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
