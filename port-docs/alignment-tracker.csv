@@ -74,7 +74,7 @@
 73,W1,core,core/locale.ts,core/locale.c + core/locale.h,已对齐,RR-073,WorkBuddy,2026-12-17,行为等价通过(7函数控制流99/99/调用36/36/数字7/7)；unnamed36_8按ADR-009改4B StructView零初始化，删首行空行与多余分号；隔离验证138项全过；非ASCII识别依赖lang_get_string解码语义待encoding复核
 74,W1,core,core/log.ts,core/log.h,已对齐,RR-074,WorkBuddy,2026-12-17,头文件2函数签名对齐(log_info/log_error改显式三参)，log_debug/log_warn登记为TS自有辅助；隔离验证15项全过
 75,W1,core,core/random.ts,core/random.c + core/random.h,已对齐,RR-075,WorkBuddy,2026-12-17,行为等价通过(9函数控制流9/9/调用12/11/数字22/22)；unnamed7_8按ADR-009改418B packed StructView，memset恢复整块清零；隔离验证15项全过
-76,W1,core,core/smacker.ts,core/smacker.c + core/smacker.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
+76,W1,core,core/smacker.ts,core/smacker.c + core/smacker.h,已对齐,RR-076,WorkBuddy,2026-12-17,行为等价通过(39函数控制流186/186/调用280/292/数字257/280)；7个StructView化并按ADR-004改三个info出参Ref，修复clear_malloc桩与typed-array索引；隔离验证59项全过
 77,W1,core,core/speed.ts,core/speed.c + core/speed.h,未开始,,,,
 78,W1,core,core/stdio.ts,none,未开始,,,,
 79,W1,core,core/string.ts,core/string.c + core/string.h,未开始,,,,ADR-010批量修复整数除法，待审核复核；string_to_int死循环已修复(RR-026附带)
