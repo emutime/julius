@@ -1,4 +1,3 @@
-
 export const enum group_terrain {
     GROUP_TERRAIN_BLACK = 1,
     GROUP_TERRAIN_SHRUB = 2,
