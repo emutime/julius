@@ -12,6 +12,7 @@ import { figure_create_trade_caravan, figure_create_trade_ship } from 'figuretyp
 import { resource_type } from 'game/resource';
 import { map_point, map_tile } from 'map/point';
 import { scenario_map_has_river_entry, scenario_map_river_entry } from 'scenario/map';
+import { StructView, memset } from '../../ext/crt';
 import RESOURCE_OLIVES = resource_type.RESOURCE_OLIVES;
 import RESOURCE_VINES = resource_type.RESOURCE_VINES;
 import RESOURCE_WINE = resource_type.RESOURCE_WINE;
@@ -24,32 +25,79 @@ import RESOURCE_FURNITURE = resource_type.RESOURCE_FURNITURE;
 import RESOURCE_POTTERY = resource_type.RESOURCE_POTTERY;
 import RESOURCE_MIN = resource_type.RESOURCE_MIN;
 import RESOURCE_MAX = resource_type.RESOURCE_MAX;
-export class empire_city {
-    public in_use: number = 0;
-    public type: number = 0;
-    public name_id: number = 0;
-    public route_id: number = 0;
-    public is_open: number = 0;
-    public buys_resource: number[] = new Array(RESOURCE_MAX).fill(0);
-    public sells_resource: number[] = new Array(RESOURCE_MAX).fill(0);
-    public cost_to_open: number = 0;
-    public trader_entry_delay: number = 0;
-    public empire_object_id: number = 0;
-    public is_sea_trade: number = 0;
-    public trader_figure_ids: number[] = new Array(3).fill(0);
+export class empire_city extends StructView {
+    public static readonly IN_USE_OFFSET = 0;
+    public static readonly TYPE_OFFSET = 4;
+    public static readonly NAME_ID_OFFSET = 8;
+    public static readonly ROUTE_ID_OFFSET = 12;
+    public static readonly IS_OPEN_OFFSET = 16;
+    public static readonly BUYS_RESOURCE_OFFSET = 20;
+    public static readonly SELLS_RESOURCE_OFFSET = 20 + 4 * RESOURCE_MAX;
+    public static readonly COST_TO_OPEN_OFFSET = 20 + 8 * RESOURCE_MAX;
+    public static readonly TRADER_ENTRY_DELAY_OFFSET = 24 + 8 * RESOURCE_MAX;
+    public static readonly EMPIRE_OBJECT_ID_OFFSET = 28 + 8 * RESOURCE_MAX;
+    public static readonly IS_SEA_TRADE_OFFSET = 32 + 8 * RESOURCE_MAX;
+    public static readonly TRADER_FIGURE_IDS_OFFSET = 36 + 8 * RESOURCE_MAX;
+    public static readonly SIZE = 48 + 8 * RESOURCE_MAX;
+    public buys_resource: number[];
+    public sells_resource: number[];
+    public trader_figure_ids: number[];
+    declare public in_use: number;
+    declare public type: number;
+    declare public name_id: number;
+    declare public route_id: number;
+    declare public is_open: number;
+    declare public cost_to_open: number;
+    declare public trader_entry_delay: number;
+    declare public empire_object_id: number;
+    declare public is_sea_trade: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.in_use = args[0]);
-        args.length >= 2 && (this.type = args[1]);
-        args.length >= 3 && (this.name_id = args[2]);
-        args.length >= 4 && (this.route_id = args[3]);
-        args.length >= 5 && (this.is_open = args[4]);
-        args.length >= 6 && (this.buys_resource = args[5]);
-        args.length >= 7 && (this.sells_resource = args[6]);
-        args.length >= 8 && (this.cost_to_open = args[7]);
-        args.length >= 9 && (this.trader_entry_delay = args[8]);
-        args.length >= 10 && (this.empire_object_id = args[9]);
-        args.length >= 11 && (this.is_sea_trade = args[10]);
-        args.length >= 12 && (this.trader_figure_ids = args[11]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(empire_city.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, empire_city.SIZE);
+        this.defineScalars({
+            in_use: { offset: empire_city.IN_USE_OFFSET, kind: 'i32' },
+            type: { offset: empire_city.TYPE_OFFSET, kind: 'i32' },
+            name_id: { offset: empire_city.NAME_ID_OFFSET, kind: 'i32' },
+            route_id: { offset: empire_city.ROUTE_ID_OFFSET, kind: 'i32' },
+            is_open: { offset: empire_city.IS_OPEN_OFFSET, kind: 'i32' },
+            cost_to_open: { offset: empire_city.COST_TO_OPEN_OFFSET, kind: 'i32' },
+            trader_entry_delay: { offset: empire_city.TRADER_ENTRY_DELAY_OFFSET, kind: 'i32' },
+            empire_object_id: { offset: empire_city.EMPIRE_OBJECT_ID_OFFSET, kind: 'i32' },
+            is_sea_trade: { offset: empire_city.IS_SEA_TRADE_OFFSET, kind: 'i32' },
+        });
+        this.defineArrays({
+            buys_resource: { offset: empire_city.BUYS_RESOURCE_OFFSET, kind: 'i32', length: RESOURCE_MAX },
+            sells_resource: { offset: empire_city.SELLS_RESOURCE_OFFSET, kind: 'i32', length: RESOURCE_MAX },
+            trader_figure_ids: { offset: empire_city.TRADER_FIGURE_IDS_OFFSET, kind: 'i32', length: 3 },
+        });
+        if (!shared) {
+            args.length >= 1 && (this.in_use = args[0]);
+            args.length >= 2 && (this.type = args[1]);
+            args.length >= 3 && (this.name_id = args[2]);
+            args.length >= 4 && (this.route_id = args[3]);
+            args.length >= 5 && (this.is_open = args[4]);
+            if (args.length >= 6 && args[5]) {
+                for (let r: number = 0; r < RESOURCE_MAX; r++) {
+                    this.buys_resource[r] = args[5][r] ?? 0;
+                }
+            }
+            if (args.length >= 7 && args[6]) {
+                for (let r: number = 0; r < RESOURCE_MAX; r++) {
+                    this.sells_resource[r] = args[6][r] ?? 0;
+                }
+            }
+            args.length >= 8 && (this.cost_to_open = args[7]);
+            args.length >= 9 && (this.trader_entry_delay = args[8]);
+            args.length >= 10 && (this.empire_object_id = args[9]);
+            args.length >= 11 && (this.is_sea_trade = args[10]);
+            if (args.length >= 12 && args[11]) {
+                for (let f: number = 0; f < 3; f++) {
+                    this.trader_figure_ids[f] = args[11][f] ?? 0;
+                }
+            }
+        }
     }
 }
 import MESSAGE_CAT_NO_WORKING_DOCK = message_category.MESSAGE_CAT_NO_WORKING_DOCK;
@@ -61,11 +109,14 @@ import EMPIRE_CITY_FUTURE_TRADE = empire_city_type.EMPIRE_CITY_FUTURE_TRADE;
 import EMPIRE_CITY_DISTANT_FOREIGN = empire_city_type.EMPIRE_CITY_DISTANT_FOREIGN;
 import EMPIRE_CITY_VULNERABLE_ROMAN = empire_city_type.EMPIRE_CITY_VULNERABLE_ROMAN;
 import EMPIRE_CITY_FUTURE_ROMAN = empire_city_type.EMPIRE_CITY_FUTURE_ROMAN;
-let cities: empire_city[] = new Array(MAX_CITIES);
+const citiesStore = new ArrayBuffer(empire_city.SIZE * MAX_CITIES);
+const citiesBlock = new StructView(citiesStore, 0, citiesStore.byteLength);
+let cities: empire_city[] = [];
+for (let i: number = 0; i < MAX_CITIES; i++) {
+    cities[i] = new empire_city(citiesStore, i * empire_city.SIZE);
+}
 export function empire_city_clear_all() {
-    for (let i: number = 0; i < MAX_CITIES; i++) {
-        cities[i] = new empire_city(0, 0, 0, 0, 0, new Array(RESOURCE_MAX).fill(0), new Array(RESOURCE_MAX).fill(0), 0, 0, 0, 0, new Array(3).fill(0));
-    }
+    memset(citiesBlock, 0);
 }
 export function empire_city_get(city_id: number) {
     if (city_id >= 0 && city_id < MAX_CITIES) {
