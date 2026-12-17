@@ -23,7 +23,7 @@
 |---|---|
 | 台账总数 | 321 |
 | 已对齐 / 需返工 | 77 / 0 |
-| 未开始 | 243（另 1 项不适用；其中 7 项已被连带改造、待正式审核） |
+| 未开始 | 242（另 2 项不适用；其中 7 项已被连带改造、待正式审核） |
 | 审核报告 | 77（RR-001～RR-077） |
 | 已定 / 待决议 | 10 / 1（待决议 ADR-008 素材合规） |
 
@@ -41,7 +41,7 @@
 
 ## 下一步
 
-1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 文件继续审核（当前 id=78 `core/stdio.ts`（台账 `c_source=none`，应标“不适用”后继续）；台账末尾 id=318–321 为 RR-065 补行的 4 个 CJK 编码占位模块，按顺序排在其后）。注意：有 7 项虽标 `未开始` 但已被 RR-006 连带改造（台账 notes 标注），正式审核时需先确认其现状。遇 ADR-004/009 已定义的结构性问题，按 ADR-009 手法就地修复并复审。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)。已发现系统性缺陷：曾有 `src/city/*.ts` 各自 `export let city_data = new city_data_t()`，与 C extern 单例不符；现已全部改为从 `city/data_private` 共享导入（本轮后本地实例归零）。`data_private.ts` 已按 ADR-009 完成，`city_data` 为共享 backing `StructView`。
+1. 按 [alignment-tracker.csv](alignment-tracker.csv) 行顺序取第一个 `未开始` 文件继续审核（当前 id=79 `core/string.ts`；台账末尾 id=318–321 为 RR-065 补行的 4 个 CJK 编码占位模块，按顺序排在其后）。注意：有 7 项虽标 `未开始` 但已被 RR-006 连带改造（台账 notes 标注），正式审核时需先确认其现状。遇 ADR-004/009 已定义的结构性问题，按 ADR-009 手法就地修复并复审。顺序规则见 [source-alignment-checklist.md](source-alignment-checklist.md)。已发现系统性缺陷：曾有 `src/city/*.ts` 各自 `export let city_data = new city_data_t()`，与 C extern 单例不符；现已全部改为从 `city/data_private` 共享导入（本轮后本地实例归零）。`data_private.ts` 已按 ADR-009 完成，`city_data` 为共享 backing `StructView`。
 2. 推广 ADR-009 批量修复：后续 struct/union 文件按 building.ts 的范式改造（基础设施在 `ext/crt/struct.ts`）。ADR-010 整数除法已批量回改 85 个台账文件（notes 标注）及 16 个非台账 `graphics/input/sound` 文件；`tsc` 0 错误，正式审核时按同名 C 复核。
 3. M1 完整主循环的阻塞项（需决议）：翻译产物存在循环依赖导致的运行时错误（`new translation_string` 时类尚未定义）、`export type` 被当值导入；缺 C3 素材（ADR-008）与平台层实现。M1 构建链路（esbuild + type-only 剥离插件）已在 `m1/` 搭好，但 smoke 无法加载完整依赖图。
 
