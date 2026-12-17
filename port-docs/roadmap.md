@@ -14,7 +14,7 @@
 
 ## M0 游戏逻辑源码级对齐
 
-**范围**：`src/` 下 317 个 `.ts` 文件，逐文件对照 C 源码审核游戏逻辑行为。范围依据 [ADR-003](decisions/ADR-003-alignment-scope.md)。
+**范围**：`src/` 下 321 个 `.ts` 文件，逐文件对照 C 源码审核游戏逻辑行为。范围依据 [ADR-003](decisions/ADR-003-alignment-scope.md)。
 
 **排除**：`platform/`、`input/`、`graphics/`、`sound/` 四类宿主适配目录——这些只登记依赖点，留到 M1/M3。
 

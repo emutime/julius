@@ -1,6 +1,6 @@
 # 源码级对齐台账说明
 
-逐文件进度表：[alignment-tracker.csv](alignment-tracker.csv)（317 个游戏逻辑文件，可用表格软件筛选）。范围依据 [ADR-003](decisions/ADR-003-alignment-scope.md)；审核顺序按台账行顺序，详见下文。
+逐文件进度表：[alignment-tracker.csv](alignment-tracker.csv)（321 个游戏逻辑文件，可用表格软件筛选）。范围依据 [ADR-003](decisions/ADR-003-alignment-scope.md)；审核顺序按台账行顺序，详见下文。
 
 ## 台账字段
 
@@ -49,5 +49,6 @@
 ## 特殊说明
 
 - 平台适配层（`platform/`、`input/`、`graphics/`、`sound/`）**不在 M0 范围**，未列入台账（见 [ADR-003](decisions/ADR-003-alignment-scope.md)）。
+- 台账末尾 id=318–321 为 `core/encoding_{japanese,korean,simp_chinese,trad_chinese}.ts`（CJK 编码子模块，RR-065 补行）：当前仅为占位实现，待按各自对照源正式审核并替换。
 - `PRIOR-SAMPLE`（6 个，已有人工修正）与 `BASELINE`（45 个，工具产物）标记只记录文件来源，不改变审核顺序。
 - 当前所有文件初始状态为 `未开始`，报告编号为空。审核开始后按流程填写。
