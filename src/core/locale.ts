@@ -1,4 +1,4 @@
-
+import { StructView } from '../../ext/crt';
 import { lang_get_string } from 'core/lang';
 import { log_info } from 'core/log';
 import { string_equals } from 'core/string';
@@ -39,7 +39,7 @@ import LANGUAGE_SWEDISH = language_type.LANGUAGE_SWEDISH;
 import LANGUAGE_SIMPLIFIED_CHINESE = language_type.LANGUAGE_SIMPLIFIED_CHINESE;
 import LANGUAGE_TRADITIONAL_CHINESE = language_type.LANGUAGE_TRADITIONAL_CHINESE;
 import LANGUAGE_CZECH = language_type.LANGUAGE_CZECH;
-import LANGUAGE_GREEK = language_type.LANGUAGE_GREEK;;
+import LANGUAGE_GREEK = language_type.LANGUAGE_GREEK;
 let NEW_GAME_ENGLISH: number[] = [0x4e, 0x65, 0x77, 0x20, 0x47, 0x61, 0x6d, 0x65, 0];
 let NEW_GAME_FRENCH: number[] = [0x4e, 0x6f, 0x75, 0x76, 0x65, 0x6c, 0x6c, 0x65, 0x20, 0x70, 0x61, 0x72, 0x74, 0x69, 0x65, 0];
 let NEW_GAME_GERMAN: number[] = [0x4e, 0x65, 0x75, 0x65, 0x73, 0x20, 0x53, 0x70, 0x69, 0x65, 0x6c, 0];
@@ -55,10 +55,18 @@ let NEW_GAME_SIMPLIFIED_CHINESE: number[] = [0x82, 0x80, 0x20, 0x83, 0x80, 0x20,
 let NEW_GAME_KOREAN: number[] = [0xbb, 0xf5, 0x20, 0xb0, 0xd4, 0xc0, 0xd3, 0];
 let NEW_GAME_JAPANESE: number[] = [0x83, 0x6a, 0x83, 0x85, 0x81, 0x5b, 0x83, 0x51, 0x81, 0x5b, 0x83, 0x80, 0];
 let NEW_GAME_CZECH: number[] = [0x4e, 0x6f, 0x76, 0xe1, 0x20, 0x68, 0x72, 0x61, 0];
-export class unnamed36_8 {
-    public last_determined_language: language_type = null;
+export class unnamed36_8 extends StructView {
+    public static readonly SIZE = 4;
+    declare public last_determined_language: language_type;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.last_determined_language = args[0]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(unnamed36_8.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, unnamed36_8.SIZE);
+        this.defineScalars({ last_determined_language: { offset: 0, kind: 'i32' } });
+        if (!shared) {
+            args.length >= 1 && (this.last_determined_language = args[0]);
+        }
     }
 }
 let data: unnamed36_8 = new unnamed36_8();
