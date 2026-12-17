@@ -9,44 +9,99 @@ import { empire_city_type, empire_object_type } from 'empire/type';
 import { game_animation_should_advance } from 'game/animation';
 import { resource_type } from 'game/resource';
 import { scenario_empire_is_expanded } from 'scenario/empire';
-class expanded {
-    public x: number = 0;
-    public y: number = 0;
-    public image_id: number = 0;
+import { StructView } from '../../ext/crt';
+class expanded extends StructView {
+    public static readonly X_OFFSET = 0;
+    public static readonly Y_OFFSET = 4;
+    public static readonly IMAGE_ID_OFFSET = 8;
+    public static readonly SIZE = 12;
+    declare public x: number;
+    declare public y: number;
+    declare public image_id: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.x = args[0]);
-        args.length >= 2 && (this.y = args[1]);
-        args.length >= 3 && (this.image_id = args[2]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(expanded.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, expanded.SIZE);
+        this.defineScalars({
+            x: { offset: expanded.X_OFFSET, kind: 'i32' },
+            y: { offset: expanded.Y_OFFSET, kind: 'i32' },
+            image_id: { offset: expanded.IMAGE_ID_OFFSET, kind: 'i32' },
+        });
+        if (!shared) {
+            args.length >= 1 && (this.x = args[0]);
+            args.length >= 2 && (this.y = args[1]);
+            args.length >= 3 && (this.image_id = args[2]);
+        }
     }
 }
-export class empire_object {
-    public id: number = 0;
-    public type: number = 0;
-    public animation_index: number = 0;
-    public x: number = 0;
-    public y: number = 0;
-    public width: number = 0;
-    public height: number = 0;
-    public image_id: number = 0;
-    public expanded: expanded = null;
-    public distant_battle_travel_months: number = 0;
-    public trade_route_id: number = 0;
-    public invasion_path_id: number = 0;
-    public invasion_years: number = 0;
+export class empire_object extends StructView {
+    public static readonly ID_OFFSET = 0;
+    public static readonly TYPE_OFFSET = 4;
+    public static readonly ANIMATION_INDEX_OFFSET = 8;
+    public static readonly X_OFFSET = 12;
+    public static readonly Y_OFFSET = 16;
+    public static readonly WIDTH_OFFSET = 20;
+    public static readonly HEIGHT_OFFSET = 24;
+    public static readonly IMAGE_ID_OFFSET = 28;
+    public static readonly EXPANDED_OFFSET = 32;
+    public static readonly DISTANT_BATTLE_TRAVEL_MONTHS_OFFSET = 44;
+    public static readonly TRADE_ROUTE_ID_OFFSET = 48;
+    public static readonly INVASION_PATH_ID_OFFSET = 52;
+    public static readonly INVASION_YEARS_OFFSET = 56;
+    public static readonly SIZE = 60;
+    public expanded: expanded;
+    declare public id: number;
+    declare public type: number;
+    declare public animation_index: number;
+    declare public x: number;
+    declare public y: number;
+    declare public width: number;
+    declare public height: number;
+    declare public image_id: number;
+    declare public distant_battle_travel_months: number;
+    declare public trade_route_id: number;
+    declare public invasion_path_id: number;
+    declare public invasion_years: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.id = args[0]);
-        args.length >= 2 && (this.type = args[1]);
-        args.length >= 3 && (this.animation_index = args[2]);
-        args.length >= 4 && (this.x = args[3]);
-        args.length >= 5 && (this.y = args[4]);
-        args.length >= 6 && (this.width = args[5]);
-        args.length >= 7 && (this.height = args[6]);
-        args.length >= 8 && (this.image_id = args[7]);
-        args.length >= 9 && (this.expanded = args[8]);
-        args.length >= 10 && (this.distant_battle_travel_months = args[9]);
-        args.length >= 11 && (this.trade_route_id = args[10]);
-        args.length >= 12 && (this.invasion_path_id = args[11]);
-        args.length >= 13 && (this.invasion_years = args[12]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(empire_object.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, empire_object.SIZE);
+        this.defineScalars({
+            id: { offset: empire_object.ID_OFFSET, kind: 'i32' },
+            type: { offset: empire_object.TYPE_OFFSET, kind: 'i32' },
+            animation_index: { offset: empire_object.ANIMATION_INDEX_OFFSET, kind: 'i32' },
+            x: { offset: empire_object.X_OFFSET, kind: 'i32' },
+            y: { offset: empire_object.Y_OFFSET, kind: 'i32' },
+            width: { offset: empire_object.WIDTH_OFFSET, kind: 'i32' },
+            height: { offset: empire_object.HEIGHT_OFFSET, kind: 'i32' },
+            image_id: { offset: empire_object.IMAGE_ID_OFFSET, kind: 'i32' },
+            distant_battle_travel_months: { offset: empire_object.DISTANT_BATTLE_TRAVEL_MONTHS_OFFSET, kind: 'i32' },
+            trade_route_id: { offset: empire_object.TRADE_ROUTE_ID_OFFSET, kind: 'i32' },
+            invasion_path_id: { offset: empire_object.INVASION_PATH_ID_OFFSET, kind: 'i32' },
+            invasion_years: { offset: empire_object.INVASION_YEARS_OFFSET, kind: 'i32' },
+        });
+        this.expanded = new expanded(store, base + empire_object.EXPANDED_OFFSET);
+        if (!shared) {
+            args.length >= 1 && (this.id = args[0]);
+            args.length >= 2 && (this.type = args[1]);
+            args.length >= 3 && (this.animation_index = args[2]);
+            args.length >= 4 && (this.x = args[3]);
+            args.length >= 5 && (this.y = args[4]);
+            args.length >= 6 && (this.width = args[5]);
+            args.length >= 7 && (this.height = args[6]);
+            args.length >= 8 && (this.image_id = args[7]);
+            if (args.length >= 9 && args[8]) {
+                this.expanded.x = args[8].x;
+                this.expanded.y = args[8].y;
+                this.expanded.image_id = args[8].image_id;
+            }
+            args.length >= 10 && (this.distant_battle_travel_months = args[9]);
+            args.length >= 11 && (this.trade_route_id = args[10]);
+            args.length >= 12 && (this.invasion_path_id = args[11]);
+            args.length >= 13 && (this.invasion_years = args[12]);
+        }
     }
 }
 import GROUP_EMPIRE_CITY = group_terrain.GROUP_EMPIRE_CITY;
@@ -64,33 +119,94 @@ import EMPIRE_CITY_TRADE = empire_city_type.EMPIRE_CITY_TRADE;
 import EMPIRE_CITY_DISTANT_FOREIGN = empire_city_type.EMPIRE_CITY_DISTANT_FOREIGN;
 import EMPIRE_CITY_VULNERABLE_ROMAN = empire_city_type.EMPIRE_CITY_VULNERABLE_ROMAN;
 import EMPIRE_CITY_FUTURE_ROMAN = empire_city_type.EMPIRE_CITY_FUTURE_ROMAN;
-export class full_empire_object {
-    public in_use: number = 0;
-    public city_type: number = 0;
-    public city_name_id: number = 0;
-    public trade_route_open: number = 0;
-    public trade_route_cost: number = 0;
-    public city_sells_resource: number[] = new Array(10).fill(0);
-    public city_buys_resource: number[] = new Array(8).fill(0);
-    public trade40: number = 0;
-    public trade25: number = 0;
-    public trade15: number = 0;
-    public obj: empire_object = null;
+export class full_empire_object extends StructView {
+    public static readonly IN_USE_OFFSET = 0;
+    public static readonly CITY_TYPE_OFFSET = 4;
+    public static readonly CITY_NAME_ID_OFFSET = 8;
+    public static readonly TRADE_ROUTE_OPEN_OFFSET = 12;
+    public static readonly TRADE_ROUTE_COST_OFFSET = 16;
+    public static readonly CITY_SELLS_RESOURCE_OFFSET = 20;
+    public static readonly CITY_BUYS_RESOURCE_OFFSET = 60;
+    public static readonly TRADE40_OFFSET = 92;
+    public static readonly TRADE25_OFFSET = 96;
+    public static readonly TRADE15_OFFSET = 100;
+    public static readonly OBJ_OFFSET = 104;
+    public static readonly SIZE = 164;
+    public city_sells_resource: number[];
+    public city_buys_resource: number[];
+    public obj: empire_object;
+    declare public in_use: number;
+    declare public city_type: number;
+    declare public city_name_id: number;
+    declare public trade_route_open: number;
+    declare public trade_route_cost: number;
+    declare public trade40: number;
+    declare public trade25: number;
+    declare public trade15: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.in_use = args[0]);
-        args.length >= 2 && (this.city_type = args[1]);
-        args.length >= 3 && (this.city_name_id = args[2]);
-        args.length >= 4 && (this.trade_route_open = args[3]);
-        args.length >= 5 && (this.trade_route_cost = args[4]);
-        args.length >= 6 && (this.city_sells_resource = args[5]);
-        args.length >= 7 && (this.city_buys_resource = args[6]);
-        args.length >= 8 && (this.trade40 = args[7]);
-        args.length >= 9 && (this.trade25 = args[8]);
-        args.length >= 10 && (this.trade15 = args[9]);
-        args.length >= 11 && (this.obj = args[10]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(full_empire_object.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, full_empire_object.SIZE);
+        this.defineScalars({
+            in_use: { offset: full_empire_object.IN_USE_OFFSET, kind: 'i32' },
+            city_type: { offset: full_empire_object.CITY_TYPE_OFFSET, kind: 'i32' },
+            city_name_id: { offset: full_empire_object.CITY_NAME_ID_OFFSET, kind: 'i32' },
+            trade_route_open: { offset: full_empire_object.TRADE_ROUTE_OPEN_OFFSET, kind: 'i32' },
+            trade_route_cost: { offset: full_empire_object.TRADE_ROUTE_COST_OFFSET, kind: 'i32' },
+            trade40: { offset: full_empire_object.TRADE40_OFFSET, kind: 'i32' },
+            trade25: { offset: full_empire_object.TRADE25_OFFSET, kind: 'i32' },
+            trade15: { offset: full_empire_object.TRADE15_OFFSET, kind: 'i32' },
+        });
+        this.defineArrays({
+            city_sells_resource: { offset: full_empire_object.CITY_SELLS_RESOURCE_OFFSET, kind: 'i32', length: 10 },
+            city_buys_resource: { offset: full_empire_object.CITY_BUYS_RESOURCE_OFFSET, kind: 'i32', length: 8 },
+        });
+        this.obj = new empire_object(store, base + full_empire_object.OBJ_OFFSET);
+        if (!shared) {
+            args.length >= 1 && (this.in_use = args[0]);
+            args.length >= 2 && (this.city_type = args[1]);
+            args.length >= 3 && (this.city_name_id = args[2]);
+            args.length >= 4 && (this.trade_route_open = args[3]);
+            args.length >= 5 && (this.trade_route_cost = args[4]);
+            if (args.length >= 6 && args[5]) {
+                for (let r: number = 0; r < 10; r++) {
+                    this.city_sells_resource[r] = args[5][r] ?? 0;
+                }
+            }
+            if (args.length >= 7 && args[6]) {
+                for (let r: number = 0; r < 8; r++) {
+                    this.city_buys_resource[r] = args[6][r] ?? 0;
+                }
+            }
+            args.length >= 8 && (this.trade40 = args[7]);
+            args.length >= 9 && (this.trade25 = args[8]);
+            args.length >= 10 && (this.trade15 = args[9]);
+            if (args.length >= 11 && args[10]) {
+                this.obj.id = args[10].id;
+                this.obj.type = args[10].type;
+                this.obj.animation_index = args[10].animation_index;
+                this.obj.x = args[10].x;
+                this.obj.y = args[10].y;
+                this.obj.width = args[10].width;
+                this.obj.height = args[10].height;
+                this.obj.image_id = args[10].image_id;
+                this.obj.expanded.x = args[10].expanded.x;
+                this.obj.expanded.y = args[10].expanded.y;
+                this.obj.expanded.image_id = args[10].expanded.image_id;
+                this.obj.distant_battle_travel_months = args[10].distant_battle_travel_months;
+                this.obj.trade_route_id = args[10].trade_route_id;
+                this.obj.invasion_path_id = args[10].invasion_path_id;
+                this.obj.invasion_years = args[10].invasion_years;
+            }
+        }
     }
 }
-let objects: full_empire_object[] = new Array(MAX_OBJECTS);
+const objectsStore = new ArrayBuffer(full_empire_object.SIZE * MAX_OBJECTS);
+let objects: full_empire_object[] = [];
+for (let i: number = 0; i < MAX_OBJECTS; i++) {
+    objects[i] = new full_empire_object(objectsStore, i * full_empire_object.SIZE);
+}
 function fix_image_ids() {
     let image_id: number = 0;
     for (let i: number = 0; i < MAX_OBJECTS; i++) {
@@ -165,58 +281,56 @@ export function empire_object_init_cities() {
             continue
         }
         let obj: full_empire_object = objects[i];
-        let city: empire_city | null = empire_city_get(route_index++);
-        if (city) {
-            city.in_use = 1;
-            city.type = obj.city_type;
-            city.name_id = obj.city_name_id;
-            if (obj.obj.trade_route_id < 0) {
-                obj.obj.trade_route_id = 0;
-            }
-            if (obj.obj.trade_route_id >= 20) {
-                obj.obj.trade_route_id = 19;
-            }
-            city.route_id = obj.obj.trade_route_id;
-            city.is_open = obj.trade_route_open;
-            city.cost_to_open = obj.trade_route_cost;
-            city.is_sea_trade = is_sea_trade_route(obj.obj.trade_route_id);
-            for (let resource: number = RESOURCE_MIN; resource < RESOURCE_MAX; resource++) {
-                city.sells_resource[resource] = 0;
-                city.buys_resource[resource] = 0;
-                if (city.type == EMPIRE_CITY_DISTANT_ROMAN
-                    || city.type == EMPIRE_CITY_DISTANT_FOREIGN
-                    || city.type == EMPIRE_CITY_VULNERABLE_ROMAN
-                    || city.type == EMPIRE_CITY_FUTURE_ROMAN) {
-                    continue
-                }
-                if (empire_object_city_sells_resource(i, resource)) {
-                    city.sells_resource[resource] = 1;
-                }
-                if (empire_object_city_buys_resource(i, resource)) {
-                    city.buys_resource[resource] = 1;
-                }
-                let amount: number;
-                switch (get_trade_amount_code(i, resource)) {
-                    case 1:
-                        amount = 15;
-                        break
-                    case 2:
-                        amount = 25;
-                        break
-                    case 3:
-                        amount = 40;
-                        break
-                    default: amount = 0
-                        break
-                }
-                trade_route_init(city.route_id, resource, amount);
-            }
-            city.trader_entry_delay = 4;
-            city.trader_figure_ids[0] = 0;
-            city.trader_figure_ids[1] = 0;
-            city.trader_figure_ids[2] = 0;
-            city.empire_object_id = i;
+        let city: empire_city = empire_city_get(route_index++);
+        city.in_use = 1;
+        city.type = obj.city_type;
+        city.name_id = obj.city_name_id;
+        if (obj.obj.trade_route_id < 0) {
+            obj.obj.trade_route_id = 0;
         }
+        if (obj.obj.trade_route_id >= 20) {
+            obj.obj.trade_route_id = 19;
+        }
+        city.route_id = obj.obj.trade_route_id;
+        city.is_open = obj.trade_route_open;
+        city.cost_to_open = obj.trade_route_cost;
+        city.is_sea_trade = is_sea_trade_route(obj.obj.trade_route_id);
+        for (let resource: number = RESOURCE_MIN; resource < RESOURCE_MAX; resource++) {
+            city.sells_resource[resource] = 0;
+            city.buys_resource[resource] = 0;
+            if (city.type == EMPIRE_CITY_DISTANT_ROMAN
+                || city.type == EMPIRE_CITY_DISTANT_FOREIGN
+                || city.type == EMPIRE_CITY_VULNERABLE_ROMAN
+                || city.type == EMPIRE_CITY_FUTURE_ROMAN) {
+                continue
+            }
+            if (empire_object_city_sells_resource(i, resource)) {
+                city.sells_resource[resource] = 1;
+            }
+            if (empire_object_city_buys_resource(i, resource)) {
+                city.buys_resource[resource] = 1;
+            }
+            let amount: number;
+            switch (get_trade_amount_code(i, resource)) {
+                case 1:
+                    amount = 15;
+                    break
+                case 2:
+                    amount = 25;
+                    break
+                case 3:
+                    amount = 40;
+                    break
+                default: amount = 0
+                    break
+            }
+            trade_route_init(city.route_id, resource, amount);
+        }
+        city.trader_entry_delay = 4;
+        city.trader_figure_ids[0] = 0;
+        city.trader_figure_ids[1] = 0;
+        city.trader_figure_ids[2] = 0;
+        city.empire_object_id = i;
     }
 }
 export function empire_object_init_distant_battle_travel_months(object_type: number) {
