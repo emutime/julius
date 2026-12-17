@@ -37,29 +37,29 @@ let ACCESS_RAMP_TILE_OFFSETS_BY_ORIENTATION: number[][] = [
 ];
 function is_clear_terrain(tile: map_tile, warning: Ref<number>) {
     let result: number = map_terrain_is(tile.grid_offset, TERRAIN_NOT_CLEAR ^ TERRAIN_ROAD) ? 0 : 1;
-    if (result == 0) {
+    if (result == 0 && warning) {
         warning.v = WARNING_EDITOR_CANNOT_PLACE;
     }
     return result;
 }
 function is_edge(tile: map_tile, warning: Ref<number>) {
-    let result: number = (tile.x == 0 || tile.y == 0 || tile.x == map_grid_width() - 1 || tile.y == map_grid_height() - 1) ? 0 : 1;
-    if (result == 0) {
+    let result: number = (tile.x == 0 || tile.y == 0 || tile.x == map_grid_width() - 1 || tile.y == map_grid_height() - 1) ? 1 : 0;
+    if (result == 0 && warning) {
         warning.v = WARNING_EDITOR_NEED_MAP_EDGE;
     }
     return result;
 }
 function is_water(tile: map_tile, warning: Ref<number>) {
-    let result: number = map_terrain_is(tile.grid_offset, TERRAIN_WATER) ? 0 : 1;
-    if (!result) {
+    let result: number = map_terrain_is(tile.grid_offset, TERRAIN_WATER) ? 1 : 0;
+    if (result == 0 && warning) {
         warning.v = WARNING_EDITOR_NEED_OPEN_WATER;
     }
     return result;
 }
 function is_deep_water(tile: map_tile, warning: Ref<number>) {
     let result: number = (map_terrain_is(tile.grid_offset, TERRAIN_WATER) &&
-        map_terrain_count_directly_adjacent_with_type(tile.grid_offset, TERRAIN_WATER) == 4) ? 0 : 1;
-    if (result == 0) {
+        map_terrain_count_directly_adjacent_with_type(tile.grid_offset, TERRAIN_WATER) == 4) ? 1 : 0;
+    if (result == 0 && warning) {
         warning.v = WARNING_EDITOR_NEED_OPEN_WATER;
     }
     return result;
@@ -147,5 +147,5 @@ export function editor_tool_can_place_building(tile: map_tile, num_tiles: number
             }
         }
     }
-    return !blocked;
+    return blocked ? 0 : 1;
 }
