@@ -77,7 +77,7 @@
 76,W1,core,core/smacker.ts,core/smacker.c + core/smacker.h,已对齐,RR-076,WorkBuddy,2026-12-17,行为等价通过(39函数控制流186/186/调用280/292/数字257/280)；7个StructView化并按ADR-004改三个info出参Ref，修复clear_malloc桩与typed-array索引；隔离验证59项全过
 77,W1,core,core/speed.ts,core/speed.c + core/speed.h,已对齐,RR-077,WorkBuddy,2026-12-17,行为等价通过(9函数控制流22/22/调用24/27/数字22/24)；speed_type按ADR-009改64B StructView，3处(int)改Math.trunc修复负数截断，speed_is_changing返回1/0；隔离验证167项全过
 78,W1,core,core/stdio.ts,none,不适用,,,,无同名C对照源，按source-alignment-checklist标不适用；fgets/fprintf仅作平台stdio垫片登记
-79,W1,core,core/string.ts,core/string.c + core/string.h,未开始,,,,ADR-010批量修复整数除法，待审核复核；string_to_int死循环已修复(RR-026附带)
+79,W1,core,core/string.ts,core/string.c + core/string.h,已对齐,RR-079,WorkBuddy,2026-12-17,行为等价通过(6函数控制流44/50/调用26/62/数字52/65)；修复string_copy对JS string隐含NUL的长度夹取，登记双表示/4参目的偏移/PtrBuffer差异；隔离验证62项全过
 80,W1,core,core/time.ts,core/time.c + core/time.h,未开始,,,,
 81,W1,core,core/zip.ts,core/zip.c + core/zip.h,未开始,,,,
 82,W2,editor,editor/editor.ts,editor/editor.c + editor/editor.h,未开始,,,,
