@@ -15,7 +15,7 @@ let EDITOR_FILES: string[] = [
 ];
 
 const MAX_EDITOR_FILES = 9;
-let is_active: number;
+let is_active: number = 0;
 
 export function editor_is_present() {
     for (let i: number = 0; i < MAX_EDITOR_FILES; i++) {
