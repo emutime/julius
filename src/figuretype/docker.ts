@@ -105,7 +105,7 @@ function try_export_resource(building_id: number, resource: number, city_id: num
 function get_closest_warehouse_for_import(x: number, y: number, city_id: number, distance_from_entry: number, road_network_id: number, warehouse: map_point, import_resource: Ref<number>) {
     let importable: boolean[] = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
     for (let r: number = RESOURCE_MIN; r < RESOURCE_MAX; r++) {
-        importable[r] = empire_can_import_resource_from_city(city_id, r);
+        importable[r] = empire_can_import_resource_from_city(city_id, r) === 1;
     }
     let resource: number = city_trade_next_docker_import_resource();
     for (let i: number = RESOURCE_MIN; i < RESOURCE_MAX && !importable[resource]; i++) {
@@ -166,7 +166,7 @@ function get_closest_warehouse_for_import(x: number, y: number, city_id: number,
 function get_closest_warehouse_for_export(x: number, y: number, city_id: number, distance_from_entry: number, road_network_id: number, warehouse: map_point, export_resource: Ref<number>) {
     let exportable: boolean[] = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
     for (let r: number = RESOURCE_MIN; r < RESOURCE_MAX; r++) {
-        exportable[r] = empire_can_export_resource_to_city(city_id, r);
+        exportable[r] = empire_can_export_resource_to_city(city_id, r) === 1;
     }
     let resource: number = city_trade_next_docker_export_resource();
     for (let i: number = RESOURCE_MIN; i < RESOURCE_MAX && !exportable[resource]; i++) {

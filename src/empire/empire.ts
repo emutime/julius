@@ -1,5 +1,3 @@
-
-;
 import { building_count_industry_active } from 'building/count';
 import { resource_trade_status } from 'city/constants';
 import { city_population } from 'city/population';
@@ -13,7 +11,7 @@ import { empire_city, empire_city_get } from 'empire/city';
 import { empire_object, empire_object_get_closest, empire_object_get_our_city, empire_object_init_cities, empire_object_load } from 'empire/object';
 import { trade_route_limit_reached } from 'empire/trade_route';
 import { resource_type } from 'game/resource';
-import { memset, Ref } from '../../ext/crt';
+import { memset, Ref, StructView } from '../../ext/crt';
 import RESOURCE_NONE = resource_type.RESOURCE_NONE;
 import RESOURCE_WHEAT = resource_type.RESOURCE_WHEAT;
 import RESOURCE_VEGETABLES = resource_type.RESOURCE_VEGETABLES;
@@ -47,22 +45,45 @@ import EMPIRE_HEIGHT = empire.EMPIRE_HEIGHT;
 import EMPIRE_HEADER_SIZE = empire.EMPIRE_HEADER_SIZE;
 import EMPIRE_DATA_SIZE = empire.EMPIRE_DATA_SIZE;
 
-export class unnamed23_8 {
-    public initial_scroll_x: number = 0;
-    public initial_scroll_y: number = 0;
-    public scroll_x: number = 0;
-    public scroll_y: number = 0;
-    public selected_object: number = 0;
-    public viewport_width: number = 0;
-    public viewport_height: number = 0;
+export class unnamed23_8 extends StructView {
+    public static readonly INITIAL_SCROLL_X_OFFSET = 0;
+    public static readonly INITIAL_SCROLL_Y_OFFSET = 4;
+    public static readonly SCROLL_X_OFFSET = 8;
+    public static readonly SCROLL_Y_OFFSET = 12;
+    public static readonly SELECTED_OBJECT_OFFSET = 16;
+    public static readonly VIEWPORT_WIDTH_OFFSET = 20;
+    public static readonly VIEWPORT_HEIGHT_OFFSET = 24;
+    public static readonly SIZE = 28;
+    declare public initial_scroll_x: number;
+    declare public initial_scroll_y: number;
+    declare public scroll_x: number;
+    declare public scroll_y: number;
+    declare public selected_object: number;
+    declare public viewport_width: number;
+    declare public viewport_height: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.initial_scroll_x = args[0]);
-        args.length >= 2 && (this.initial_scroll_y = args[1]);
-        args.length >= 3 && (this.scroll_x = args[2]);
-        args.length >= 4 && (this.scroll_y = args[3]);
-        args.length >= 5 && (this.selected_object = args[4]);
-        args.length >= 6 && (this.viewport_width = args[5]);
-        args.length >= 7 && (this.viewport_height = args[6]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(unnamed23_8.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, unnamed23_8.SIZE);
+        this.defineScalars({
+            initial_scroll_x: { offset: unnamed23_8.INITIAL_SCROLL_X_OFFSET, kind: 'i32' },
+            initial_scroll_y: { offset: unnamed23_8.INITIAL_SCROLL_Y_OFFSET, kind: 'i32' },
+            scroll_x: { offset: unnamed23_8.SCROLL_X_OFFSET, kind: 'i32' },
+            scroll_y: { offset: unnamed23_8.SCROLL_Y_OFFSET, kind: 'i32' },
+            selected_object: { offset: unnamed23_8.SELECTED_OBJECT_OFFSET, kind: 'i32' },
+            viewport_width: { offset: unnamed23_8.VIEWPORT_WIDTH_OFFSET, kind: 'i32' },
+            viewport_height: { offset: unnamed23_8.VIEWPORT_HEIGHT_OFFSET, kind: 'i32' },
+        });
+        if (!shared) {
+            args.length >= 1 && (this.initial_scroll_x = args[0]);
+            args.length >= 2 && (this.initial_scroll_y = args[1]);
+            args.length >= 3 && (this.scroll_x = args[2]);
+            args.length >= 4 && (this.scroll_y = args[3]);
+            args.length >= 5 && (this.selected_object = args[4]);
+            args.length >= 6 && (this.viewport_width = args[5]);
+            args.length >= 7 && (this.viewport_height = args[6]);
+        }
     }
 }
 let data: unnamed23_8 = new unnamed23_8();
@@ -70,9 +91,9 @@ export function empire_load(is_custom_scenario: number, empire_id: number) {
     let raw_data: Uint8Array = new Uint8Array(EMPIRE_DATA_SIZE);
     let filename: string = is_custom_scenario ? "c32.emp" : "c3.emp";
     if (!io_read_file_part_into_buffer(filename, NOT_LOCALIZED, raw_data, 4, 32 * empire_id)) {
-        memset(raw_data, 0);
+        memset(raw_data, 0, 4);
     }
-    let buf: buffer;
+    let buf: buffer = new buffer();
     buffer_init(buf, raw_data, 4);
     data.initial_scroll_x = buffer_read_i16(buf);
     data.initial_scroll_y = buffer_read_i16(buf);
@@ -141,15 +162,15 @@ export function empire_select_object(x: number, y: number) {
 export function empire_can_export_resource_to_city(city_id: number, resource: number) {
     let city: empire_city = empire_city_get(city_id);
     if (city_id && trade_route_limit_reached(city.route_id, resource)) {
-        return false;
+        return 0;
     }
     if (city_resource_count(resource) <= city_resource_export_over(resource)) {
-        return false;
+        return 0;
     }
     if (city_id == 0 || city.buys_resource[resource]) {
-        return city_resource_trade_status(resource) == TRADE_STATUS_EXPORT;
+        return city_resource_trade_status(resource) == TRADE_STATUS_EXPORT ? 1 : 0;
     } else {
-        return false;
+        return 0;
     }
 }
 function get_max_stock_for_population() {
@@ -167,13 +188,13 @@ function get_max_stock_for_population() {
 export function empire_can_import_resource_from_city(city_id: number, resource: number) {
     let city: empire_city = empire_city_get(city_id);
     if (!city.sells_resource[resource]) {
-        return false;
+        return 0;
     }
     if (city_resource_trade_status(resource) != TRADE_STATUS_IMPORT) {
-        return false;
+        return 0;
     }
     if (trade_route_limit_reached(city.route_id, resource)) {
-        return false;
+        return 0;
     }
     let in_stock: number = city_resource_count(resource);
     let max_in_stock: number = 0;
@@ -212,7 +233,7 @@ export function empire_can_import_resource_from_city(city_id: number, resource: 
     if (finished_good) {
         max_in_stock = 2 + 2 * building_count_industry_active(finished_good);
     }
-    return in_stock < max_in_stock ? true : false;
+    return in_stock < max_in_stock ? 1 : 0;
 }
 export function empire_save_state(buf: buffer) {
     buffer_write_i32(buf, data.scroll_x);

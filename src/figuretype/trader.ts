@@ -263,12 +263,12 @@ function get_closest_warehouse(f: figure, x: number, y: number, city_id: number,
     exportable[RESOURCE_NONE] = false;
     importable[RESOURCE_NONE] = false;
     for (let r: number = RESOURCE_MIN; r < RESOURCE_MAX; r++) {
-        exportable[r] = empire_can_export_resource_to_city(city_id, r);
+        exportable[r] = empire_can_export_resource_to_city(city_id, r) === 1;
         if (f.trader_amount_bought >= 8) {
             exportable[r] = false;
         }
         if (city_id) {
-            importable[r] = empire_can_import_resource_from_city(city_id, r);
+            importable[r] = empire_can_import_resource_from_city(city_id, r) === 1;
         } else {
             importable[r] = false;
         }
