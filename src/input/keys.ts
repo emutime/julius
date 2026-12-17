@@ -207,7 +207,7 @@ export function key_combination_from_name(name: string, key: key_type, modifiers
     return 1;
 }
 function can_display(key_name: string) {
-    if (!encoding_can_display(key_name.charCodeAt(0))) {
+    if (!encoding_can_display(key_name)) {
         return 0;
     }
 

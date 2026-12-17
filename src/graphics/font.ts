@@ -1,4 +1,6 @@
-import { encoding_japanese_sjis_to_image_id, encoding_trad_chinese_big5_to_image_id, encoding_type } from 'core/encoding';
+import { encoding_type } from 'core/encoding';
+import { encoding_japanese_sjis_to_image_id } from 'core/encoding_japanese';
+import { encoding_trad_chinese_big5_to_image_id } from 'core/encoding_trad_chinese';
 import { string_from_bytes } from 'core/string';
 import { IMAGE_FONT_MULTIBYTE_JAPANESE_MAX_CHARS, IMAGE_FONT_MULTIBYTE_KOREAN_MAX_CHARS, IMAGE_FONT_MULTIBYTE_OFFSET, IMAGE_FONT_MULTIBYTE_SIMP_CHINESE_MAX_CHARS, IMAGE_FONT_MULTIBYTE_TRAD_CHINESE_MAX_CHARS } from 'core/image';
 import { Ref } from '../../ext/crt';
