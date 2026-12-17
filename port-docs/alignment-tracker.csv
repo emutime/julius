@@ -69,7 +69,7 @@
 68,W1,core,core/image.ts,core/image.c + core/image.h,已对齐,RR-068,WorkBuddy,2026-12-17,行为等价通过(31函数控制流173/174/调用238/266/数字218/217)；修正10处常量错误、draw/image/unnamed125_8改StructView(32B/60B/668676B)、补齐convert/字体/external与image_data视图；隔离验证169项全过
 69,W1,core,core/image_group.ts,core/image_group.h,已对齐,RR-069,WorkBuddy,2026-12-17,行为等价通过(0函数；237个枚举项名称数值与image_group.h逐项一致)；删首行空行；隔离验证241项全过
 70,W1,core,core/image_group_editor.ts,core/image_group_editor.h,已对齐,RR-070,WorkBuddy,2026-12-17,行为等价通过(0函数；10个枚举项名称数值与image_group_editor.h逐项一致)；删首行空行；隔离验证11项全过
-71,W1,core,core/io.ts,core/io.c + core/io.h,未开始,,,,
+71,W1,core,core/io.ts,core/io.c + core/io.h,已对齐,RR-071,WorkBuddy,2026-12-17,行为等价通过(3函数控制流15/15/调用24/24/数字11/11)；清理重复FILE类型导出与未用导入；4个stdio垫片登记为范围外桩；隔离验证49项全过
 72,W1,core,core/lang.ts,core/lang.c + core/lang.h,未开始,,,,
 73,W1,core,core/locale.ts,core/locale.c + core/locale.h,未开始,,,,
 74,W1,core,core/log.ts,core/log.h,未开始,,,,
