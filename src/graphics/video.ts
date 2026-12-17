@@ -76,29 +76,29 @@ function load_smk(filename: string) {
     if (!data.s) {
         return 0;
     }
-    let width: number
-    let height: number
-    let y_scale: number
-    let micros_per_frame: number;
-    smacker_get_frames_info(data.s, 0, micros_per_frame);
+    const width: Ref<number> = new Ref(0);
+    const height: Ref<number> = new Ref(0);
+    const y_scale: Ref<number> = new Ref(0);
+    const micros_per_frame: Ref<number> = new Ref(0);
+    smacker_get_frames_info(data.s, null, micros_per_frame);
     smacker_get_video_info(data.s, width, height, y_scale);
-    data.video.width = width;
-    data.video.height = y_scale == SMACKER_Y_SCALE_NONE ? height : height * 2;
-    data.video.y_scale = y_scale;
+    data.video.width = width.v;
+    data.video.height = y_scale.v == SMACKER_Y_SCALE_NONE ? height.v : height.v * 2;
+    data.video.y_scale = y_scale.v;
     data.video.current_frame = 0;
-    data.video.micros_per_frame = micros_per_frame;
+    data.video.micros_per_frame = micros_per_frame.v;
     data.audio.has_audio = 0;
     if (setting_sound(SOUND_EFFECTS).enabled) {
-        let has_track: number
-        let channels: number
-        let bitdepth: number
-        let rate: number;
+        const has_track: Ref<number> = new Ref(0);
+        const channels: Ref<number> = new Ref(0);
+        const bitdepth: Ref<number> = new Ref(0);
+        const rate: Ref<number> = new Ref(0);
         smacker_get_audio_info(data.s, 0, has_track, channels, bitdepth, rate);
-        if (has_track) {
+        if (has_track.v) {
             data.audio.has_audio = 1;
-            data.audio.bitdepth = bitdepth;
-            data.audio.channels = channels;
-            data.audio.rate = rate;
+            data.audio.bitdepth = bitdepth.v;
+            data.audio.channels = channels.v;
+            data.audio.rate = rate.v;
         }
     }
     if (smacker_first_frame(data.s) != SMACKER_FRAME_OK) {
@@ -196,14 +196,14 @@ export function video_draw(x_offset: number, y_offset: number) {
     if (!clip.is_visible) {
         return;
     }
-    let frame: number = smacker_get_frame_video(data.s);
-    let pal = smacker_get_frame_palette(data.s);
+    const frame: Uint8Array = smacker_get_frame_video(data.s);
+    const pal: Uint32Array = smacker_get_frame_palette(data.s);
     if (frame && pal) {
         for (let y: number = clip.clipped_pixels_top; y < clip.visible_pixels_y; y++) {
             let pixel: color_t = graphics_get_pixel(
                 x_offset + clip.clipped_pixels_left, y + y_offset + clip.clipped_pixels_top);
-            let video_y: number = data.video.y_scale == SMACKER_Y_SCALE_NONE ? y : Math.trunc(y / 2);
-            let line: number = frame + (video_y * data.video.width);
+            const video_y: number = data.video.y_scale == SMACKER_Y_SCALE_NONE ? y : Math.trunc(y / 2);
+            const line: Uint8Array = frame.subarray(video_y * data.video.width);
             for (let x: number = clip.clipped_pixels_left; x < clip.visible_pixels_x; x++) {
                 pixel = ALPHA_OPAQUE | pal[line[x]];
                 ++pixel;
@@ -217,8 +217,8 @@ export function video_draw_fullscreen() {
     }
     let s_width: number = screen_width();
     let s_height: number = screen_height();
-    let frame: number = smacker_get_frame_video(data.s);
-    let pal = smacker_get_frame_palette(data.s);
+    const frame: Uint8Array = smacker_get_frame_video(data.s);
+    const pal: Uint32Array = smacker_get_frame_palette(data.s);
     if (frame && pal) {
         let scale_w: number = s_width / data.video.width;
         let scale_h: number = s_height / data.video.height * (data.video.y_scale == SMACKER_Y_SCALE_NONE ? 1 : 2);
@@ -234,8 +234,8 @@ export function video_draw_fullscreen() {
         for (let y: number = clip.clipped_pixels_top; y < video_height - clip.clipped_pixels_bottom; y++) {
             let pixel: color_t = graphics_get_pixel(x_offset + clip.clipped_pixels_left, y_offset + y);
             let x_max: number = video_width - clip.clipped_pixels_right;
-            let video_y: number = Math.floor((data.video.y_scale == SMACKER_Y_SCALE_NONE ? y : y / 2) / scale);
-            let line: number = frame + (video_y * data.video.width);
+            const video_y: number = Math.floor((data.video.y_scale == SMACKER_Y_SCALE_NONE ? y : y / 2) / scale);
+            const line: Uint8Array = frame.subarray(video_y * data.video.width);
             for (let x: number = clip.clipped_pixels_left; x < x_max; x++) {
                 pixel = ALPHA_OPAQUE | pal[line[Math.floor(x / scale)]];
                 ++pixel;

@@ -24,13 +24,13 @@ export function sound_device_stop_channel(channel: number): void {}
  * @param data First chunk of music data
  * @param len Length of data
  */
-export function sound_device_use_custom_music_player(bitdepth: number, num_channels: number, rate: number, data: number[], len: number): void {}
+export function sound_device_use_custom_music_player(bitdepth: number, num_channels: number, rate: number, data: ArrayLike<number>, len: number): void {}
 
 /**
  * Writes custom music data
  * @param data Music data
  * @param len Length
  */
-export function sound_device_write_custom_music_data(data: number[], len: number): void {}
+export function sound_device_write_custom_music_data(data: ArrayLike<number>, len: number): void {}
 
 export function sound_device_use_default_music_player(): void {}
