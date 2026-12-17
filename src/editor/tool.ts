@@ -1,4 +1,3 @@
-
 import { building, building_create } from 'building/building';
 import { building_construction_place_road } from 'building/construction_routed';
 import { building_type } from 'building/type';
@@ -21,7 +20,7 @@ import { map_tiles_update_all_elevation_editor, map_tiles_update_all_empty_land,
 import { scenario_editor_earthquake_severity } from 'scenario/editor_events';
 import { scenario_editor_set_earthquake_point, scenario_editor_set_entry_point, scenario_editor_set_exit_point, scenario_editor_set_fishing_point, scenario_editor_set_herd_point, scenario_editor_set_invasion_point, scenario_editor_set_river_entry_point, scenario_editor_set_river_exit_point, scenario_editor_updated_terrain } from 'scenario/editor_map';
 import { widget_minimap_invalidate } from 'widget/minimap';
-import { Ref } from '../../ext/crt';
+import { Ref, StructView } from '../../ext/crt';
 export const enum tool_type {
     TOOL_GRASS = 0,
     TOOL_TREES = 1,
@@ -65,7 +64,7 @@ import TOOL_NATIVE_HUT = tool_type.TOOL_NATIVE_HUT;
 import TOOL_NATIVE_CENTER = tool_type.TOOL_NATIVE_CENTER;
 import TOOL_NATIVE_FIELD = tool_type.TOOL_NATIVE_FIELD;
 import TOOL_FISHING_POINT = tool_type.TOOL_FISHING_POINT;
-import TOOL_HERD_POINT = tool_type.TOOL_HERD_POINT;;
+import TOOL_HERD_POINT = tool_type.TOOL_HERD_POINT;
 import GROUP_TERRAIN_ACCESS_RAMP = group_terrain.GROUP_TERRAIN_ACCESS_RAMP;
 import GROUP_EDITOR_BUILDING_CROPS = group_editor.GROUP_EDITOR_BUILDING_CROPS;
 import GROUP_EDITOR_BUILDING_NATIVE = group_editor.GROUP_EDITOR_BUILDING_NATIVE;
@@ -89,22 +88,49 @@ import WARNING_EDITOR_NO_EARTHQUAKE_SCHEDULED = warning_type.WARNING_EDITOR_NO_E
 
 const TERRAIN_PAINT_MASK = ~(TERRAIN_TREE | TERRAIN_ROCK | TERRAIN_WATER | TERRAIN_BUILDING | TERRAIN_SHRUB | TERRAIN_GARDEN | TERRAIN_ROAD | TERRAIN_MEADOW)
 
-export class unnamed26_8 {
-    public active: number = 0;
-    public type: tool_type = null;
-    public id: number = 0;
-    public brush_size: number = 0;
-    public build_in_progress: number = 0;
-    public start_elevation: number = 0;
-    public start_tile: map_tile = null;
+export class unnamed26_8 extends StructView {
+    public static readonly ACTIVE_OFFSET = 0;
+    public static readonly TYPE_OFFSET = 4;
+    public static readonly ID_OFFSET = 8;
+    public static readonly BRUSH_SIZE_OFFSET = 12;
+    public static readonly BUILD_IN_PROGRESS_OFFSET = 16;
+    public static readonly START_ELEVATION_OFFSET = 20;
+    public static readonly START_TILE_OFFSET = 24;
+    public static readonly SIZE = 36;
+    public start_tile: map_tile;
+    declare public active: number;
+    declare public type: tool_type;
+    declare public id: number;
+    declare public brush_size: number;
+    declare public build_in_progress: number;
+    declare public start_elevation: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.active = args[0]);
-        args.length >= 2 && (this.type = args[1]);
-        args.length >= 3 && (this.id = args[2]);
-        args.length >= 4 && (this.brush_size = args[3]);
-        args.length >= 5 && (this.build_in_progress = args[4]);
-        args.length >= 6 && (this.start_elevation = args[5]);
-        args.length >= 7 && (this.start_tile = args[6]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(unnamed26_8.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, unnamed26_8.SIZE);
+        this.defineScalars({
+            active: { offset: unnamed26_8.ACTIVE_OFFSET, kind: 'i32' },
+            type: { offset: unnamed26_8.TYPE_OFFSET, kind: 'i32' },
+            id: { offset: unnamed26_8.ID_OFFSET, kind: 'i32' },
+            brush_size: { offset: unnamed26_8.BRUSH_SIZE_OFFSET, kind: 'i32' },
+            build_in_progress: { offset: unnamed26_8.BUILD_IN_PROGRESS_OFFSET, kind: 'i32' },
+            start_elevation: { offset: unnamed26_8.START_ELEVATION_OFFSET, kind: 'i32' },
+        });
+        this.start_tile = new map_tile(store, base + unnamed26_8.START_TILE_OFFSET);
+        if (!shared) {
+            args.length >= 1 && (this.active = args[0]);
+            args.length >= 2 && (this.type = args[1]);
+            args.length >= 3 && (this.id = args[2]);
+            args.length >= 4 && (this.brush_size = args[3]);
+            args.length >= 5 && (this.build_in_progress = args[4]);
+            args.length >= 6 && (this.start_elevation = args[5]);
+            if (args.length >= 7 && args[6]) {
+                this.start_tile.x = args[6].x;
+                this.start_tile.y = args[6].y;
+                this.start_tile.grid_offset = args[6].grid_offset;
+            }
+        }
     }
 }
 let data: unnamed26_8 = new unnamed26_8(0, TOOL_GRASS, 0, 3, 0);
@@ -155,7 +181,7 @@ export function editor_tool_foreach_brush_tile(callback: (user_data: map_tile, d
     }
 }
 export function editor_tool_is_updatable() {
-    return data.type == TOOL_ROAD;
+    return data.type == TOOL_ROAD ? 1 : 0;
 }
 export function editor_tool_is_in_use() {
     return data.build_in_progress;
@@ -166,7 +192,9 @@ export function editor_tool_start_use(tile: map_tile) {
     }
     data.build_in_progress = 1;
     data.start_elevation = map_elevation_at(tile.grid_offset);
-    data.start_tile = tile;
+    data.start_tile.x = tile.x;
+    data.start_tile.y = tile.y;
+    data.start_tile.grid_offset = tile.grid_offset;
     if (data.type == TOOL_ROAD) {
         game_undo_start_build(BUILDING_ROAD);
         map_routing_update_land();
@@ -389,8 +417,7 @@ function place_building(tile: map_tile) {
         default:
             return
     }
-    let blocked_tiles: boolean[] = new Array(size * size).fill(false);
-    if (editor_tool_can_place_building(tile, size * size, blocked_tiles)) {
+    if (editor_tool_can_place_building(tile, size * size, null)) {
         let b: building = building_create(type, tile.x, tile.y);
         map_building_tiles_add(b.id, tile.x, tile.y, size, image_id, TERRAIN_BUILDING);
         scenario_editor_updated_terrain();
