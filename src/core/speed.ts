@@ -1,6 +1,7 @@
+import { time_get_millis, time_millis } from 'core/time';
+import { StructView } from '../../ext/crt';
+
 export const SPEED_CHANGE_IMMEDIATE = 0;
-import { time_millis } from 'core/time';
-import { time_get_millis } from 'core/time';
 export enum speed_direction {
     SPEED_DIRECTION_NEGATIVE = -1,
     SPEED_DIRECTION_STOPPED = 0,
@@ -9,28 +10,57 @@ export enum speed_direction {
 const SPEED_DIRECTION_NEGATIVE = speed_direction.SPEED_DIRECTION_NEGATIVE;
 const SPEED_DIRECTION_STOPPED = speed_direction.SPEED_DIRECTION_STOPPED;
 const SPEED_DIRECTION_POSITIVE = speed_direction.SPEED_DIRECTION_POSITIVE;
-export class speed_type {
-    public start_time: time_millis = null;
-    public total_time: time_millis = null;
-    public last_speed_check: time_millis = null;
-    public speed_difference: number = 0;
-    public desired_speed: number = 0;
-    public current_speed: number = 0;
-    public adjusted_current_speed: number = 0;
-    public cumulative_delta: number = 0;
-    public fine_position: number = 0;
-    public adjust_for_time: number = 0;
+export class speed_type extends StructView {
+    public static readonly START_TIME_OFFSET = 0;
+    public static readonly TOTAL_TIME_OFFSET = 4;
+    public static readonly LAST_SPEED_CHECK_OFFSET = 8;
+    public static readonly SPEED_DIFFERENCE_OFFSET = 12;
+    public static readonly DESIRED_SPEED_OFFSET = 20;
+    public static readonly CURRENT_SPEED_OFFSET = 28;
+    public static readonly ADJUSTED_CURRENT_SPEED_OFFSET = 36;
+    public static readonly CUMULATIVE_DELTA_OFFSET = 44;
+    public static readonly FINE_POSITION_OFFSET = 52;
+    public static readonly ADJUST_FOR_TIME_OFFSET = 60;
+    public static readonly SIZE = 64;
+    declare public start_time: time_millis;
+    declare public total_time: time_millis;
+    declare public last_speed_check: time_millis;
+    declare public speed_difference: number;
+    declare public desired_speed: number;
+    declare public current_speed: number;
+    declare public adjusted_current_speed: number;
+    declare public cumulative_delta: number;
+    declare public fine_position: number;
+    declare public adjust_for_time: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.start_time = args[0]);
-        args.length >= 2 && (this.total_time = args[1]);
-        args.length >= 3 && (this.last_speed_check = args[2]);
-        args.length >= 4 && (this.speed_difference = args[3]);
-        args.length >= 5 && (this.desired_speed = args[4]);
-        args.length >= 6 && (this.current_speed = args[5]);
-        args.length >= 7 && (this.adjusted_current_speed = args[6]);
-        args.length >= 8 && (this.cumulative_delta = args[7]);
-        args.length >= 9 && (this.fine_position = args[8]);
-        args.length >= 10 && (this.adjust_for_time = args[9]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(speed_type.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, speed_type.SIZE);
+        this.defineScalars({
+            start_time: { offset: speed_type.START_TIME_OFFSET, kind: 'u32' },
+            total_time: { offset: speed_type.TOTAL_TIME_OFFSET, kind: 'u32' },
+            last_speed_check: { offset: speed_type.LAST_SPEED_CHECK_OFFSET, kind: 'u32' },
+            speed_difference: { offset: speed_type.SPEED_DIFFERENCE_OFFSET, kind: 'f64' },
+            desired_speed: { offset: speed_type.DESIRED_SPEED_OFFSET, kind: 'f64' },
+            current_speed: { offset: speed_type.CURRENT_SPEED_OFFSET, kind: 'f64' },
+            adjusted_current_speed: { offset: speed_type.ADJUSTED_CURRENT_SPEED_OFFSET, kind: 'f64' },
+            cumulative_delta: { offset: speed_type.CUMULATIVE_DELTA_OFFSET, kind: 'f64' },
+            fine_position: { offset: speed_type.FINE_POSITION_OFFSET, kind: 'f64' },
+            adjust_for_time: { offset: speed_type.ADJUST_FOR_TIME_OFFSET, kind: 'i32' },
+        });
+        if (!shared) {
+            args.length >= 1 && (this.start_time = args[0]);
+            args.length >= 2 && (this.total_time = args[1]);
+            args.length >= 3 && (this.last_speed_check = args[2]);
+            args.length >= 4 && (this.speed_difference = args[3]);
+            args.length >= 5 && (this.desired_speed = args[4]);
+            args.length >= 6 && (this.current_speed = args[5]);
+            args.length >= 7 && (this.adjusted_current_speed = args[6]);
+            args.length >= 8 && (this.cumulative_delta = args[7]);
+            args.length >= 9 && (this.fine_position = args[8]);
+            args.length >= 10 && (this.adjust_for_time = args[9]);
+        }
     }
 }
 const FRAME_TIME = 16.67;
@@ -84,9 +114,9 @@ export function speed_get_current_direction(speed: speed_type) {
     return (speed.current_speed > 0) ? SPEED_DIRECTION_POSITIVE : SPEED_DIRECTION_NEGATIVE;
 }
 function handle_fine_position(speed: speed_type, delta: number) {
-    let delta_rounded: number = Math.floor(delta);
+    let delta_rounded: number = Math.trunc(delta);
     speed.fine_position += delta - delta_rounded;
-    let extra_position: number = Math.floor(speed.fine_position);
+    let extra_position: number = Math.trunc(speed.fine_position);
     speed.fine_position -= extra_position;
     return delta_rounded + extra_position;
 }
@@ -110,7 +140,7 @@ export function speed_get_delta(speed: speed_type) {
                 speed.current_speed, speed.adjust_for_time, speed.last_speed_check);
         } else {
             let full_delta: number = speed.speed_difference * (speed.total_time / FRAME_TIME);
-            let exponent: number = Math.exp(-(Math.floor(elapsed)) / speed.total_time);
+            let exponent: number = Math.exp(-Math.trunc(elapsed) / speed.total_time);
             delta = full_delta - full_delta * exponent - speed.cumulative_delta;
             speed.cumulative_delta += delta;
             delta += desired;
@@ -122,5 +152,5 @@ export function speed_get_delta(speed: speed_type) {
     return handle_fine_position(speed, delta);
 }
 export function speed_is_changing(speed: speed_type) {
-    return speed.current_speed != speed.desired_speed;
+    return speed.current_speed != speed.desired_speed ? 1 : 0;
 }
