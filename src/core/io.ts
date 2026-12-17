@@ -1,11 +1,8 @@
-export type FILE = any;
 import { localized } from 'core/dir';
 import NOT_LOCALIZED = localized.NOT_LOCALIZED;
-import { dir_listing } from 'core/dir';
 import { dir_get_file } from 'core/dir';
 import { file_open } from 'core/file';
 import { file_close } from 'core/file';
-import { Ref } from '../../ext/crt';
 
 export const SEEK_SET = 0;
 export const SEEK_END = 2;
