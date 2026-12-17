@@ -89,7 +89,7 @@
 88,W2,empire,empire/trade_prices.ts,empire/trade_prices.c + empire/trade_prices.h,已对齐,RR-088,WorkBuddy,2026-12-17,行为等价通过(6函数控制流10/10/调用9/9/数字10/10)；trade_price按ADR-009改8B共享StructView，修复reset默认值对象引用别名污染；隔离验证11项全过
 89,W2,empire,empire/trade_route.ts,empire/trade_route.c + empire/trade_route.h,已对齐,RR-089,WorkBuddy,2026-12-17,行为等价通过(10函数控制流26/26/调用11/11/数字22/24)；route_resource按ADR-009改8B共享StructView，静态20x16连续backing，limit_reached返回1/0；隔离验证15项全过
 90,W2,empire,empire/type.ts,empire/type.h,已对齐,RR-090,WorkBuddy,2026-12-17,14个枚举值与C头文件逐项一致；删除首部空行；隔离验证14项全过
-91,W2,figure,figure/action.ts,figure/action.c + figure/action.h,未开始,,,,
+91,W2,figure,figure/action.ts,figure/action.c + figure/action.h,已对齐,RR-091,WorkBuddy,2026-12-18,行为等价通过(2函数控制流6/6/调用11/11/数字4/4)；121枚举值与80项回调表逐项一致；源码无需修改；隔离验证15项全过
 92,W2,figure,figure/combat.ts,figure/combat.c + figure/combat.h,未开始,,,,
 93,W2,figure,figure/enemy_army.ts,figure/enemy_army.c + figure/enemy_army.h,未开始,,,,
 94,W2,figure,figure/figure.ts,figure/figure.c + figure/figure.h,未开始,,,,
