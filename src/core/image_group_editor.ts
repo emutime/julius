@@ -1,4 +1,3 @@
-
 export const enum group_editor {
     GROUP_EDITOR_SCENARIO_IMAGE = 22,
     GROUP_EDITOR_BUILDING_CROPS = 23,
