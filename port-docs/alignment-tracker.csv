@@ -66,7 +66,7 @@
 65,W1,core,core/encoding.ts,core/encoding.c + core/encoding.h,已对齐,RR-065,WorkBuddy,2026-12-17,行为等价通过(21函数控制流146/153/调用101/115/数字190/199)；补齐10个缺失函数与表驱动转换；3个struct按ADR-009改StructView；CJK子模块占位并补台账318-321；隔离验证143项全过
 66,W1,core,core/file.ts,core/file.c + core/file.h,已对齐,RR-066,WorkBuddy,2026-12-17,行为等价通过(8函数控制流18/25/调用13/36/数字20/43)；修复首点扩展名语义与change_extension数组写回偏移等；隔离验证68项全过
 67,W1,core,core/hotkey_config.ts,core/hotkey_config.c + core/hotkey_config.h,已对齐,RR-067,WorkBuddy,2026-12-17,行为等价通过(11函数控制流30/32/调用111/114/数字26/29)；修复MAX_MAPPINGS=126、hotkey_mapping/unnamed83_8改StructView(12B/3028B)、补齐load_file/save实现与keys出参Ref；隔离验证57项全过
-68,W1,core,core/image.ts,core/image.c + core/image.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
+68,W1,core,core/image.ts,core/image.c + core/image.h,已对齐,RR-068,WorkBuddy,2026-12-17,行为等价通过(31函数控制流173/174/调用238/266/数字218/217)；修正10处常量错误、draw/image/unnamed125_8改StructView(32B/60B/668676B)、补齐convert/字体/external与image_data视图；隔离验证169项全过
 69,W1,core,core/image_group.ts,core/image_group.h,未开始,,,,
 70,W1,core,core/image_group_editor.ts,core/image_group_editor.h,未开始,,,,
 71,W1,core,core/io.ts,core/io.c + core/io.h,未开始,,,,
