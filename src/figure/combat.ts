@@ -52,7 +52,7 @@ import FIGURE_CATEGORY_NATIVE = figure_category.FIGURE_CATEGORY_NATIVE;
 import FIGURE_CATEGORY_ANIMAL = figure_category.FIGURE_CATEGORY_ANIMAL;
 import SOUND_EFFECT_SWORD_SWING = sound_effect.SOUND_EFFECT_SWORD_SWING;
 function is_attacking_native(f: figure) {
-    return f.type == FIGURE_INDIGENOUS_NATIVE && f.action_state == FIGURE_ACTION_159_NATIVE_ATTACKING;
+    return f.type == FIGURE_INDIGENOUS_NATIVE && f.action_state == FIGURE_ACTION_159_NATIVE_ATTACKING ? 1 : 0;
 }
 export function figure_combat_handle_corpse(f: figure) {
     if (f.wait_ticks < 0) {
