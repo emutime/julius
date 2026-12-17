@@ -71,7 +71,7 @@
 70,W1,core,core/image_group_editor.ts,core/image_group_editor.h,已对齐,RR-070,WorkBuddy,2026-12-17,行为等价通过(0函数；10个枚举项名称数值与image_group_editor.h逐项一致)；删首行空行；隔离验证11项全过
 71,W1,core,core/io.ts,core/io.c + core/io.h,已对齐,RR-071,WorkBuddy,2026-12-17,行为等价通过(3函数控制流15/15/调用24/24/数字11/11)；清理重复FILE类型导出与未用导入；4个stdio垫片登记为范围外桩；隔离验证49项全过
 72,W1,core,core/lang.ts,core/lang.c + core/lang.h,已对齐,RR-072,WorkBuddy,2026-12-17,行为等价通过(11函数控制流28/29/调用71/73/数字31/21)；修正MIN/MAX_TEXT/MAX_MESSAGE_SIZE三处常量、Data稀疏数组与未实例化buffer、lang_get_string指针行走，StructView化(8B/12B/8B/72B/696800B)；隔离验证43项全过
-73,W1,core,core/locale.ts,core/locale.c + core/locale.h,未开始,,,,
+73,W1,core,core/locale.ts,core/locale.c + core/locale.h,已对齐,RR-073,WorkBuddy,2026-12-17,行为等价通过(7函数控制流99/99/调用36/36/数字7/7)；unnamed36_8按ADR-009改4B StructView零初始化，删首行空行与多余分号；隔离验证138项全过；非ASCII识别依赖lang_get_string解码语义待encoding复核
 74,W1,core,core/log.ts,core/log.h,未开始,,,,
 75,W1,core,core/random.ts,core/random.c + core/random.h,未开始,,,,
 76,W1,core,core/smacker.ts,core/smacker.c + core/smacker.h,未开始,,,,ADR-010批量修复整数除法，待审核复核
