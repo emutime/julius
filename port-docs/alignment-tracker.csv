@@ -79,7 +79,7 @@
 78,W1,core,core/stdio.ts,none,不适用,,,,无同名C对照源，按source-alignment-checklist标不适用；fgets/fprintf仅作平台stdio垫片登记
 79,W1,core,core/string.ts,core/string.c + core/string.h,已对齐,RR-079,WorkBuddy,2026-12-17,行为等价通过(6函数控制流44/50/调用26/62/数字52/65)；修复string_copy对JS string隐含NUL的长度夹取，登记双表示/4参目的偏移/PtrBuffer差异；隔离验证62项全过
 80,W1,core,core/time.ts,core/time.c + core/time.h,已对齐,RR-080,WorkBuddy,2026-12-17,行为等价通过(2函数控制流1/1/调用0/0/数字0/1)；current_time显式零初始化并按unsigned int做>>>0回绕；隔离验证7项全过
-81,W1,core,core/zip.ts,core/zip.c + core/zip.h,未开始,,,,
+81,W1,core,core/zip.ts,core/zip.c + core/zip.h,已对齐,RR-081,WorkBuddy,2026-12-17,行为等价通过(21函数控制流188/197/调用175/171/数字235/250)；4个StructView化，修复output_length出参、copy未实例化与analyze_index指针二次解引用三处实质缺陷；隔离验证48项全过
 82,W2,editor,editor/editor.ts,editor/editor.c + editor/editor.h,未开始,,,,
 83,W2,editor,editor/tool.ts,editor/tool.c + editor/tool.h,未开始,,,,
 84,W2,editor,editor/tool_restriction.ts,editor/tool_restriction.c + editor/tool_restriction.h,未开始,,,,
