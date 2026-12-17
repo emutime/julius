@@ -1,5 +1,3 @@
-
-
 export const enum empire_object_type {
     EMPIRE_OBJECT_ORNAMENT = 0,
     EMPIRE_OBJECT_CITY = 1,
