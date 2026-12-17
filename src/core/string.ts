@@ -31,7 +31,8 @@ export function string_copy(
         maxLen = extra_maxlength;
     }
     let length: number = 0;
-    const srcLength = typeof src === "string" ? src.length : src.length;
+    // JS string 与 C 字符串一样在末尾隐含一个 NUL，避免把字符串末端误判为 maxlength 截断。
+    const srcLength = typeof src === "string" ? src.length + 1 : src.length;
     const dstLength = typeof dst.length === "number" ? dst.length - dstOffset : maxLen;
     maxLen = Math.min(maxLen, srcLength, dstLength);
     while (length < maxLen && read_char_code(src, length)) {
