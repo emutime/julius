@@ -1,4 +1,5 @@
 import { log_error } from 'core/log';
+import { Ref, StructView } from '../../ext/crt';
 
 type pk_input_func = (buffer: ArrayLike<number> & { [index: number]: number }, length: number, token: pk_token) => number;
 type pk_output_func = (buffer: ArrayLike<number> & { [index: number]: number }, length: number, token: pk_token) => void;
@@ -19,96 +20,218 @@ import PK_TOO_FEW_INPUT_BYTES = pk.PK_TOO_FEW_INPUT_BYTES;
 import PK_ERROR_DECODING = pk.PK_ERROR_DECODING;
 import PK_ERROR_VALUE = pk.PK_ERROR_VALUE;
 import PK_EOF = pk.PK_EOF;
-export class pk_token {
-    public stop: number = 0;
+export class pk_token extends StructView {
+    public static readonly STOP_OFFSET = 0;
+    public static readonly INPUT_PTR_OFFSET = 4;
+    public static readonly INPUT_LENGTH_OFFSET = 8;
+    public static readonly OUTPUT_PTR_OFFSET = 12;
+    public static readonly OUTPUT_LENGTH_OFFSET = 16;
+    public static readonly SIZE = 20;
     public input_data: ArrayLike<number> & { [index: number]: number } = null;
-    public input_ptr: number = 0;
-    public input_length: number = 0;
     public output_data: ArrayLike<number> & { [index: number]: number } = null;
-    public output_ptr: number = 0;
-    public output_length: number = 0;
+    declare public stop: number;
+    declare public input_ptr: number;
+    declare public input_length: number;
+    declare public output_ptr: number;
+    declare public output_length: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.stop = args[0]);
-        args.length >= 2 && (this.input_data = args[1]);
-        args.length >= 3 && (this.input_ptr = args[2]);
-        args.length >= 4 && (this.input_length = args[3]);
-        args.length >= 5 && (this.output_data = args[4]);
-        args.length >= 6 && (this.output_ptr = args[5]);
-        args.length >= 7 && (this.output_length = args[6]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(pk_token.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, pk_token.SIZE);
+        this.defineScalars({
+            stop: { offset: pk_token.STOP_OFFSET, kind: 'i32' },
+            input_ptr: { offset: pk_token.INPUT_PTR_OFFSET, kind: 'i32' },
+            input_length: { offset: pk_token.INPUT_LENGTH_OFFSET, kind: 'i32' },
+            output_ptr: { offset: pk_token.OUTPUT_PTR_OFFSET, kind: 'i32' },
+            output_length: { offset: pk_token.OUTPUT_LENGTH_OFFSET, kind: 'i32' },
+        });
+        if (!shared) {
+            args.length >= 1 && (this.stop = args[0]);
+            args.length >= 2 && (this.input_data = args[1]);
+            args.length >= 3 && (this.input_ptr = args[2]);
+            args.length >= 4 && (this.input_length = args[3]);
+            args.length >= 5 && (this.output_data = args[4]);
+            args.length >= 6 && (this.output_ptr = args[5]);
+            args.length >= 7 && (this.output_length = args[6]);
+        }
     }
 }
-export class pk_comp_buffer {
+export class pk_comp_buffer extends StructView {
+    public static readonly WINDOW_SIZE_OFFSET = 0;
+    public static readonly DICTIONARY_SIZE_OFFSET = 4;
+    public static readonly COPY_OFFSET_EXTRA_MASK_OFFSET = 8;
+    public static readonly CURRENT_OUTPUT_BITS_USED_OFFSET = 12;
+    public static readonly INPUT_DATA_OFFSET = 16;
+    public static readonly OUTPUT_DATA_OFFSET = 8724;
+    public static readonly OUTPUT_PTR_OFFSET = 10774;
+    public static readonly ANALYZE_OFFSET_TABLE_OFFSET = 10778;
+    public static readonly ANALYZE_INDEX_OFFSET = 15386;
+    public static readonly LONG_MATCHER_OFFSET = 32802;
+    public static readonly CODEWORD_VALUES_OFFSET = 33838;
+    public static readonly CODEWORD_BITS_OFFSET = 35386;
+    public static readonly SIZE = 36160;
     public input_func: pk_input_func = null;
     public output_func: pk_output_func = null;
     public token: pk_token = null;
-    public window_size: number = 0;
-    public dictionary_size: number = 0;
-    public copy_offset_extra_mask: number = 0;
-    public current_output_bits_used: number = 0;
-    public input_data: number[] = new Array(8708).fill(0);
-    public output_data: number[] = new Array(2050).fill(0);
-    public output_ptr: number = 0;
-    public analyze_offset_table: number[] = new Array(2304).fill(0);
-    public analyze_index: number[] = new Array(8708).fill(0);
-    public long_matcher: number[] = new Array(518).fill(0);
-    public codeword_values: number[] = new Array(774).fill(0);
-    public codeword_bits: number[] = new Array(774).fill(0);
+    declare public window_size: number;
+    declare public dictionary_size: number;
+    declare public copy_offset_extra_mask: number;
+    declare public current_output_bits_used: number;
+    declare public output_ptr: number;
+    declare public input_data: number[];
+    declare public output_data: number[];
+    declare public analyze_offset_table: number[];
+    declare public analyze_index: number[];
+    declare public long_matcher: number[];
+    declare public codeword_values: number[];
+    declare public codeword_bits: number[];
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.input_func = args[0]);
-        args.length >= 2 && (this.output_func = args[1]);
-        args.length >= 3 && (this.token = args[2]);
-        args.length >= 4 && (this.window_size = args[3]);
-        args.length >= 5 && (this.dictionary_size = args[4]);
-        args.length >= 6 && (this.copy_offset_extra_mask = args[5]);
-        args.length >= 7 && (this.current_output_bits_used = args[6]);
-        args.length >= 8 && (this.input_data = args[7]);
-        args.length >= 9 && (this.output_data = args[8]);
-        args.length >= 10 && (this.output_ptr = args[9]);
-        args.length >= 11 && (this.analyze_offset_table = args[10]);
-        args.length >= 12 && (this.analyze_index = args[11]);
-        args.length >= 13 && (this.long_matcher = args[12]);
-        args.length >= 14 && (this.codeword_values = args[13]);
-        args.length >= 15 && (this.codeword_bits = args[14]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(pk_comp_buffer.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, pk_comp_buffer.SIZE);
+        this.defineScalars({
+            window_size: { offset: pk_comp_buffer.WINDOW_SIZE_OFFSET, kind: 'i32' },
+            dictionary_size: { offset: pk_comp_buffer.DICTIONARY_SIZE_OFFSET, kind: 'i32' },
+            copy_offset_extra_mask: { offset: pk_comp_buffer.COPY_OFFSET_EXTRA_MASK_OFFSET, kind: 'u32' },
+            current_output_bits_used: { offset: pk_comp_buffer.CURRENT_OUTPUT_BITS_USED_OFFSET, kind: 'i32' },
+            output_ptr: { offset: pk_comp_buffer.OUTPUT_PTR_OFFSET, kind: 'i32' },
+        });
+        this.defineArrays({
+            input_data: { offset: pk_comp_buffer.INPUT_DATA_OFFSET, kind: 'u8', length: 8708 },
+            output_data: { offset: pk_comp_buffer.OUTPUT_DATA_OFFSET, kind: 'u8', length: 2050 },
+            analyze_offset_table: { offset: pk_comp_buffer.ANALYZE_OFFSET_TABLE_OFFSET, kind: 'u16', length: 2304 },
+            analyze_index: { offset: pk_comp_buffer.ANALYZE_INDEX_OFFSET, kind: 'u16', length: 8708 },
+            long_matcher: { offset: pk_comp_buffer.LONG_MATCHER_OFFSET, kind: 'i16', length: 518 },
+            codeword_values: { offset: pk_comp_buffer.CODEWORD_VALUES_OFFSET, kind: 'u16', length: 774 },
+            codeword_bits: { offset: pk_comp_buffer.CODEWORD_BITS_OFFSET, kind: 'u8', length: 774 },
+        });
+        if (!shared) {
+            args.length >= 1 && (this.input_func = args[0]);
+            args.length >= 2 && (this.output_func = args[1]);
+            args.length >= 3 && (this.token = args[2]);
+            args.length >= 4 && (this.window_size = args[3]);
+            args.length >= 5 && (this.dictionary_size = args[4]);
+            args.length >= 6 && (this.copy_offset_extra_mask = args[5]);
+            args.length >= 7 && (this.current_output_bits_used = args[6]);
+            if (args.length >= 8 && args[7]) {
+                for (let i = 0; i < 8708; i++) { this.input_data[i] = args[7][i] ?? 0; }
+            }
+            if (args.length >= 9 && args[8]) {
+                for (let i = 0; i < 2050; i++) { this.output_data[i] = args[8][i] ?? 0; }
+            }
+            args.length >= 10 && (this.output_ptr = args[9]);
+            if (args.length >= 11 && args[10]) {
+                for (let i = 0; i < 2304; i++) { this.analyze_offset_table[i] = args[10][i] ?? 0; }
+            }
+            if (args.length >= 12 && args[11]) {
+                for (let i = 0; i < 8708; i++) { this.analyze_index[i] = args[11][i] ?? 0; }
+            }
+            if (args.length >= 13 && args[12]) {
+                for (let i = 0; i < 518; i++) { this.long_matcher[i] = args[12][i] ?? 0; }
+            }
+            if (args.length >= 14 && args[13]) {
+                for (let i = 0; i < 774; i++) { this.codeword_values[i] = args[13][i] ?? 0; }
+            }
+            if (args.length >= 15 && args[14]) {
+                for (let i = 0; i < 774; i++) { this.codeword_bits[i] = args[14][i] ?? 0; }
+            }
+        }
     }
 }
-export class pk_decomp_buffer {
+export class pk_decomp_buffer extends StructView {
+    public static readonly WINDOW_SIZE_OFFSET = 0;
+    public static readonly DICTIONARY_SIZE_OFFSET = 4;
+    public static readonly CURRENT_INPUT_BYTE_OFFSET = 8;
+    public static readonly CURRENT_INPUT_BITS_AVAILABLE_OFFSET = 12;
+    public static readonly INPUT_BUFFER_PTR_OFFSET = 16;
+    public static readonly INPUT_BUFFER_END_OFFSET = 20;
+    public static readonly OUTPUT_BUFFER_PTR_OFFSET = 24;
+    public static readonly INPUT_BUFFER_OFFSET = 28;
+    public static readonly OUTPUT_BUFFER_OFFSET = 2076;
+    public static readonly COPY_OFFSET_JUMP_TABLE_OFFSET = 10784;
+    public static readonly COPY_LENGTH_JUMP_TABLE_OFFSET = 11040;
+    public static readonly SIZE = 11296;
     public input_func: pk_input_func = null;
     public output_func: pk_output_func = null;
     public token: pk_token = null;
-    public window_size: number = 0;
-    public dictionary_size: number = 0;
-    public current_input_byte: number = 0;
-    public current_input_bits_available: number = 0;
-    public input_buffer_ptr: number = 0;
-    public input_buffer_end: number = 0;
-    public output_buffer_ptr: number = 0;
-    public input_buffer: number[] = new Array(2048).fill(0);
-    public output_buffer: number[] = new Array(8708).fill(0);
-    public copy_offset_jump_table: number[] = new Array(256).fill(0);
-    public copy_length_jump_table: number[] = new Array(256).fill(0);
+    declare public window_size: number;
+    declare public dictionary_size: number;
+    declare public current_input_byte: number;
+    declare public current_input_bits_available: number;
+    declare public input_buffer_ptr: number;
+    declare public input_buffer_end: number;
+    declare public output_buffer_ptr: number;
+    declare public input_buffer: number[];
+    declare public output_buffer: number[];
+    declare public copy_offset_jump_table: number[];
+    declare public copy_length_jump_table: number[];
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.input_func = args[0]);
-        args.length >= 2 && (this.output_func = args[1]);
-        args.length >= 3 && (this.token = args[2]);
-        args.length >= 4 && (this.window_size = args[3]);
-        args.length >= 5 && (this.dictionary_size = args[4]);
-        args.length >= 6 && (this.current_input_byte = args[5]);
-        args.length >= 7 && (this.current_input_bits_available = args[6]);
-        args.length >= 8 && (this.input_buffer_ptr = args[7]);
-        args.length >= 9 && (this.input_buffer_end = args[8]);
-        args.length >= 10 && (this.output_buffer_ptr = args[9]);
-        args.length >= 11 && (this.input_buffer = args[10]);
-        args.length >= 12 && (this.output_buffer = args[11]);
-        args.length >= 13 && (this.copy_offset_jump_table = args[12]);
-        args.length >= 14 && (this.copy_length_jump_table = args[13]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(pk_decomp_buffer.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, pk_decomp_buffer.SIZE);
+        this.defineScalars({
+            window_size: { offset: pk_decomp_buffer.WINDOW_SIZE_OFFSET, kind: 'i32' },
+            dictionary_size: { offset: pk_decomp_buffer.DICTIONARY_SIZE_OFFSET, kind: 'i32' },
+            current_input_byte: { offset: pk_decomp_buffer.CURRENT_INPUT_BYTE_OFFSET, kind: 'u16' },
+            current_input_bits_available: { offset: pk_decomp_buffer.CURRENT_INPUT_BITS_AVAILABLE_OFFSET, kind: 'i32' },
+            input_buffer_ptr: { offset: pk_decomp_buffer.INPUT_BUFFER_PTR_OFFSET, kind: 'i32' },
+            input_buffer_end: { offset: pk_decomp_buffer.INPUT_BUFFER_END_OFFSET, kind: 'i32' },
+            output_buffer_ptr: { offset: pk_decomp_buffer.OUTPUT_BUFFER_PTR_OFFSET, kind: 'i32' },
+        });
+        this.defineArrays({
+            input_buffer: { offset: pk_decomp_buffer.INPUT_BUFFER_OFFSET, kind: 'u8', length: 2048 },
+            output_buffer: { offset: pk_decomp_buffer.OUTPUT_BUFFER_OFFSET, kind: 'u8', length: 8708 },
+            copy_offset_jump_table: { offset: pk_decomp_buffer.COPY_OFFSET_JUMP_TABLE_OFFSET, kind: 'u8', length: 256 },
+            copy_length_jump_table: { offset: pk_decomp_buffer.COPY_LENGTH_JUMP_TABLE_OFFSET, kind: 'u8', length: 256 },
+        });
+        if (!shared) {
+            args.length >= 1 && (this.input_func = args[0]);
+            args.length >= 2 && (this.output_func = args[1]);
+            args.length >= 3 && (this.token = args[2]);
+            args.length >= 4 && (this.window_size = args[3]);
+            args.length >= 5 && (this.dictionary_size = args[4]);
+            args.length >= 6 && (this.current_input_byte = args[5]);
+            args.length >= 7 && (this.current_input_bits_available = args[6]);
+            args.length >= 8 && (this.input_buffer_ptr = args[7]);
+            args.length >= 9 && (this.input_buffer_end = args[8]);
+            args.length >= 10 && (this.output_buffer_ptr = args[9]);
+            if (args.length >= 11 && args[10]) {
+                for (let i = 0; i < 2048; i++) { this.input_buffer[i] = args[10][i] ?? 0; }
+            }
+            if (args.length >= 12 && args[11]) {
+                for (let i = 0; i < 8708; i++) { this.output_buffer[i] = args[11][i] ?? 0; }
+            }
+            if (args.length >= 13 && args[12]) {
+                for (let i = 0; i < 256; i++) { this.copy_offset_jump_table[i] = args[12][i] ?? 0; }
+            }
+            if (args.length >= 14 && args[13]) {
+                for (let i = 0; i < 256; i++) { this.copy_length_jump_table[i] = args[13][i] ?? 0; }
+            }
+        }
     }
 }
-export class pk_copy_length_offset {
-    public length: number = 0;
-    public offset: number = 0;
+export class pk_copy_length_offset extends StructView {
+    public static readonly LENGTH_OFFSET = 0;
+    public static readonly OFFSET_OFFSET = 4;
+    public static readonly SIZE = 6;
+    declare public length: number;
+    declare public offset: number;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.length = args[0]);
-        args.length >= 2 && (this.offset = args[1]);
+        const shared = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store = shared ? args[0] : new ArrayBuffer(pk_copy_length_offset.SIZE);
+        const base = shared ? (args[1] ?? 0) : 0;
+        super(store, base, pk_copy_length_offset.SIZE);
+        this.defineScalars({
+            length: { offset: pk_copy_length_offset.LENGTH_OFFSET, kind: 'i32' },
+            offset: { offset: pk_copy_length_offset.OFFSET_OFFSET, kind: 'u16' },
+        });
+        if (!shared) {
+            args.length >= 1 && (this.length = args[0]);
+            args.length >= 2 && (this.offset = args[1]);
+        }
     }
 }
 let pk_copy_offset_bits: number[] = [
@@ -230,7 +353,8 @@ function pk_implode_determine_copy(buf: pk_comp_buffer, input_index: number, cop
     }
     let max_matched_bytes: number = 1;
     let prev_input_ptr: number = input_index - 1;
-    let hash_analyze_index_ptr: number = buf.analyze_index[hash_analyze_index];
+    // C 的 hash_analyze_index_ptr 是 &buf.analyze_index[hash_analyze_index]，TS 用数组下标表示指针。
+    let hash_analyze_index_ptr: number = hash_analyze_index;
     let start_match: number = buf.analyze_index[hash_analyze_index_ptr];
     if (prev_input_ptr <= start_match) {
         copy.length = 0;
@@ -299,7 +423,7 @@ function pk_implode_determine_copy(buf: pk_comp_buffer, input_index: number, cop
         if (matched_bytes == -1) {
             matched_bytes = 0;
         }
-        hash_analyze_index_ptr = buf.analyze_index[hash_analyze_index];
+        hash_analyze_index_ptr = hash_analyze_index;
         let better_match_ptr: number;
         do {
             hash_analyze_index_ptr++;
@@ -428,7 +552,7 @@ function pk_implode_data(buf: pk_comp_buffer) {
         while (input_ptr < input_end) {
             let write_literal: number = 0;
             let write_copy: number = 0;
-            let copy: pk_copy_length_offset;
+            let copy: pk_copy_length_offset = new pk_copy_length_offset();
             pk_implode_determine_copy(buf, input_ptr, copy);
 
             if (copy.length == 0) {
@@ -696,7 +820,7 @@ function zip_output_func(buffer: ArrayLike<number> & { [index: number]: number }
         token.stop = 1;
     }
 }
-export function zip_compress(input_buffer: ArrayLike<number>, input_length: number, output_buffer: ArrayLike<number> & { [index: number]: number }, output_length: number): number {
+export function zip_compress(input_buffer: ArrayLike<number>, input_length: number, output_buffer: ArrayLike<number> & { [index: number]: number }, output_length: Ref<number>): number {
     let token: pk_token = new pk_token();
     let buf: pk_comp_buffer = new pk_comp_buffer();
     if (!buf) {
@@ -705,18 +829,18 @@ export function zip_compress(input_buffer: ArrayLike<number>, input_length: numb
     token.input_data = input_buffer;
     token.input_length = input_length;
     token.output_data = output_buffer;
-    token.output_length = output_length;
+    token.output_length = output_length.v;
     let ok: number = 1;
     let pk_error: number = pk_implode(zip_input_func, zip_output_func, buf, token, 4096);
     if (pk_error || token.stop) {
         log_error("COMP Error occurred while compressing.", 0, 0);
         ok = 0;
     } else {
-        output_length = token.output_ptr;
+        output_length.v = token.output_ptr;
     }
     return ok;
 }
-export function zip_decompress(input_buffer: ArrayLike<number>, input_length: number, output_buffer: ArrayLike<number> & { [index: number]: number }, output_length: number): number {
+export function zip_decompress(input_buffer: ArrayLike<number>, input_length: number, output_buffer: ArrayLike<number> & { [index: number]: number }, output_length: Ref<number>): number {
     let token: pk_token = new pk_token();
     let buf: pk_decomp_buffer = new pk_decomp_buffer();
     if (!buf) {
@@ -725,14 +849,14 @@ export function zip_decompress(input_buffer: ArrayLike<number>, input_length: nu
     token.input_data = input_buffer;
     token.input_length = input_length;
     token.output_data = output_buffer;
-    token.output_length = output_length;
+    token.output_length = output_length.v;
     let ok: number = 1;
     let pk_error: number = pk_explode(zip_input_func, zip_output_func, buf, token);
     if (pk_error || token.stop) {
         log_error("COMP Error uncompressing.", 0, 0);
         ok = 0;
     } else {
-        output_length = token.output_ptr;
+        output_length.v = token.output_ptr;
     }
     return ok;
 }

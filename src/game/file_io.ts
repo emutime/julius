@@ -16,6 +16,7 @@ import { fseek, fread, fwrite, SEEK_SET } from 'core/io';
 import { log_error, log_info } from 'core/log';
 import { random_load_state, random_save_state } from 'core/random';
 import { zip_compress, zip_decompress } from 'core/zip';
+import { Ref } from '../../ext/crt';
 import { empire_city_load_state, empire_city_save_state } from 'empire/city';
 import { empire_load_state, empire_save_state } from 'empire/empire';
 import { trade_prices_load_state, trade_prices_save_state } from 'empire/trade_prices';
@@ -626,7 +627,7 @@ function read_compressed_chunk(fp: any, buffer: ArrayBufferView, bytes_to_read: 
         }
     } else {
         if (fread(compress_buffer, 1, input_size, fp) != input_size
-            || !zip_decompress(compress_buffer, input_size, byte_buffer, bytes_to_read)) {
+            || !zip_decompress(compress_buffer, input_size, byte_buffer, new Ref(bytes_to_read))) {
             return 0;
         }
     }
@@ -639,10 +640,10 @@ function write_compressed_chunk(fp: any, buffer: ArrayBufferView, bytes_to_write
     if (bytes_to_write > COMPRESS_BUFFER_SIZE) {
         return 0;
     }
-    let output_size: number = COMPRESS_BUFFER_SIZE;
+    const output_size: Ref<number> = new Ref(COMPRESS_BUFFER_SIZE);
     if (zip_compress(byte_buffer, bytes_to_write, compress_buffer, output_size)) {
-        write_int32(fp, output_size);
-        fwrite(compress_buffer, 1, output_size, fp);
+        write_int32(fp, output_size.v);
+        fwrite(compress_buffer, 1, output_size.v, fp);
     } else {
         write_int32(fp, UNCOMPRESSED);
         fwrite(buffer, 1, bytes_to_write, fp);
