@@ -86,7 +86,7 @@
 85,W2,empire,empire/city.ts,empire/city.c + empire/city.h,已对齐,RR-085,WorkBuddy,2026-12-17,行为等价通过(25函数控制流132/132/调用124/125/数字100/98)；empire_city按ADR-009改176B共享StructView，静态数组连续backing并原地memset清零；隔离验证31项全过
 86,W2,empire,empire/empire.ts,empire/empire.c + empire/empire.h,已对齐,RR-086,WorkBuddy,2026-12-17,行为等价通过(15函数控制流54/54/调用52/56/数字33/35)；unnamed23_8按ADR-009改28B共享StructView，修复buf未实例化与贸易查询boolean返回；隔离验证33项全过
 87,W2,empire,empire/object.ts,empire/object.c + empire/object.h,已对齐,RR-087,WorkBuddy,2026-12-17,行为等价通过(18函数控制流103/103/调用109/111/数字91/89)；三层结构ADR-009化并静态200对象连续backing，修复init_cities多余空值分支；隔离验证29项全过
-88,W2,empire,empire/trade_prices.ts,empire/trade_prices.c + empire/trade_prices.h,未开始,,,,
+88,W2,empire,empire/trade_prices.ts,empire/trade_prices.c + empire/trade_prices.h,已对齐,RR-088,WorkBuddy,2026-12-17,行为等价通过(6函数控制流10/10/调用9/9/数字10/10)；trade_price按ADR-009改8B共享StructView，修复reset默认值对象引用别名污染；隔离验证11项全过
 89,W2,empire,empire/trade_route.ts,empire/trade_route.c + empire/trade_route.h,未开始,,,,
 90,W2,empire,empire/type.ts,empire/type.h,未开始,,,,
 91,W2,figure,figure/action.ts,figure/action.c + figure/action.h,未开始,,,,
