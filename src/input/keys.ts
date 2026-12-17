@@ -1,4 +1,5 @@
 
+import { Ref } from '../../ext/crt';
 import { encoding_can_display } from 'core/encoding';
 import { system_keyboard_key_modifier_name, system_keyboard_key_name } from 'game/system';
 import { font_can_display } from 'graphics/font';
@@ -182,10 +183,10 @@ function parse_key(name: string) {
     }
     return KEY_TYPE_NONE;
 }
-export function key_combination_from_name(name: string, key: key_type, modifiers: key_modifier_type) {
+export function key_combination_from_name(name: string, key: Ref<number>, modifiers: Ref<number>) {
     let editable_name: string = name;
-    key = KEY_TYPE_NONE;
-    modifiers = KEY_MOD_NONE;
+    key.v = KEY_TYPE_NONE;
+    modifiers.v = KEY_MOD_NONE;
     let tokens: string[] = editable_name.split(" ");
     for (let token of tokens) {
         if (!token) {
@@ -193,15 +194,15 @@ export function key_combination_from_name(name: string, key: key_type, modifiers
         }
         let mod = parse_modifier(token);
         if (mod != KEY_MOD_NONE) {
-            modifiers |= mod;
+            modifiers.v |= mod;
         } else {
-            key = parse_key(token);
-            if (key == KEY_TYPE_NONE) {
+            key.v = parse_key(token);
+            if (key.v == KEY_TYPE_NONE) {
                 return 0;
             }
         }
     }
-    if (key == KEY_TYPE_NONE) {
+    if (key.v == KEY_TYPE_NONE) {
         return 0;
     }
     return 1;

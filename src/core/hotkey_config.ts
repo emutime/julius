@@ -1,10 +1,11 @@
-export const MAX_MAPPINGS = 2;
 export const MAX_LINE = 100;
+import { Ref, StructView } from '../../ext/crt';
 import { file_close, file_open } from 'core/file';
 import { log_error, log_info } from 'core/log';
 import { system_keyboard_key_for_symbol } from 'game/system';
 import { hotkey_install_mapping } from 'input/hotkey';
-import { key_modifier_type, key_type } from 'input/keys';
+import { key_combination_from_name, key_combination_name, key_modifier_type, key_type } from 'input/keys';
+import { fgets, fprintf } from './stdio';
 import KEY_TYPE_NONE = key_type.KEY_TYPE_NONE;
 import KEY_TYPE_A = key_type.KEY_TYPE_A;
 import KEY_TYPE_C = key_type.KEY_TYPE_C;
@@ -176,14 +177,29 @@ import HOTKEY_RESIZE_TO_1024 = hotkey_action.HOTKEY_RESIZE_TO_1024;
 import HOTKEY_SAVE_SCREENSHOT = hotkey_action.HOTKEY_SAVE_SCREENSHOT;
 import HOTKEY_SAVE_CITY_SCREENSHOT = hotkey_action.HOTKEY_SAVE_CITY_SCREENSHOT;
 import HOTKEY_MAX_ITEMS = hotkey_action.HOTKEY_MAX_ITEMS;
-export class hotkey_mapping {
-    public key: key_type = null;
-    public modifiers: key_modifier_type = null;
-    public action: hotkey_action = null;
+export const MAX_MAPPINGS = HOTKEY_MAX_ITEMS * 2;
+// ADR-009: C struct { key_type key; key_modifier_type modifiers; hotkey_action action; }
+// packed = 4 + 4 + 4 = 12B
+const HOTKEY_MAPPING_SIZE = 12;
+export class hotkey_mapping extends StructView {
+    declare public key: key_type;
+    declare public modifiers: key_modifier_type;
+    declare public action: hotkey_action;
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.key = args[0]);
-        args.length >= 2 && (this.modifiers = args[1]);
-        args.length >= 3 && (this.action = args[2]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(HOTKEY_MAPPING_SIZE);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, HOTKEY_MAPPING_SIZE);
+        this.defineScalars({
+            key: { offset: 0, kind: 'i32' },
+            modifiers: { offset: 4, kind: 'i32' },
+            action: { offset: 8, kind: 'i32' },
+        });
+        if (!shared) {
+            if (args.length >= 1) { this.key = args[0]; }
+            if (args.length >= 2) { this.modifiers = args[1]; }
+            if (args.length >= 3) { this.action = args[2]; }
+        }
     }
 }
 let INI_FILENAME: string = "julius-hotkeys.ini";
@@ -252,14 +268,63 @@ let ini_keys: string[] = [
     "save_city_screenshot",
     "clone_building"
 ];
-export class unnamed83_8 {
-    public default_mappings: hotkey_mapping[] = new Array(HOTKEY_MAX_ITEMS).fill(null);
-    public mappings: hotkey_mapping[] = new Array(MAX_MAPPINGS).fill(null);
-    public num_mappings: number = 0;
+// ADR-009: C static struct { hotkey_mapping default_mappings[HOTKEY_MAX_ITEMS][2];
+//   hotkey_mapping mappings[MAX_MAPPINGS]; int num_mappings; } data;
+// packed = 63*2*12 + 126*12 + 4 = 3028B
+const DEFAULT_MAPPINGS_OFFSET = 0;
+const MAPPINGS_OFFSET = HOTKEY_MAX_ITEMS * 2 * HOTKEY_MAPPING_SIZE;
+const NUM_MAPPINGS_OFFSET = MAPPINGS_OFFSET + MAX_MAPPINGS * HOTKEY_MAPPING_SIZE;
+const HOTKEY_CONFIG_DATA_SIZE = NUM_MAPPINGS_OFFSET + 4;
+export class unnamed83_8 extends StructView {
+    declare public num_mappings: number;
+    public default_mappings: hotkey_mapping[][];
+    public mappings: hotkey_mapping[];
     public constructor(...args: any[]) {
-        args.length >= 1 && (this.default_mappings = args[0]);
-        args.length >= 2 && (this.mappings = args[1]);
-        args.length >= 3 && (this.num_mappings = args[2]);
+        const shared: boolean = args.length >= 1 && args[0] instanceof ArrayBuffer;
+        const store: ArrayBuffer = shared ? args[0] : new ArrayBuffer(HOTKEY_CONFIG_DATA_SIZE);
+        const base: number = shared ? (args[1] ?? 0) : 0;
+        super(store, base, HOTKEY_CONFIG_DATA_SIZE);
+        this.defineScalars({
+            num_mappings: { offset: NUM_MAPPINGS_OFFSET, kind: 'i32' },
+        });
+        this.default_mappings = [];
+        for (let action: number = 0; action < HOTKEY_MAX_ITEMS; action++) {
+            const pair: hotkey_mapping[] = [];
+            for (let index: number = 0; index < 2; index++) {
+                pair.push(new hotkey_mapping(store, base + DEFAULT_MAPPINGS_OFFSET + (action * 2 + index) * HOTKEY_MAPPING_SIZE));
+            }
+            this.default_mappings.push(pair);
+        }
+        this.mappings = [];
+        for (let i: number = 0; i < MAX_MAPPINGS; i++) {
+            this.mappings.push(new hotkey_mapping(store, base + MAPPINGS_OFFSET + i * HOTKEY_MAPPING_SIZE));
+        }
+        if (!shared) {
+            if (args.length >= 1 && args[0]) {
+                const default_mappings: hotkey_mapping[][] = args[0];
+                for (let action: number = 0; action < HOTKEY_MAX_ITEMS; action++) {
+                    for (let index: number = 0; index < 2; index++) {
+                        const src: hotkey_mapping = default_mappings[action] ? default_mappings[action][index] : null;
+                        if (src) {
+                            this.default_mappings[action][index].key = src.key;
+                            this.default_mappings[action][index].modifiers = src.modifiers;
+                            this.default_mappings[action][index].action = src.action;
+                        }
+                    }
+                }
+            }
+            if (args.length >= 2 && args[1]) {
+                const mappings: hotkey_mapping[] = args[1];
+                for (let i: number = 0; i < MAX_MAPPINGS; i++) {
+                    if (mappings[i]) {
+                        this.mappings[i].key = mappings[i].key;
+                        this.mappings[i].modifiers = mappings[i].modifiers;
+                        this.mappings[i].action = mappings[i].action;
+                    }
+                }
+            }
+            if (args.length >= 3) { this.num_mappings = args[2]; }
+        }
     }
 }
 let data: unnamed83_8 = new unnamed83_8();
@@ -284,7 +349,13 @@ function set_layout_mapping(name: string, default_key: key_type, modifiers: key_
     set_mapping(key, modifiers, action);
 }
 function init_defaults() {
-    data.default_mappings.fill(null);
+    for (let action: number = 0; action < HOTKEY_MAX_ITEMS; action++) {
+        for (let index: number = 0; index < 2; index++) {
+            data.default_mappings[action][index].key = 0;
+            data.default_mappings[action][index].modifiers = 0;
+            data.default_mappings[action][index].action = 0;
+        }
+    }
     set_mapping(KEY_TYPE_UP, KEY_MOD_NONE, HOTKEY_ARROW_UP);
     set_mapping(KEY_TYPE_DOWN, KEY_MOD_NONE, HOTKEY_ARROW_DOWN);
     set_mapping(KEY_TYPE_LEFT, KEY_MOD_NONE, HOTKEY_ARROW_LEFT);
@@ -373,7 +444,9 @@ export function hotkey_config_clear() {
 }
 export function hotkey_config_add_mapping(mapping: hotkey_mapping) {
     if (data.num_mappings < MAX_MAPPINGS) {
-        data.mappings[data.num_mappings] = mapping;
+        data.mappings[data.num_mappings].key = mapping.key;
+        data.mappings[data.num_mappings].modifiers = mapping.modifiers;
+        data.mappings[data.num_mappings].action = mapping.action;
         data.num_mappings++;
     }
 }
@@ -389,11 +462,39 @@ function load_defaults() {
 }
 function load_file() {
     hotkey_config_clear();
-    let fp: any = file_open(INI_FILENAME, "rt");
+    let fp: FILE = file_open(INI_FILENAME, "rt");
     if (!fp) {
         return;
     }
-    // Stub for file reading - needs implementation
+    let line_buffer: Uint8Array = new Uint8Array(MAX_LINE);
+    let line: string;
+    while ((line = fgets(line_buffer, MAX_LINE, fp))) {
+        // Remove newline from string
+        let size: number = line.length;
+        while (size > 0 && (line[size - 1] == '\n' || line[size - 1] == '\r')) {
+            line = line.substring(0, --size);
+        }
+        let equals_index: number = line.indexOf('=');
+        if (equals_index == -1) {
+            continue;
+        }
+        let key: string = line.substring(0, equals_index);
+        let value: string = line.substring(equals_index + 1);
+        for (let i: number = 0; i < HOTKEY_MAX_ITEMS; i++) {
+            if (ini_keys[i] == key) {
+                let mapping: hotkey_mapping = new hotkey_mapping();
+                let key_ref: Ref<number> = new Ref<number>(KEY_TYPE_NONE);
+                let modifiers_ref: Ref<number> = new Ref<number>(KEY_MOD_NONE);
+                if (key_combination_from_name(value, key_ref, modifiers_ref)) {
+                    mapping.key = key_ref.v;
+                    mapping.modifiers = modifiers_ref.v;
+                    mapping.action = i;
+                    hotkey_config_add_mapping(mapping);
+                }
+                break;
+            }
+        }
+    }
     file_close(fp);
 }
 export function hotkey_config_load() {
@@ -406,11 +507,14 @@ export function hotkey_config_load() {
 }
 export function hotkey_config_save() {
     hotkey_install_mapping(data.mappings, data.num_mappings);
-    let fp: any = file_open(INI_FILENAME, "wt");
+    let fp: FILE = file_open(INI_FILENAME, "wt");
     if (!fp) {
         log_error("Unable to write hotkey configuration file", INI_FILENAME, 0);
         return;
     }
-    // Stub for file writing - needs implementation
+    for (let i: number = 0; i < data.num_mappings; i++) {
+        let key_name: string = key_combination_name(data.mappings[i].key, data.mappings[i].modifiers);
+        fprintf(fp, "%s=%s\n", ini_keys[data.mappings[i].action], key_name);
+    }
     file_close(fp);
 }
